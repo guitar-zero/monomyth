@@ -1,0 +1,105 @@
+"use strict";
+const suits = ["Hearth","Abyss","Quest","Boon"];
+const inscriptionPrices = [2,3,1,4];
+const ranks = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+const suit = c => Math.floor(c/13);
+const rank = c => c%13+1;
+const value = c => Math.min(10,rank(c));
+const name = c => ranks[c%13]+" "+suits[suit(c)];
+const cardName = c => ranks[c%13]+" of "+suits[suit(c)];
+const questPairs = [[2,4,6],[3,5,7],[1,12],[12,5],[13,5],[11,5],[1,13],[11,12],[8,5],[13,12],[1,11],[13,11],[1,5]];
+const questPoints = [12,12,6,4,4,4,4,4,4,4,4,4,4];
+function questAward(c){return questPoints[c%13]/(S.round<S.doubleQuestFromRound?2:1)}
+const boonRules = ["enshrined card","stashed card","stashed pair","stashed Hearth","enshrined Quest","stashed Abyss","stashed Quest","stashed Hearth","stashed fifteen","stashed Boon","enshrined Boon","stashed run","enshrined Abyss"];
+const hearthRules = [
+"After the deal, add up to two extra cards to the Tribute. Your rival draws that many.",
+"After the prophecy is revealed, you may swap it with a stashed card.",
+"Once per tale, return a hand card to the stock to play the top card instead.",
+"After the deal, you may draw two cards. Your rival also draws two.",
+"After the prophecy, you may exchange your hand for up to five stashed cards.",
+"Before the cut, predict with a hand card. Draw one for a suit match and two for a rank match.",
+"After the deal, draw one card. Keep it if its suit is in your stash.",
+"Once per tale, add or subtract one from a card’s pegging value.",
+"After the prophecy, you may exchange two hand cards with your rival.",
+"Once per tale, add or subtract two from a card’s pegging value.",
+"After the cut, reveal another prophecy and choose which one to keep.",
+"After the deal, draw one extra card and contribute one extra card to the Tribute.",
+"After the deal, name a stashed rank. Take your rival’s hand cards of that rank. They draw replacements."
+];
+const abyssRules = [
+"Peg a run to earn an exchange. On your next 31 this round (including this play), you may discard a hand card to swap an enshrined Hearth for the next Hearth in the stock.",
+"Peg a card matching the prophecy’s rank to reserve the top card for your stash at the Toast.",
+"After enshrining a Boon, you may enshrine the prophecy and reveal a new one.",
+"After enshrining a Hearth, you may draw three cards.",
+"Peg fifteen to earn an exchange. On your next 31 this round, you may discard a hand card to swap an enshrined Boon for the next Boon in the stock.",
+"After stashing an Abyss, draw a card.",
+"After enshrining an Abyss, reserve the top four stock cards for your stash at the Toast.",
+"After pegging 31, discard a hand card to exchange an enshrined Abyss for the next Abyss in the stock.",
+"Peg a pair or larger set to earn an exchange. On your next 31 this round (including this play), you may discard a hand card to swap an enshrined Quest for the next Quest in the stock.",
+"After stashing a Hearth, draw a card.",
+"After stashing a Boon, draw one extra card for your next tale.",
+"After stashing a Quest, draw a card.",
+"After enshrining a Quest, you may take your stash into hand, skip your next draw, and reserve three stock cards for the Toast."
+];
+function rule(c){
+  let i=c%13;
+  switch(suit(c)){
+    case 0:return hearthRules[i];case 1:return abyssRules[i];
+    case 2:return questPairs[i].map(n=>ranks[n-1]).join(" + ")+" forms a "+questAward(c)+"-point combo during the tale and Toast.";
+    default:return "At the end, score one point for each "+boonRules[i]+".";
+  }
+}
+function groups(cards, prophecy, crib=false, story=[]){
+  const all=prophecy==null?[...cards]:[...cards,prophecy], out=[];
+  const add=(label,pts,ids)=>out.push({label,pts,ids:[...ids]});
+  function fifteens(i,total,ids){
+    if(total===15){add("Fifteen",2,ids);return}
+    for(let j=i;j<all.length;j++)if(total+value(all[j])<=15)fifteens(j+1,total+value(all[j]),[...ids,all[j]]);
+  }
+  fifteens(0,0,[]);
+  const by=Array.from({length:14},()=>[]);
+  for(const c of all)by[rank(c)].push(c);
+  for(const copies of by)for(let i=0;i<copies.length;i++)for(let j=i+1;j<copies.length;j++)add("Pair",2,[copies[i],copies[j]]);
+  function products(sets,cb,ids=[]){
+    if(!sets.length){cb(ids);return}
+    for(const c of sets[0])products(sets.slice(1),cb,[...ids,c]);
+  }
+  for(let i=1;i<=13;){
+    if(!by[i].length){i++;continue}
+    let start=i;while(i<=13&&by[i].length)i++;
+    if(i-start>=3)products(by.slice(start,i),ids=>add("Run of "+ids.length,ids.length,ids));
+  }
+  if(cards.length>=4&&cards.every(c=>suit(c)===suit(cards[0]))){
+    let match=prophecy!=null&&suit(prophecy)===suit(cards[0]);
+    if(!crib||match)add("Flush",cards.length+Number(match),match?all:cards);
+  }
+  if(prophecy!=null)for(const c of cards)if(rank(c)===11&&suit(c)===suit(prophecy))add("Nobs",1,[c,prophecy]);
+  for(const q of story.filter(c=>suit(c)===2)){
+    products(questPairs[q%13].map(n=>by[n]),ids=>add("Quest "+name(q),questAward(q),ids));
+  }
+  return out;
+}
+function pegScore(seq,c,v=value(c)){
+  const arr=[...seq,{c,v}],sum=arr.reduce((n,x)=>n+x.v,0),hits=[];
+  if(sum===15||sum===31)hits.push([sum===15?"fifteen":"31",2]);
+  let copies=1;
+  for(let i=arr.length-2;i>=0&&rank(arr[i].c)===rank(c);i--)copies++;
+  if(copies>=2)hits.push(["set",copies*(copies-1)]);
+  for(let len=Math.min(13,arr.length);len>=3;len--){
+    const nums=arr.slice(-len).map(x=>rank(x.c));
+    if(new Set(nums).size===len&&Math.max(...nums)-Math.min(...nums)===len-1){hits.push(["run",len]);break}
+  }
+  return hits;
+}
+function boonValue(c,p){
+  const stash=p.stash,story=p.story, count=(a,s)=>a.filter(x=>suit(x)===s).length;
+  switch(rank(c)){
+    case 1:return story.length;case 2:return stash.length;
+    case 3:return stash.reduce((n,c,i)=>n+stash.slice(i+1).filter(x=>rank(x)===rank(c)).length,0);
+    case 4:case 8:return count(stash,0);case 5:return count(story,2);case 6:return count(stash,1);
+    case 7:return count(stash,2);case 9:return groups(stash,null).filter(g=>g.label==="Fifteen").length;
+    case 10:return count(stash,3);case 11:return count(story,3);
+    case 12:return groups(stash,null).filter(g=>g.label.startsWith("Run")).length;
+    case 13:return count(story,1);
+  }
+}

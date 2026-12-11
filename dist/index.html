@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#182e29"><title>Monomyth · The Storytellers’ Circle</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="symbol-0" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M17 1c3 7-1 9 3 13 1-3 3-4 4-7 1 4 5 8 4 14-1 6-5 9-12 9S4 26 4 20c0-5 4-9 5-13 0 4 1 6 3 7 2-4 0-7 5-13Zm-1 16c1 4-3 5-3 8 0 2 1 3 3 3 3 0 4-2 4-4 0-3-2-4-4-7Z"/></symbol>
+  <symbol id="symbol-1" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M2 26 8 12l7-8 8 4 7 18H2Z"/><path d="m8 26 3-12 5-4 5 5 3 11"/></g><path fill="currentColor" d="M13 26v-7l3-4 3 5v6z"/></symbol>
+  <symbol id="symbol-2" viewBox="0 0 32 32"><g transform="rotate(32 16 16)"><path fill="currentColor" d="m16 1 4 7-2 12h-4L12 8zM8 19l8 2 8-2v4l-6 1v5l2 1-4 2-4-2 2-1v-5l-6-1z"/><path fill="none" stroke="#fff4da" stroke-width="1.1" d="M16 5v12"/></g></symbol>
+  <symbol id="symbol-3" viewBox="0 0 32 32"><g fill="currentColor"><path d="M3 15v-4a7 7 0 0 1 7-7h12a7 7 0 0 1 7 7v4H3ZM3 17h10v4h6v-4h10v10H3z"/><path d="M15 14h2v5h-2z"/></g><g stroke="#fff4da" stroke-width="1.5" fill="none"><path d="M8 14v-3q0-3 2-5M24 14v-3q0-3-2-5M8 19v6m16-6v6"/></g></symbol>
+</defs></svg>
+<main><div class="layout"><section class="game" aria-label="Playing table">
+<div id="arena" class="arena">
+<nav class="game-tools"><button id="soundBtn" aria-label="Game sounds" aria-pressed="true">Sound on</button><button id="rulesBtn">Card reference</button><button id="newBtn">New game</button></nav>
+<div id="scores"></div><section class="corner-shrine player-shrine" aria-label="Your shrine"><strong>Your shrine</strong><div class="shrine-space" id="tableau"></div></section>
+<section class="corner-shrine rival-shrine" aria-label="Rival’s shrine"><strong>Rival’s shrine</strong><div class="shrine-space" id="rivalTableau"></div></section>
+<div id="tributePot"></div><div class="scoring-seat"><div id="cardStage"></div><section class="actionbox" aria-label="Turn actions"><div class="turnline"><span class="smallrule"></span><span class="kicker" id="phase"></span></div><h2 id="prompt" aria-live="polite"></h2><p id="help"></p><div id="actions"></div></section></div>
+  <img id="clearing" class="clearing" src="art/camp-clearing.jpg" alt="A circle of listeners gathers around a fire in a forest clearing.">
+  <div id="crowd" aria-hidden="true"></div>
+  <template id="villagers"><img src="art/listener-0.png" alt=""><img src="art/listener-1.png" alt=""><img src="art/listener-2.png" alt=""><img src="art/listener-3.png" alt=""><img src="art/listener-4.png" alt=""><img src="art/listener-5.png" alt=""><img src="art/listener-6.png" alt=""><img src="art/listener-7.png" alt=""><img src="art/listener-angle-0.png" alt=""><img src="art/listener-angle-1.png" alt=""><img src="art/listener-angle-2.png" alt=""><img src="art/listener-angle-3.png" alt=""><img src="art/listener-angle-4.png" alt=""><img src="art/listener-angle-5.png" alt=""><img src="art/listener-angle-6.png" alt=""><img src="art/listener-angle-7.png" alt=""><img src="art/listener-angle-8.png" alt=""><img src="art/listener-angle-9.png" alt=""><img src="art/listener-angle-10.png" alt=""><img src="art/listener-angle-11.png" alt=""></template>
+  
+  <div class="oracle" id="oracle"><div class="deck-station"><i class="cart-bed" aria-hidden="true"></i><div id="stock" class="back" role="img" aria-label="Deck of cards"></div><div id="cutCard"></div><span>Prophecy</span></div><div class="seer-rig"><img class="oracle-sprite" src="art/listener-angle-2.png" alt="Village seer holding the prophecy"></div><div class="held-card" id="prophecy"></div></div>
+  <div class="firelight" aria-hidden="true"></div>
+  <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="performer performer-you" aria-hidden="true"><img src="art/village-teller-0.png" alt=""></div>
+  <div class="performer performer-rival" aria-hidden="true"><img src="art/village-teller-1.png" alt=""></div>
+  <span class="performer-name name-you">You</span><span class="performer-name name-rival">Your rival</span>
+  <div id="pile" aria-label="Played cards over the fire"></div><div class="spell" aria-hidden="true"></div>
+  <div class="toast-standard"><strong>The Toast</strong><span>Raise your cups</span></div>
+  <span class="roundtag" id="roundtag"></span>
+  <div id="pegAward" role="status" aria-live="polite"></div><span class="arena-caption" id="arenaCaption" role="status"></span>
+<div class="felt">
+<div class="rival"><span class="tablelabel">Your rival’s hand</span><div id="backs" aria-label="Rival hand"></div></div>
+<div class="midtable"><div class="tablegroup"><div class="tablelabel">Count</div><div class="counter" id="meter"><i class="ember-pal" aria-hidden="true"></i><div class="digits"><b id="total">0</b><span>/ 31</span></div><div class="meter-track"><i></i></div><div id="forecast" aria-live="polite"></div></div></div></div>
+<div class="hand-dock"><div class="handrow"><span class="tablelabel" id="handlabel"></span><span id="handmeta"></span></div><div id="hand" role="group" aria-label="Your hand"></div></div></div>
+<section class="treasure stash-rack" id="hoard"><div class="stashhead"><img class="hoard" src="art/boon.png" alt=""><strong>Your stash</strong><span id="stashnum"></span></div><div id="stash" class="collection"></div></section>
+<section class="treasure stash-rack rival-rack"><div class="stashhead"><strong>Rival’s stash</strong></div><div id="rivalStash" class="collection"></div></section></div></section>
+</div>
+</main>
+<dialog id="modal"><div class="dialoghead"><h2 id="modalTitle"></h2><button id="closeModal" aria-label="Close dialog">×</button></div><div id="modalBody"></div></dialog>
+<script src="cards.js"></script><script src="game.js"></script><script src="arena.js"></script><script src="ui.js"></script></body></html>
