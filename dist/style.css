@@ -1,4 +1,4 @@
-:root{--ink:#25362e;--dim:#5a665c;--paper:#f6f3e9;--line:#d4cbb6;--gold:#ba995e;--green:#24453a;--serif:"Baskerville","Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Avenir Next",Avenir,system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:var(--ink);font:16px/1.45 var(--sans)}button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}.mast{background:#192f29;color:#f7f1de;display:flex;align-items:center;justify-content:space-between;padding:12px max(4vw,calc((100vw - 1410px)/2));border-bottom:3px double #a78a58;gap:12px}.brand{display:flex;align-items:center;gap:12px;font:small-caps bold 28px var(--serif);letter-spacing:1px}.brandmark{border:1px solid #a38959;display:grid;place-items:center;color:#e0bf83;width:34px;height:34px;font:27px var(--serif);border-radius:6px}.mast nav{display:flex;gap:9px}.mast button{border:1px solid #627165;border-radius:5px;background:transparent;color:#f2efdf;padding:7px 13px;font-size:14px}.mast button:hover{background:#3b5044}main{max-width:1480px;margin:auto;padding:27px 4vw 40px}.titlebar,.panelhead,.handrow,.stashhead,.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:10px}.titlebar{margin-bottom:21px}.kicker,.tablelabel,.roundtag{font-weight:700;text-transform:uppercase;letter-spacing:.13em;font-size:12px}.kicker{color:#796239}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:500}h1{font-size:clamp(34px,4vw,59px);line-height:1.12;letter-spacing:-.04em}.roundtag{border:1px solid #c5b99d;border-radius:20px;padding:7px 15px;color:#665737;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,28%);align-items:start;gap:22px}.game,.panel{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fcfaf2;box-shadow:0 4px 12px #343b2810}.felt{position:relative;isolation:isolate;padding:20px 25px 25px;color:#faf4df;background:radial-gradient(ellipse at 45% 55%,#34594a 0,#24473b 50%,#1a372e 100%);border:5px solid #203c31;box-shadow:inset 0 0 0 1px #9b8758,inset 0 0 0 5px #ffffff06}.felt:after{content:"";pointer-events:none;position:absolute;inset:8px;border:1px solid #a98f5840;border-radius:3px;z-index:-1}.rival{display:flex;align-items:center;gap:10px;min-height:55px}.rival strong{font:600 19px var(--serif)}.rival small{display:block;color:#c3d0bd;font-size:13px}.seat-icon{border:1px solid #9f976c;background:#1b3329;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font:24px var(--serif);color:#d0b783}#backs{margin-left:auto;display:flex;padding-right:4px}.back{position:relative;width:28px;height:42px;margin-left:-10px;border:2px solid #dccea8;border-radius:4px;box-shadow:0 1px 4px #10251e;background:repeating-linear-gradient(45deg,transparent 0 4px,#c9b27350 4px 5px),repeating-linear-gradient(-45deg,#24483a 0 4px,#c9b27370 4px 5px)}.midtable{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:8px;align-items:start;text-align:center;margin:18px 0 21px;padding:18px 0 20px;border-top:1px solid #d4ce9c40;border-bottom:1px solid #d4ce9c40}.tablelabel{color:#d6cfad;display:block;font-size:12px}.tablegroup{display:grid;justify-items:center;gap:10px}.counter,.slot,.mini{height:58px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}.counter{gap:5px}.counter b{font:40px var(--serif)}.counter span{color:#d5d3b9;font-size:14px}.slot{width:42px;border:1px dashed #a8b19688;border-radius:5px;color:#c4bf97;font:24px var(--serif)}#pile{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px}.mini{background:#f3e9cd;color:#243a2e;border:1px solid #d0b68b;box-shadow:0 2px 4px #071a1640;border-radius:4px;font:600 21px var(--serif)}.red{color:#a04432}.handrow{margin-bottom:10px}.handrow .tablelabel{color:#eee7c9}#handmeta{color:#d2d5c1;font-size:13px}
+:root{--ink:#25362e;--dim:#5a665c;--paper:#f6f3e9;--line:#d4cbb6;--gold:#ba995e;--green:#24453a;--cute:"Superclarendon","Cooper Black","Cooper Std","Bookman Old Style","American Typewriter",Georgia,serif;--serif:"Baskerville","Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Avenir Next",Avenir,system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:var(--ink);font:16px/1.45 var(--sans)}button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}.mast{background:#192f29;color:#f7f1de;display:flex;align-items:center;justify-content:space-between;padding:12px max(4vw,calc((100vw - 1410px)/2));border-bottom:3px double #a78a58;gap:12px}.brand{display:flex;align-items:center;gap:12px;font:small-caps bold 28px var(--serif);letter-spacing:1px}.brandmark{border:1px solid #a38959;display:grid;place-items:center;color:#e0bf83;width:34px;height:34px;font:27px var(--serif);border-radius:6px}.mast nav{display:flex;gap:9px}.mast button{border:1px solid #627165;border-radius:5px;background:transparent;color:#f2efdf;padding:7px 13px;font-size:14px}.mast button:hover{background:#3b5044}main{max-width:1480px;margin:auto;padding:27px 4vw 40px}.titlebar,.panelhead,.handrow,.stashhead,.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:10px}.titlebar{margin-bottom:21px}.kicker,.tablelabel,.roundtag{font-weight:700;text-transform:uppercase;letter-spacing:.13em;font-size:12px}.kicker{color:#796239}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:500}h1{font-size:clamp(34px,4vw,59px);line-height:1.12;letter-spacing:-.04em}.roundtag{border:1px solid #c5b99d;border-radius:20px;padding:7px 15px;color:#665737;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,28%);align-items:start;gap:22px}.game,.panel{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fcfaf2;box-shadow:0 4px 12px #343b2810}.felt{position:relative;isolation:isolate;padding:20px 25px 25px;color:#faf4df;background:radial-gradient(ellipse at 45% 55%,#34594a 0,#24473b 50%,#1a372e 100%);border:5px solid #203c31;box-shadow:inset 0 0 0 1px #9b8758,inset 0 0 0 5px #ffffff06}.felt:after{content:"";pointer-events:none;position:absolute;inset:8px;border:1px solid #a98f5840;border-radius:3px;z-index:-1}.rival{display:flex;align-items:center;gap:10px;min-height:55px}.rival strong{font:600 19px var(--serif)}.rival small{display:block;color:#c3d0bd;font-size:13px}.seat-icon{border:1px solid #9f976c;background:#1b3329;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font:24px var(--serif);color:#d0b783}#backs{margin-left:auto;display:flex;padding-right:4px}.back{position:relative;width:28px;height:42px;margin-left:-10px;border:2px solid #dccea8;border-radius:4px;box-shadow:0 1px 4px #10251e;background:repeating-linear-gradient(45deg,transparent 0 4px,#c9b27350 4px 5px),repeating-linear-gradient(-45deg,#24483a 0 4px,#c9b27370 4px 5px)}.midtable{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:8px;align-items:start;text-align:center;margin:18px 0 21px;padding:18px 0 20px;border-top:1px solid #d4ce9c40;border-bottom:1px solid #d4ce9c40}.tablelabel{color:#d6cfad;display:block;font-size:12px}.tablegroup{display:grid;justify-items:center;gap:10px}.counter,.slot,.mini{height:58px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}.counter{gap:5px}.counter b{font:40px var(--serif)}.counter span{color:#d5d3b9;font-size:14px}.slot{width:42px;border:1px dashed #a8b19688;border-radius:5px;color:#c4bf97;font:24px var(--serif)}#pile{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px}.mini{background:#f3e9cd;color:#243a2e;border:1px solid #d0b68b;box-shadow:0 2px 4px #071a1640;border-radius:4px;font:600 21px var(--serif)}.red{color:#a04432}.handrow{margin-bottom:10px}.handrow .tablelabel{color:#eee7c9}#handmeta{color:#d2d5c1;font-size:13px}
 #hand {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.25rem, (100% - 35px) / 6)), 1fr));
@@ -274,6 +274,12 @@ body main{padding:0;max-width:none}.layout{display:block}.game{border:0;border-r
 .card[data-suit="1"] :is(.family,.power,.price,.suit-icon){color:#382a46}
 .card[data-suit="2"]{background:linear-gradient(135deg,#edf1d0,#c3d6b5);border-color:#597648}
 .card[data-suit="3"]{background:linear-gradient(125deg,#fff8cc,#ebc469 48%,#ffe4a0);border:3px double #ac8032}
+.point-sources{margin:12px 0 14px}.point-sources>strong{display:block;margin-bottom:6px}
+.points-chart{width:100%;border-collapse:collapse;font-size:.92em}
+.points-chart th,.points-chart td{text-align:left;padding:3px 10px 3px 0;vertical-align:top}
+.points-chart thead th{font-weight:600;border-bottom:1px solid #a9805366}
+.points-chart .points-group th{padding-top:10px;font-variant:small-caps;letter-spacing:.04em;color:#7a5a32;border-bottom:1px solid #a9805333}
+.points-chart .points-value{white-space:nowrap;font-weight:600}
 .reference-deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
 dialog:has(.reference-deck){width:min(960px,95vw)}
 #cardStage{display:none;position:absolute;top:23%;left:17%;right:17%;max-height:37%;overflow:auto;z-index:7;justify-content:safe center;align-items:flex-start;gap:8px;flex-wrap:wrap;border-radius:10px;padding:7px;background:#252c1cda}
@@ -380,3 +386,965 @@ dialog:has(.reference-deck){width:min(960px,95vw)}
 .toast-group small{display:block}
 .stash-choice{display:block;color:#fff3cc;background:#503822;border-radius:3px;padding:2px;text-align:center}
 .active-toast[data-focus-owner="0"] .toast-standard{top:62%}
+
+
+/* ── Layering: sprites always sit beneath cards, text and alerts. ── */
+.arena .performer,.arena .oracle,#crowd .listener{z-index:1}
+.arena .actionbox{z-index:5}
+.active-toast .scoring-seat{z-index:20}
+.toast-standard{z-index:21;top:max(11%,86px)}
+#pegAward{z-index:22}
+
+/* ── Deck cart: its own piece, slid to the far left while scoring. ── */
+.arena{--deck-w:calc(136px * var(--fire-card-scale,.5));--deck-h:calc(180px * var(--fire-card-scale,.5))}
+.arena .deck-station{position:absolute;left:auto;top:auto;right:calc(66% + var(--person-size)*.34);bottom:calc(51% + var(--person-size)*.01);width:calc(var(--deck-w) * 1.2);z-index:3;transition:right .8s ease-in-out,bottom .8s ease-in-out}
+.arena.toasting .deck-station{right:calc(99% - var(--deck-w) * 1.2);bottom:calc(93% - var(--deck-h) - 24px)}
+.arena .deck-station #stock{position:relative;width:var(--deck-w);height:var(--deck-h)}
+.arena .deck-station > span{position:relative;top:5px}
+.deck-station #cutCard{margin:0 0 0 10px}
+.cart-bed{inset:auto;left:0;right:0;top:calc(var(--deck-h) * -.05);height:calc(var(--deck-h) * 1.1);transform:none}
+.cart-bed:after{box-shadow:calc(var(--deck-w) * 1.2 - 27px) 0 #493328}
+.deck-station .card-header img{left:auto;right:0;top:0;bottom:auto;translate:none;width:50%;height:100%;object-position:center;animation:none}
+.arena .deck-station .card{flex:none;width:136px;min-height:180px;zoom:var(--fire-card-scale,.5);padding:8px;box-shadow:1px 4px 7px #2119}
+
+/* ── Hover: ineligible cards stay put; stash cards lift like hand cards. ── */
+.arena #hand .hand-slot:has(.ineligible):hover{z-index:auto}
+.arena #hand .hand-slot:hover .card.ineligible{transform:translateY(14px)}
+.arena #hand.long-hand .hand-slot:hover .card.ineligible,.toasting #hand .hand-slot:hover .card.ineligible{transform:none}
+.arena .stash-rack .card{position:relative;transition:transform .15s,box-shadow .15s}
+.arena .stash-rack .card:not(.ineligible):hover,.arena .stash-rack .card:not(.ineligible):focus-visible{z-index:3;transform:translateY(-6px);box-shadow:0 0 0 2px #dfb661cc,-3px 7px 12px #151a17cc}
+
+/* ── Combo preview on hover. ── */
+.peg-preview{display:none;position:absolute;left:50%;bottom:calc(100% + 5px);translate:-50% 0;z-index:3;white-space:nowrap;padding:3px 9px;border-radius:6px;border:1px solid #9b7846;background:#2b1d14f2;color:#f1dfba;font:700 13px/1.3 var(--sans);box-shadow:0 3px 8px #0009;pointer-events:none}
+.peg-preview.scores{border-color:#ffd56b;background:#5a3a12f5;color:#ffe27a}
+.card:is(:hover,:focus-visible) > .peg-preview,.hand-slot:hover .peg-preview{display:block}
+.card.ineligible .peg-preview{display:none!important}
+
+/* ── Legible scoring buttons. ── */
+.toast-group .act{background:#ecd9ad;color:#2e2317;border-color:#9b7846;font:600 14px var(--serif)}
+.toast-group .act:hover:enabled{background:#fff0c8;border-color:#4b3320}
+.toast-group .act.primary{background:#4a2f19;color:#fff3c7;border-color:#2c1a0c}
+.toast-group .act.primary:hover:enabled{background:#62401f}
+.toast-group .act:disabled{opacity:1;background:#5e5947;color:#ded6bd;border-color:#7a735d}
+.toast-group small{color:#ffe7b5}
+
+/* ── Whole cards everywhere: no summaries. ── */
+#cardStage .card .power,#cardStage .card .price{display:block}
+#cardStage .card .quest-power{display:grid}
+.arena #cardStage .card{width:136px;min-height:180px;padding:8px;zoom:.8}
+#cardStage .card-header{min-height:3rem}
+#cardStage .card-header img{top:0;height:100%}
+.active-toast .scoring-seat{top:max(8%,80px)}
+
+/* ── Cribbage board, standing upright: rival's 100 at the top, yours at the bottom. ── */
+#scores{display:none}
+.crib-board{position:absolute;z-index:15;right:calc(1% + clamp(74px,13cqw,136px) + 12px);top:12%;bottom:25%;width:58px;display:grid;grid-template-areas:"rival" "track" "you" "readout";grid-template-rows:auto minmax(0,1fr) auto auto;justify-items:center;gap:6px;padding:8px 6px 7px;border-radius:29px;border:2px solid #3a2112;
+  background:repeating-linear-gradient(86deg,#0000 0 7px,#5b331b33 7px 9px,#0000 9px 15px),linear-gradient(90deg,#b9824b,#94603a 55%,#7a4c2b);
+  box-shadow:inset 2px 0 #f1c48a88,inset -3px 0 #4a2a1588,0 4px 10px #0009;color:#2a170b}
+.pole{display:grid;justify-items:center;line-height:1.05;font:800 9px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.pole b{font:700 16px var(--serif);letter-spacing:0}
+.pole-rival{grid-area:rival}.pole-you{grid-area:you}
+.pole-you b{color:#6a3d06}
+.pole-rival b{color:#28406a}
+.board-track{grid-area:track;position:relative;width:20px;height:100%;border-radius:10px;background:linear-gradient(90deg,#6d4325,#82522e);box-shadow:inset 2px 0 3px #2a150899,1px 0 #f4c99055}
+.board-track:before{content:"";position:absolute;top:50%;left:-5px;right:-5px;height:2px;translate:0 -50%;background:#2a1508aa}
+.hole{position:absolute;left:50%;width:4px;height:4px;border-radius:50%;translate:-50% -50%;background:#1d0e05;box-shadow:0 1px #e6b57a66}
+.hole.quarter{width:6px;height:6px}
+.tick{position:absolute;right:100%;translate:-2px -50%;font:700 8px var(--sans);color:#2f1a0b}
+.peg{position:absolute;z-index:2;left:50%;top:var(--front,50%);width:13px;height:13px;border-radius:50%;translate:-50% -50%;transition:top .6s cubic-bezier(.3,.7,.3,1.15);
+  background:radial-gradient(circle at 35% 30%,#fffbe8,#efe2c2 40%,#9c8a63);box-shadow:2px 3px 0 -1px #3b2412,2px 4px 4px #000a}
+.crib-board[data-leader="you"] .peg{background:radial-gradient(circle at 35% 30%,#fff6cf,#f2bf43 45%,#8b5a0f)}
+.crib-board[data-leader="rival"] .peg{background:radial-gradient(circle at 35% 30%,#eef6ff,#7fb0f0 45%,#264c8a)}
+.board-trail{position:absolute;left:50%;width:6px;translate:-50% 0;border-radius:3px;top:min(var(--back,50%),var(--front,50%));height:calc(max(var(--back,50%),var(--front,50%)) - min(var(--back,50%),var(--front,50%)));background:#ffd66b;box-shadow:0 0 8px #ffbf3d;opacity:0}
+.crib-board[data-leader="rival"] .board-trail{background:#a8cfff;box-shadow:0 0 8px #6aa6ff}
+.crib-board.pegged .board-trail{animation:trail-fade 1.1s ease-out}
+.crib-board.pegged .peg{animation:peg-set .5s .45s ease-out}
+@keyframes trail-fade{0%,35%{opacity:.9}100%{opacity:0}}
+@keyframes peg-set{40%{scale:1.45}100%{scale:1}}
+.board-readout{grid-area:readout;padding:1px 6px;border-radius:8px;background:#2a1609d9;color:#ffe6b0;font:700 12px/1.3 var(--serif);white-space:nowrap}
+.crib-board[data-leader="rival"] .board-readout{color:#cfe2ff}
+.score-flight{position:fixed;left:0;top:0;z-index:40;pointer-events:none;padding:2px 9px;border-radius:12px;border:2px solid #ffd56b;background:#4a2a10;color:#ffe27a;font:bold 22px var(--serif);text-shadow:0 2px #7b3927;box-shadow:0 0 12px 3px #ffad3d99}
+.score-flight.rival{border-color:#a8cfff;color:#dcecff;background:#1f2c48;box-shadow:0 0 12px 3px #6aa6ff99}
+.score-flight.loss{filter:saturate(.5) brightness(.85)}
+@media(max-width:600px){.crib-board{right:calc(1% + 74px + 6px);width:50px}}
+@media(prefers-reduced-motion:reduce){.peg{transition:none}.crib-board.pegged :is(.peg,.board-trail){animation:none}}
+.stash-rack .peg-preview{zoom:calc(1 / var(--card-scale,1))}
+.active-toast .scoring-seat{bottom:38%}
+.active-toast[data-focus-owner="1"] .scoring-seat{top:38%;bottom:12%}
+.arena #cardStage .card{zoom:.72}
+.arena.toasting .rival{visibility:hidden}
+.toast-standard{top:11%}
+.active-toast .scoring-seat{top:8%}
+.active-toast[data-focus-owner="1"] .scoring-seat{top:38%}
+/* Hand cards ride above the turn dialog (but below the Toast scoring panel). */
+.hand-dock{z-index:6}
+.crib-board{top:30%;bottom:24%}
+.crib-board{width:66px}
+
+/* Hearth: a warmer, ember orange, clearly apart from Boon's gold. */
+.card[data-suit="0"]{background:linear-gradient(145deg,#ffe0c2,#f4a467 62%,#ec8b4c);border-color:#b04f22}
+.card[data-suit="0"] :is(.family,.price){color:#6e2c10}
+.suit-0{color:#b8401a}
+.shrine-0{background:#f2a066}
+
+/* The seer is always in view: drawn above the crowd, and walks over beside the cart while the cups are raised. */
+.arena .oracle{z-index:2;transition:left .8s ease-in-out,top .8s ease-in-out}
+.arena.toasting .oracle{left:calc(1% + var(--deck-w) * 1.2 + var(--person-size) * .45)!important;top:calc(7% + var(--deck-h) + 20px)!important}
+.arena .deck-station{right:calc(66% + var(--person-size) * .55)}
+.arena.toasting .deck-station{right:calc(99% - var(--deck-w) * 1.2)}
+
+/* ── Playing cards: one fixed 5:7 shape everywhere. Contexts set only the width; everything inside scales with it. ── */
+.card{aspect-ratio:5/7;height:auto!important;min-height:0!important;padding:0!important;overflow:hidden;container-type:inline-size;
+  border:5px solid #fbf6ea!important;border-radius:8px!important;background-clip:padding-box!important;
+  box-shadow:0 0 0 1px #3a2a1a99,0 3px 6px #0d231e55;grid-template-rows:auto 1fr auto!important;gap:0!important}
+.card:before{inset:3px!important;border-radius:4px!important}
+.card.selected{box-shadow:0 0 0 1px #3a2a1a99,0 0 0 4px #dfb661,0 5px 12px #132820}
+.card .card-header{margin:6cqw 7cqw 0;min-height:0!important;row-gap:1cqw}
+.card .face{font-size:19cqw!important;gap:2cqw!important}
+.card .family{font-size:8cqw!important}
+.card .power{margin:2cqw 7cqw 0;padding-top:3cqw;font-size:7.2cqw!important;line-height:1.27!important;display:block}
+.card .quest-power{display:grid!important;gap:2cqw}
+.card .quest-combo{font-size:15cqw!important}
+.card .price{margin:0 7cqw 6cqw;font-size:6.6cqw!important}
+.card .corner-index{position:absolute;right:6cqw;bottom:5cqw;display:flex;align-items:center;gap:1cqw;rotate:180deg;font:600 9cqw/1 var(--serif)}
+.card .corner-index .suit-icon{width:.8em;height:.8em}
+.card-header img{width:46%!important}
+.flying-card{min-height:0!important}
+/* Hand cards: as wide as the dock allows while staying fully on screen. */
+.arena #hand .hand-slot{flex-basis:min(17%,calc((clamp(138px,22cqh,205px) - 15px) / 1.4))!important}
+.arena #hand .card{transform:none}
+.arena #hand.long-hand .hand-slot{flex-basis:90px!important}
+.arena{--deck-h:calc(190px * var(--fire-card-scale,.5))}
+.card .power{font-size:9cqw!important;line-height:1.24!important}
+.card .family{font-size:8.5cqw!important}
+.card .price{font-size:7.5cqw!important}
+.card .quest-combo{font-size:17cqw!important}
+/* A taller hand dock, so hand cards can be wide enough to read at the fixed card shape. */
+.hand-dock{height:clamp(150px,25cqh,235px)}
+.arena #hand .hand-slot{flex-basis:min(17%,calc((clamp(150px,25cqh,235px) - 15px) / 1.4))!important}
+.arena .actionbox{bottom:calc(clamp(150px,25cqh,235px) + 4px)}
+
+/* ── The cart, seen from above: a plank wagon 15% larger than the deck, wheels at its sides, handle toward the seer. ── */
+.arena .deck-station{width:calc(var(--deck-w) * 1.15)}
+.arena.toasting .deck-station{right:calc(99% - var(--deck-w) * 1.15)}
+.deck-station #cutCard{margin:0}
+.cart-bed{inset:auto;left:0;right:0;top:calc(var(--deck-h) * -.075);height:calc(var(--deck-h) * 1.15);transform:none;
+  border:3px solid #4a2d1e;border-radius:4px;
+  background:linear-gradient(90deg,#00000030,transparent 12% 88%,#00000030),repeating-linear-gradient(90deg,#9a6740 0 2px,#c08a58 2px 9px,#a87449 9px 11px);
+  box-shadow:inset 0 0 0 2px #6b4430,0 3px 5px #0007}
+.cart-bed:before{left:100%;right:auto;top:calc(50% - 3px);bottom:auto;width:20px;height:6px;border:0;border-radius:0 3px 3px 0;background:#8a5a33;box-shadow:inset 0 2px #b07a46,8px 0 0 -1px #5a3820;transform:none}
+.cart-bed:after{left:-8px;right:auto;bottom:auto;top:14%;width:6px;height:22%;border:0;border-radius:2px;background:#2e1d12;box-shadow:calc(var(--deck-w) * 1.15 + 4px) 0 #2e1d12,0 calc(var(--deck-h) * .6) #2e1d12,calc(var(--deck-w) * 1.15 + 4px) calc(var(--deck-h) * .6) #2e1d12}
+
+/* ── A full 201-hole board down the right edge: one hole per point. ── */
+.crib-board{right:1%;top:30%;bottom:2%;width:96px;padding:8px 6px 7px;gap:8px}
+.arena .rival-rack{right:calc(1% + 106px)}
+.board-track{width:100%;border-radius:8px;background:linear-gradient(90deg,#6d4325,#82522e 50%,#6d4325);margin:0 2px}
+.board-track:before{display:none}
+.hole{width:4px;height:4px;transition:background .3s}
+.hole.zero{width:7px;height:7px;background:#2a1508;box-shadow:0 0 0 2px #e6b57a88}
+.hole.passed{animation:hole-lit .9s ease-out both}
+@keyframes hole-lit{0%{background:#fff1b0;box-shadow:0 0 6px 2px var(--hole-glow,#ffc152)}100%{background:#1d0e05;box-shadow:0 1px #e6b57a66}}
+.crib-board[data-leader="rival"]{--hole-glow:#7fb4ff}
+.tick{right:auto;left:3px;translate:0 -50%;font-size:8px;color:#f3d6a8;text-shadow:0 1px #2a1508}
+.peg{width:11px;height:11px;transition:top .6s cubic-bezier(.3,.7,.3,1.1),left .6s cubic-bezier(.3,.7,.3,1.1)}
+.board-trail{display:none}
+
+/* ── 101-hole board for a ±50 game: shorter, leaving the corner for the mini-map. ── */
+.crib-board{bottom:auto}
+.board-track{height:min(300px,36cqh)}
+
+/* ── Mini-map: the clearing in miniature, with a goblin on the scoring path. ── */
+.minimap{position:absolute;z-index:15;right:1%;bottom:2%;width:clamp(150px,15cqw,210px);aspect-ratio:4/3;overflow:hidden;border:3px solid #3a2112;border-radius:8px;background:#2b3a22;
+  box-shadow:inset 0 0 0 2px #b9824b,0 4px 10px #0009}
+.mm-ground{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.72) saturate(.9) blur(.4px)}
+.mm-svg{position:absolute;inset:0;width:100%;height:100%}
+.mm-path-edge,.mm-path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.mm-path-edge{stroke:#3a2414;stroke-width:9}
+.mm-path{stroke:#b98c5a;stroke-width:6;stroke-dasharray:2 3}
+.mm-stone{position:absolute;width:5px;height:3px;translate:-50% -50%;border-radius:50%;background:#c9bea8;box-shadow:0 1px #2b241c}
+.mm-stone.quarter{width:7px;height:4px}
+.mm-stone.mid{width:8px;height:5px;background:#ffd98a;box-shadow:0 0 4px #ffd98a}
+.mm-fire{position:absolute;left:50%;top:50%;width:24%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#fff1b0 10%,#ffb347 30%,#ff6a2b55 55%,transparent);animation:fireside-flicker 1.2s ease-in-out infinite alternate}
+.mm-teller{position:absolute;left:50%;width:9px;height:9px;translate:-50% -50%;border-radius:50%;border:2px solid #1f150c;transition:box-shadow .3s}
+.mm-rival{top:32%;background:#7fb4ff}
+.mm-you{top:68%;background:#ffc152}
+.mm-teller.active{box-shadow:0 0 0 3px #fff9,0 0 8px 3px #fff6}
+.mm-end{position:absolute;left:28%;translate:-50% 0;font:800 9px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 2px #000,0 0 3px #000}
+.mm-end-rival{top:4px;color:#cfe2ff}
+.mm-end-you{bottom:4px;color:#ffe08a}
+.mm-gob{position:absolute;z-index:2;width:26px;height:26px;translate:-50% -88%}
+.mm-gob:before{content:"";position:absolute;left:50%;bottom:-1px;width:16px;height:4px;translate:-50% 0;border-radius:50%;background:#0009}
+.mm-gob img{position:relative;display:block;width:26px;height:26px;image-rendering:pixelated}
+.mm-emote{position:absolute;left:50%;bottom:100%;translate:-50% 0;font:900 15px/1 var(--serif);color:#ffe27a;text-shadow:0 1px #000,0 0 4px #000;opacity:0;pointer-events:none}
+.mm-emote.rival{color:#bcd6ff}
+.mm-emote.show{animation:emote-pop 1.1s ease-out}
+@keyframes emote-pop{0%{opacity:0;transform:translateY(4px) scale(.6)}20%{opacity:1;transform:translateY(-4px) scale(1.25)}75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+
+/* ── The goblin's path is the whole score now: a tall mini-map down the right edge. ── */
+.minimap{top:30%;bottom:2%;right:1%;width:clamp(120px,11cqw,160px);aspect-ratio:auto}
+.arena .rival-rack{right:calc(1% + clamp(120px,11cqw,160px) + 10px)}
+.mm-fire{left:32%;width:34%}
+.mm-teller{left:32%}
+.mm-rival{top:30%}
+.mm-you{top:70%}
+.mm-end{left:24%}
+.mm-stone{width:6px;height:4px;background:#b3a993}
+.mm-stone.five{width:7px;height:4px;background:#d6cbb4}
+.mm-stone.quarter{width:9px;height:5px;background:#e8dcc2}
+.mm-stone.mid{width:11px;height:6px}
+.mm-stone.lit{animation:mm-lit .8s ease-out}
+@keyframes mm-lit{0%{background:#fff1b0;box-shadow:0 0 6px 2px var(--mm-glow,#ffc152)}100%{}}
+.minimap[data-leader="rival"]{--mm-glow:#7fb4ff}
+.mm-readout{position:absolute;left:32%;top:86%;translate:-50% 0;padding:1px 7px;border-radius:8px;background:#2a1609e0;color:#ffe6b0;font:700 12px/1.3 var(--serif);white-space:nowrap}
+.minimap[data-leader="rival"] .mm-readout{color:#cfe2ff}
+.mm-gob{width:28px;height:28px}
+.mm-gob img{width:28px;height:28px}
+.mm-teller{left:44%}
+.mm-readout{left:44%}
+.mm-end{left:18%}
+
+/* ── Mini-map as its own little pixel world. ── */
+.minimap{background:#62a03e}
+.mm-scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.mm-ground,.mm-svg,.mm-fire,.mm-teller{display:none}
+.mm-stone{background:#cfc6b2;box-shadow:0 1px #4a3a28}
+.mm-stone.five{background:#e2d9c4}
+.mm-stone.quarter{background:#f0e6cf}
+.mm-stone.wet{width:8px;height:5px;background:#b9c2c4;box-shadow:0 1px #2c4f78,0 0 0 1px #2c4f7866}
+.mm-end{left:50%;padding:1px 6px;border-radius:6px;background:#2a1609cc}
+.mm-end-rival{top:auto;bottom:auto;top:13%}
+.mm-end-you{bottom:auto;top:84%}
+.minimap[data-watching="rival"] .mm-end-rival,.minimap[data-watching="you"] .mm-end-you{box-shadow:0 0 0 2px #ffe9a0aa}
+.mm-readout{left:20%;top:50%;translate:-50% -50%;z-index:3}
+.mm-readout{left:5px;translate:0 -50%}
+/* The prophecy is drawn over the deck: the seer rises above the cart while revealing, and the face-up card sits on top of the stock. */
+.arena .oracle.revealing{z-index:5}
+.deck-station #cutCard{position:relative;z-index:1}
+/* Cards chosen for the Tribute are set apart at the right end of the hand, raised and tilted out. */
+.arena #hand .hand-slot.first-aside{margin-left:clamp(26px,4cqw,60px)!important}
+.arena #hand .hand-slot.set-aside .tribute-choice{transform:translateY(-22px) rotate(4deg)}
+.arena #hand .hand-slot.set-aside+.hand-slot.set-aside .tribute-choice{transform:translateY(-22px) rotate(8deg)}
+.arena #hand .hand-slot.first-aside:before{content:"For the Tribute";position:absolute;left:0;right:0;top:-46px;text-align:center;font:800 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#ffe08a;text-shadow:0 1px 2px #000,0 0 4px #000;white-space:nowrap;z-index:9}
+
+/* ── Goblin road, 16-bit edition: a full-height strip down the right edge of the table. ── */
+.arena{--map-w:clamp(150px,14vw,230px)}
+.minimap{top:0;bottom:0;right:0;width:var(--map-w);border:0;border-left:4px solid #2a1609;border-radius:0;box-shadow:inset 3px 0 0 #b9824b,-6px 0 14px #0008}
+.mm-water{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.game-tools{right:calc(var(--map-w) + 1%)}
+.rival-shrine{right:calc(var(--map-w) + 1%)}
+.arena .rival-rack{right:calc(var(--map-w) + 1%)}
+.mm-stone{width:10px;height:8px;background:none!important;box-shadow:none!important;border-radius:50%}
+.mm-stone.lit{animation:mm-lit .9s ease-out}
+@keyframes mm-lit{0%{background:#fff3b0cc;box-shadow:0 0 8px 3px var(--mm-glow,#ffc152)}100%{background:transparent;box-shadow:none}}
+.mm-gob{width:26px;height:30px;translate:-50% -86%}
+.mm-gob img{width:26px;height:30px}
+.mm-tally{position:absolute;left:50%;bottom:calc(100% + 2px);translate:-50% 0;min-width:18px;padding:0 4px;border-radius:5px;background:#2a1609e6;border:1px solid #ffd56b;color:#ffe27a;font:700 12px/16px var(--serif);text-align:center;opacity:0;pointer-events:none}
+.mm-tally.rival{border-color:#a8cfff;color:#dcecff}
+.mm-tally.show{animation:tally-pop .45s ease-out both}
+@keyframes tally-pop{0%{opacity:0;transform:translateY(4px) scale(.7)}35%{opacity:1;transform:translateY(-3px) scale(1.15)}100%{opacity:1;transform:none}}
+.mm-gob:has(.mm-emote.show) .mm-tally{animation:tally-pop .45s ease-out both,fade-out .4s .7s forwards}
+@keyframes fade-out{to{opacity:0}}
+.mm-end-rival{top:9.5%}
+.mm-end-you{top:88%}
+.score-flight.spark{width:12px;height:12px;padding:0;border-radius:50%;background:radial-gradient(circle,#fff7c8,#ffc152 55%,#ff8a2a00 72%);border:0}
+.score-flight.rival.spark{background:radial-gradient(circle,#f2f8ff,#7fb4ff 55%,#3d6fd000 72%)}
+.arena .hand-dock{right:var(--map-w)}
+.mm-end-rival{top:12%}
+.mm-end-you{top:86%}
+/* evening goblin road */
+.minimap{background:#1c2a2a}
+.mm-score{position:absolute;right:calc(100% + 4px);top:30%;image-rendering:pixelated;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 0 #0008)}
+.mm-score.right{right:auto;left:calc(100% + 4px)}
+.mm-gob img{filter:brightness(.82) saturate(.9) drop-shadow(0 0 3px #ffb35a55)}
+.mm-end{background:#120a06d9;color:#e8d6b0}
+/* framed, slightly see-through map with a 10px gutter */
+.arena{--map-w:clamp(150px,14vw,230px);--map-gutter:10px}
+.minimap{top:var(--map-gutter);bottom:var(--map-gutter);right:var(--map-gutter);border:3px solid #2a1609;border-radius:16px;box-shadow:inset 0 0 0 2px #b9824b,0 6px 16px #000a;opacity:.9;background:transparent}
+.game-tools,.rival-shrine,.arena .rival-rack{right:calc(var(--map-w) + var(--map-gutter) * 2)}
+.arena .hand-dock{right:calc(var(--map-w) + var(--map-gutter))}
+/* a bigger, torch-bearing goblin who stands out at dusk */
+.mm-gob{width:39px;height:45px;translate:-50% -86%;z-index:4}
+.mm-gob:after{content:"";position:absolute;left:50%;top:40%;width:90px;height:90px;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#ffc76a66,#ffa84a33 45%,transparent);pointer-events:none;z-index:-1;animation:torch-halo 1.1s ease-in-out infinite alternate}
+@keyframes torch-halo{to{opacity:.75;scale:.93}}
+.mm-gob:before{width:24px;height:6px;background:#000b}
+.mm-body{position:absolute;inset:0;display:block}
+.mm-gob .mm-body img{position:absolute;left:0;top:0;width:39px;height:45px;image-rendering:pixelated;filter:drop-shadow(1px 0 #000) drop-shadow(-1px 0 #000) drop-shadow(0 1px #000) drop-shadow(0 -1px #000)}
+.mm-gob .mm-body img.mm-torch{left:auto;right:-14px;top:-8px;width:24px;height:30px;filter:drop-shadow(0 0 4px #ffb34acc)}
+.mm-score{top:40%}
+/* the refined goblin: 24×27 sprite at 2×, torch held in the raised hand */
+.mm-gob{width:48px;height:54px;translate:-50% -88%}
+.mm-gob .mm-body img{width:48px;height:54px;filter:drop-shadow(1px 0 #0b0d08) drop-shadow(-1px 0 #0b0d08) drop-shadow(0 -1px #0b0d08) drop-shadow(0 0 6px #ffcf7a66)}
+.mm-gob .mm-body img.mm-torch{right:auto;left:30px;top:4px;width:24px;height:30px;filter:drop-shadow(0 0 5px #ffb34add)}
+.mm-gob:after{top:30%;width:110px;height:110px}
+.mm-gob:before{width:28px;height:7px;bottom:0}
+.mm-score{top:46%}
+/* the map gets its own column: the game is centred in the space to its left, 20px gutter around the map */
+.arena{--map-gutter:20px;margin-right:calc(var(--map-w) + var(--map-gutter) * 2)}
+html,body{background:#141b14}
+.minimap{position:fixed;top:var(--map-gutter);bottom:var(--map-gutter);right:var(--map-gutter)}
+.game-tools{right:1%}
+.rival-shrine{right:1%}
+.arena .rival-rack{right:1%}
+.arena .hand-dock{right:0}
+/* ── The clearing stretches the full width of the viewport, behind the map column too. The backdrop is centred on the
+   game area (not the viewport), so the fire and the crowd line up exactly as before. ── */
+:root{--map-col:calc(clamp(150px,14vw,230px) + 40px)}
+body:before,body:after{content:"";position:fixed;top:0;bottom:0;left:calc(-1 * var(--map-col));right:0;z-index:-1;pointer-events:none}
+body:before{background:var(--clearing-img) center/cover no-repeat;filter:brightness(.89) saturate(.91);image-rendering:pixelated}
+body:after{background:radial-gradient(ellipse calc((100vw - var(--map-col)) * .62) 58% at 50% 50%,transparent 12%,#21142325 44%,#1014269e 77%,#090e1cda 100%),linear-gradient(0deg,#10161bc4,transparent 24%)}
+html,body{background:#141b14}
+.arena,.game,main,.layout{background:transparent!important}
+.arena .clearing{opacity:0}
+.arena:after{background:none!important}
+html{background:#141b14}body{background:transparent!important}
+/* Disabled cards: solid, just dimmed and desaturated (never see-through). */
+.card.ineligible,.card.muted{opacity:1!important;filter:brightness(.5) saturate(.45)!important}
+/* the fairy: 18×24 sprite at 2×, wings fluttering behind, a gentle hover, a pastel glow */
+.mm-gob{width:36px;height:48px;translate:-50% -92%}
+.mm-gob .mm-body{animation:fairy-bob 1.6s ease-in-out infinite alternate}
+@keyframes fairy-bob{to{translate:0 -3px}}
+.mm-gob .mm-body img{width:36px;height:48px;filter:drop-shadow(1px 0 #1a0c20) drop-shadow(-1px 0 #1a0c20) drop-shadow(0 -1px #1a0c20) drop-shadow(0 0 6px #ffc8f099)}
+.mm-gob .mm-body img.mm-torch{left:-4px;right:auto;top:14px;width:44px;height:24px;z-index:-1;opacity:.85;transform-origin:50% 40%;filter:drop-shadow(0 0 4px #bff4ffcc);animation:wing-flap .16s ease-in-out infinite alternate}
+@keyframes wing-flap{to{transform:scaleX(.62)}}
+.mm-gob:after{top:45%;width:100px;height:100px;background:radial-gradient(closest-side,#ffd6f466,#a8ecff33 50%,transparent)}
+.mm-dust{position:absolute;z-index:3;width:3px;height:3px;background:#fff6c0;box-shadow:4px 3px 0 #ffc8f0,-3px 5px 0 #bff4ff,1px 8px 0 #fff6c0;pointer-events:none;animation:dust .9s ease-out forwards}
+@keyframes dust{to{opacity:0;translate:0 10px}}
+.mm-gob:before{width:16px;height:4px;bottom:-6px;background:#0007}
+.mm-score{top:34%}
+/* Go: no explanation, just one big ember-lit button */
+.arena .actionbox.go-only{background:none;border:0;box-shadow:none;padding:0}
+.arena .actionbox.go-only :is(.turnline,h2,#help,#forecast){display:none}
+.arena .actionbox.go-only #actions{justify-content:center}
+.arena .actionbox.go-only #actions .act{min-width:150px;padding:10px 38px 12px;border:3px solid #ffd56b;border-radius:16px;background:radial-gradient(ellipse at 50% 30%,#d8642a,#8a2a12 70%);color:#fff3c7;
+  font:800 40px/1 var(--serif);letter-spacing:.08em;text-shadow:0 3px 0 #4a1408,0 0 14px #ffb34a;box-shadow:0 0 0 3px #3a1408,0 0 26px 6px #ff8a2a88,inset 0 -5px 0 #0004;animation:go-pulse 1.3s ease-in-out infinite alternate}
+.arena .actionbox.go-only #actions .act:hover{scale:1.06}
+@keyframes go-pulse{to{box-shadow:0 0 0 3px #3a1408,0 0 38px 12px #ffb34aaa,inset 0 -5px 0 #0004}}
+/* the score badge: big, crisp, above the fairy */
+.mm-score{position:absolute;right:auto!important;z-index:5;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 3px 0 #000a) drop-shadow(0 0 6px #0008)}
+.mm-tally{left:calc(100% + 4px);bottom:30%;translate:0 0}
+/* 30px gutter around the map */
+.arena{--map-gutter:30px}
+:root{--map-col:calc(clamp(150px,14vw,230px) + 60px)}
+/* During a Toast the combos show the cards; the hand row is hidden to keep the table clear. */
+.arena.toasting .hand-dock{visibility:hidden}
+/* Toast: the heading and explanation sit above the combos; "Score all remaining" stays below them. */
+.active-toast .scoring-seat .actionbox{display:contents}
+.active-toast .scoring-seat :is(.turnline,#prompt,#help){order:-1;pointer-events:auto;margin:0;padding:2px 18px;text-align:center;justify-content:center;background:#1c1208d9;color:#f6e7c4}
+.active-toast .scoring-seat .turnline{order:-3;padding-top:10px;border-radius:12px 12px 0 0;align-self:center;width:min(100%,640px)}
+.active-toast .scoring-seat #prompt{order:-2;align-self:center;width:min(100%,640px);color:#fff3d6}
+.active-toast .scoring-seat #help{order:-1;align-self:center;width:min(100%,640px);padding-bottom:10px;border-radius:0 0 12px 12px;margin-bottom:6px}
+.active-toast .scoring-seat #cardStage{order:0}
+.active-toast .scoring-seat #actions{order:1;justify-content:center;pointer-events:auto;margin-top:6px}
+.active-toast .scoring-seat .turnline{order:-3!important}
+.active-toast .scoring-seat #prompt{order:-2!important}
+.active-toast .scoring-seat #help{order:-1!important}
+/* the hand is hidden during Toasts, so the scoring area can use that space; the heading replaces the banner */
+.active-toast .scoring-seat{top:5%!important;bottom:8%!important}
+.active-toast[data-focus-owner="1"] .scoring-seat{top:30%!important;bottom:6%!important}
+.active-toast .toast-standard{display:none!important}
+.active-toast .scoring-seat #cardStage{max-height:none!important;overflow:visible}
+/* a wider cart bed: 15px of planking shows on each side of the deck */
+.cart-bed{left:-15px;right:-15px}
+.cart-bed:after{left:-23px;box-shadow:calc(var(--deck-w) * 1.15 + 34px) 0 #2e1d12,0 calc(var(--deck-h) * .6) #2e1d12,calc(var(--deck-w) * 1.15 + 34px) calc(var(--deck-h) * .6) #2e1d12}
+/* wheels sit fully outside the wider cart bed; the seer stands clear of the cart */
+.cart-bed:after{left:-27px;box-shadow:calc(var(--deck-w) * 1.15 + 42px) 0 #2e1d12,0 calc(var(--deck-h) * .6) #2e1d12,calc(var(--deck-w) * 1.15 + 42px) calc(var(--deck-h) * .6) #2e1d12}
+.arena .oracle{margin-left:calc(var(--person-size) * .5 + 14px)}
+.arena.toasting .deck-station{right:calc(99% - var(--deck-w) * 1.15 - 27px)}
+.arena.toasting .oracle{left:calc(1% + var(--deck-w) * 1.15 + 58px + var(--person-size) * .45)!important}
+.cart-bed:after{box-shadow:calc(var(--deck-w) * 1.15 + 52px) 0 #2e1d12,0 calc(var(--deck-h) * .6) #2e1d12,calc(var(--deck-w) * 1.15 + 52px) calc(var(--deck-h) * .6) #2e1d12}
+/* wheels: one pair anchored to each outer edge of the bed (the lower pair is a drop shadow of the upper) */
+.cart-bed:after{left:-9px!important;right:-9px!important;width:auto!important;top:14%;height:22%;background:none!important;border-left:6px solid #2e1d12;border-right:6px solid #2e1d12;border-radius:2px;box-shadow:none!important;filter:drop-shadow(0 calc(var(--deck-h) * .6) 0 #2e1d12)}
+/* the map, 25% narrower */
+.arena{--map-w:clamp(112px,10.5vw,172px)}
+:root{--map-col:calc(clamp(112px,10.5vw,172px) + 60px)}
+/* another 15% narrower */
+.arena{--map-w:clamp(96px,8.9vw,146px)}
+:root{--map-col:calc(clamp(96px,8.9vw,146px) + 60px)}
+/* the seer sprite is taller now (the jester hat), so it is drawn taller to keep the body the same size */
+.oracle-sprite{height:119%!important}
+/* why a combo card can't be stashed */
+.card .card-tag{position:absolute;left:50%;bottom:6px;translate:-50% 0;z-index:3;white-space:nowrap;padding:2px 8px;border-radius:9px;background:#2a1a10e6;border:1px solid #e8c48a;color:#ffe9b8;font:700 max(10px,7.5cqw)/1.3 var(--sans);pointer-events:none}
+.card.guarded{overflow:visible!important}
+.card .seer-guard{position:absolute;left:-34%;bottom:-4%;height:78%;width:auto;z-index:4;image-rendering:pixelated;scale:-1 1;pointer-events:none;filter:drop-shadow(0 3px 2px #0009)}
+/* seen from behind, the fairy's wings are in front of her */
+.mm-gob .mm-body[data-view="back"] img.mm-torch{z-index:2;opacity:.9}
+/* "Round N!" banner */
+.round-banner{position:absolute;z-index:30;left:50%;top:38%;translate:-50% -50%;display:grid;justify-items:center;gap:2px;padding:14px 46px 18px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 40%,#5a2a12f0,#2a1208f0 70%);border:3px solid #ffd56b;border-radius:18px;box-shadow:0 0 0 4px #3a1408,0 0 40px 10px #ff9a3a88;
+  animation:rb-in 1.9s cubic-bezier(.2,1.4,.4,1) both}
+.round-banner strong{font:800 clamp(42px,6.5cqw,84px)/1 var(--serif);color:#fff1c2;letter-spacing:.04em;text-shadow:0 4px 0 #6a2a0c,0 0 22px #ffb34a}
+.round-banner .rb-kicker{font:700 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#ffd56b}
+.round-banner:before,.round-banner:after{content:"✦";position:absolute;top:50%;font-size:28px;color:#ffe48a;text-shadow:0 0 10px #ffb34a;animation:rb-spark 1.9s ease-out both}
+.round-banner:before{left:-14px}.round-banner:after{right:-14px}
+@keyframes rb-in{0%{opacity:0;scale:.3;rotate:-8deg}22%{opacity:1;scale:1.12;rotate:2deg}34%{scale:1;rotate:0deg}78%{opacity:1;scale:1;translate:-50% -50%}100%{opacity:0;scale:.9;translate:-50% -90%}}
+@keyframes rb-spark{0%{opacity:0;scale:0}25%{opacity:1;scale:1.4}60%{opacity:1;scale:1;rotate:180deg}100%{opacity:0;rotate:300deg}}
+@media (prefers-reduced-motion:reduce){.round-banner,.round-banner:before,.round-banner:after{animation:none}}
+/* the animated bonfire: six frames stepped through like a sprite sheet */
+.fire-sprite{position:absolute;z-index:0;overflow:hidden;pointer-events:none;filter:brightness(.89) saturate(.91)}
+.fire-sprite img{display:block;width:600%;height:100%;image-rendering:pixelated;animation:fire-frames .75s steps(6) infinite}
+@keyframes fire-frames{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.fire-sprite img{animation:none}}
+.fire-sprite{filter:brightness(.86) saturate(.91);-webkit-mask-image:radial-gradient(ellipse 46% 52% at 50% 58%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 46% 52% at 50% 58%,#000 62%,transparent 100%)}
+/* the flames (only) are drawn again in front of the villagers and the storyteller */
+.fire-sprite.fire-front{z-index:3;-webkit-mask-image:none;mask-image:none}
+/* whoever stands nearer than the fire is drawn over its flames; those behind it are partly hidden by them */
+.arena .listener.front-of-fire,.arena .performer-you{z-index:4}
+/* lantern light: a soft warm halo over the painted lanterns that flickers gently */
+.lantern-glow{position:absolute;z-index:0;pointer-events:none;border-radius:50%;mix-blend-mode:screen;
+  background:radial-gradient(closest-side,#ffd27a88,#ffb04a44 35%,#ff8a2a1a 65%,transparent);animation:lantern-breathe var(--t,1.8s) ease-in-out var(--d,0s) infinite alternate}
+.lantern-glow:after{content:"";position:absolute;inset:38%;border-radius:50%;background:radial-gradient(closest-side,#fff4c899,transparent);animation:lantern-flick .23s steps(2) var(--d,0s) infinite}
+@keyframes lantern-breathe{0%{opacity:.7;scale:.92}60%{opacity:1;scale:1.04}100%{opacity:.82;scale:.97}}
+@keyframes lantern-flick{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.lantern-glow,.lantern-glow:after{animation:none}}
+/* fairies living at a palace */
+.mm-resident{position:absolute;z-index:3;width:18px;height:24px;translate:-50% -100%;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 0 4px #ffc8f0cc);animation:fairy-bob 1.4s ease-in-out infinite alternate}
+/* banners, bunting and meadow flowers: an 8-frame overlay of the painting, swaying gently in the breeze */
+.scene-sway-clip{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.scene-sway{position:absolute;overflow:hidden;filter:brightness(.89) saturate(.91)}
+.scene-sway img{display:block;width:100%;height:800%;image-rendering:pixelated;animation:scene-sway 3.6s steps(8) infinite}
+@keyframes scene-sway{to{transform:translateY(-100%)}}
+@media (prefers-reduced-motion:reduce){.scene-sway img{animation:none}}
+/* sits between the painted backdrop (body:before) and its vignette (body:after), so it is shaded exactly like the painting */
+.scene-sway-clip{position:fixed;inset:0;z-index:-1}
+/* the cart, deck and face-up prophecy always draw over villagers and the fire's front flames; the seer's reveal stays above it */
+.arena .deck-station{z-index:5}
+.arena .oracle.revealing{z-index:6}
+/* the rival's stash and shrine are for looking at only: no lift, tooltip, or sound on hover */
+.arena .rival-rack,.arena .rival-rack *,.arena .rival-shrine,.arena .rival-shrine *{pointer-events:none!important}
+#soundBtn{display:inline-grid;place-items:center;min-width:38px}
+#soundBtn svg{display:block}
+/* during pegging the action box shows no header or explanation (still read out to screen readers) */
+.arena .actionbox.pegging :is(.turnline,#prompt,#help){position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.arena .rival-row{display:flex;align-items:center;gap:14px}
+.arena .rival-row #tributePot{position:static;translate:none}
+/* "All told!": an open, empty storybook with a moth fluttering out, popped up when a storyteller runs out of cards */
+.all-told{display:none;align-items:center;gap:8px;padding:6px 14px 6px 10px;border:2px solid #ddb263;border-radius:999px;background:#2b1d12ee;color:#ffe6a8;font:700 15px var(--serif);text-shadow:0 1px 2px #000;box-shadow:0 4px 14px #0008,0 0 18px #ffcf6a33;white-space:nowrap;pointer-events:none}
+.all-told svg{image-rendering:pixelated;overflow:visible}
+.hand-dock.emptied .all-told,.rival-row.emptied .all-told{display:inline-flex;animation:told-pop .55s cubic-bezier(.3,1.6,.5,1) both}
+.hand-dock .all-told{position:absolute;left:50%;bottom:24px;translate:-50% 0;z-index:9}
+.all-told.small{padding:3px 9px 3px 6px;font-size:12px;gap:5px}.all-told.small svg{width:28px;height:20px}
+.all-told .moth{animation:moth-flit 1.8s ease-in-out infinite alternate}
+@keyframes told-pop{0%{scale:.2;opacity:0}100%{scale:1;opacity:1}}
+@keyframes moth-flit{0%{translate:0 0}50%{translate:2px -4px}100%{translate:-2px -7px}}
+@media (prefers-reduced-motion:reduce){.all-told,.all-told .moth{animation:none!important}}
+/* the guarding seer stands centred on the prophecy card */
+.card .seer-guard{left:50%!important;bottom:2%!important;translate:-50% 0}
+/* Toast: tap a card to stash it (its cost is on the card), or score the combo with the button below */
+.toast-group .card.stashable:enabled{cursor:pointer;box-shadow:0 0 0 2px #e9c46a99,1px 4px 7px #2119}
+.toast-group .card.stashable:enabled:hover{transform:translateY(-6px);box-shadow:0 0 0 3px #ffd77a,0 8px 14px #0007}
+.toast-group .card .stash-choice{position:absolute;left:6%;right:6%;bottom:22%;z-index:3;font:800 12px/1.2 var(--sans);letter-spacing:.02em;box-shadow:0 2px 4px #0006}
+.toast-group .card.too-costly .stash-choice{background:#3a2c22;color:#b9a68a;text-decoration:line-through}
+.toast-group > small{display:none}
+.arena .actionbox.idle :is(.turnline,#prompt,#help){display:none}
+/* the Tribute grail */
+#tributePot,.arena #tributePot,.arena .rival-row #tributePot,[data-dealer="1"] #tributePot{position:relative;left:auto;top:auto;translate:none;display:block;width:46px;height:58px;padding:0!important;border:0!important;background:none!important;z-index:3;pointer-events:none}
+.hand-dock #tributePot{position:absolute!important;left:calc(50% + var(--hand-half,300px) + 22px)!important;bottom:22px;width:58px;height:72px}
+#tributePot .grail-cup{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;filter:drop-shadow(0 0 1px #3a2208) drop-shadow(0 3px 3px #0008) drop-shadow(0 0 8px #ffd86455);z-index:2}
+#tributePot .grail-cards{position:absolute;left:50%;top:0;z-index:1}
+#tributePot .grail-cards .back{position:absolute;left:0;top:0;width:15px;height:21px;margin-left:-7px;border-radius:2px;transform-origin:50% 120%;rotate:calc(var(--k) * 16deg);translate:calc(var(--k) * 5px) calc(abs(var(--k)) * 2px);box-shadow:0 1px 2px #0008}
+.hand-dock #tributePot .grail-cards .back{width:19px;height:26px;margin-left:-9px}
+.grail-ghost{position:fixed!important;z-index:60!important;pointer-events:none;margin:0!important}
+.tribute-choice-phase #tributePot{filter:drop-shadow(0 0 6px #ffd86499)}
+/* every cup is upright and full of foaming ale */
+.toast-drink,.toasting .toast-drink{transform:none!important}
+.toast-drink{background:linear-gradient(#fff6dc 0 18%,#f3d79a 18% 24%,#e0a43a 24% 62%,#b8741c 62%)}
+.toast-drink.goblet{background:linear-gradient(#fff6dc 0 20%,#f6dc9e 20% 27%,#e7ab3e 27% 70%,#c07c22 70%);border-color:#ffe4c2}
+.toast-drink.wood-cup{background:linear-gradient(#fff6dc 0 20%,#f3d79a 20% 26%,transparent 26%),repeating-linear-gradient(90deg,#bd8150 0 2px,#87532c 2px 3px)}
+/* choosing the Tribute: the action box sits higher, clear of a hand card lifted on hover */
+.arena.tribute-choice-phase .scoring-seat .actionbox{translate:0 -80px}
+#cutCard.in-combo .card{visibility:hidden}
+/* the turn firefly */
+.turnfly{position:fixed;left:0;top:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .4s;margin:-14px 0 0 -16px}
+.turnfly.shown{opacity:1}
+.turnfly svg{display:block;image-rendering:pixelated;filter:drop-shadow(0 0 3px #ffe066) drop-shadow(0 0 10px #ffcf4aaa);animation:tf-bob 1.6s ease-in-out infinite alternate}
+.turnfly .tf-wings{animation:tf-flap .14s steps(2) infinite;transform-origin:8px 6px}
+.turnfly[data-who="1"] svg{scale:-1 1}
+@keyframes tf-bob{0%{translate:0 0}50%{translate:3px -5px}100%{translate:-2px -2px}}
+@keyframes tf-flap{50%{transform:scaleY(.4)}}
+@media (prefers-reduced-motion:reduce){.turnfly svg,.turnfly .tf-wings{animation:none}}
+.turnfly{margin:-21px 0 0 -24px}
+.turnfly svg{width:48px;height:42px}
+/* in flight the firefly blazes: a bright halo and a long warm glow */
+.turnfly svg{transition:filter .35s}
+.turnfly.traveling svg{filter:brightness(1.35) drop-shadow(0 0 4px #fff6b0) drop-shadow(0 0 14px #ffe066) drop-shadow(0 0 32px #ffcf4a) drop-shadow(0 0 56px #ffb43acc)}
+.turnfly:after{content:"";position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(closest-side,#ffe88a99,#ffcf4a44 45%,transparent);opacity:0;scale:.4;transition:opacity .35s,scale .35s;pointer-events:none;z-index:-1}
+.turnfly.traveling:after{opacity:1;scale:1}
+.turnfly:after{width:190px;height:190px;margin:-95px 0 0 -95px;background:radial-gradient(closest-side,#fff3b8cc,#ffd86a88 30%,#ffbf4a33 60%,transparent)}
+/* the Tribute grail stands on the ground beside the dealing storyteller, by the fire */
+.arena .performer #tributePot{position:absolute!important;left:auto!important;right:-62%!important;bottom:-2%!important;top:auto!important;width:calc(var(--person-size,48px) * .62)!important;height:calc(var(--person-size,48px) * .78)!important;z-index:1}
+.arena .performer-rival #tributePot{right:auto!important;left:-62%!important}
+.arena .performer #tributePot .grail-cards .back{width:calc(var(--person-size,48px) * .26);height:calc(var(--person-size,48px) * .36);margin-left:calc(var(--person-size,48px) * -.13)}
+/* the rival's hand, face up at the top while they count it */
+.arena #backs.face-up{display:flex;gap:3px}
+.arena #backs.face-up .card{zoom:.34;flex:none;width:136px;min-height:180px;padding:8px;box-shadow:0 3px 8px #0009;pointer-events:none}
+/* one label style everywhere: Avenir Next, bold, uppercase, widely spaced, cream with a dark shadow (as "Your rival's hand") */
+.arena :is(.stashhead strong,.corner-shrine > strong,.deck-station > span,.card-tag,.toast-group > strong,#handlabel,.all-told b,.meter-label,.count-label,.rival .tablelabel),
+.arena #hand .hand-slot.first-aside:before{
+  font-family:var(--sans)!important;font-weight:700!important;font-size:12px!important;letter-spacing:.13em!important;text-transform:uppercase!important;
+  color:#fff3d4;text-shadow:0 1px 4px #141a14,0 1px 2px #000}
+.arena .card .card-tag{font-size:10px!important;letter-spacing:.08em!important}
+.arena .toast-group > strong{color:#ffe9b0}
+.arena.toasting.rival-counting .rival{visibility:visible;z-index:7}
+.tribute-flight{position:fixed!important;z-index:60!important;margin:0!important;pointer-events:none;transform-origin:50% 50%}
+i.back.tribute-flight{display:block;border-radius:3px;box-shadow:0 3px 8px #0008}
+/* the grail's own layer, above the Toast panel */
+.arena > #tributePot{position:absolute!important;right:auto!important;bottom:auto!important;translate:none!important;width:calc(var(--person-size,48px) * .62)!important;height:calc(var(--person-size,48px) * .78)!important;z-index:20!important}
+.arena > #tributePot .grail-cards .back{width:calc(var(--person-size,48px) * .26);height:calc(var(--person-size,48px) * .36);margin-left:calc(var(--person-size,48px) * -.13)}
+.arena > #tributePot{z-index:26!important}
+.arena .stashhead,.arena .stashhead strong{white-space:nowrap}
+/* the seer stands at the cart's handle, hands resting on it */
+.arena .oracle{margin-left:calc(var(--person-size) * .5 + 2px);margin-top:calc(var(--person-size) * -.7)}
+.arena .oracle{margin-left:calc(var(--person-size) * .5 - 5px);margin-top:calc(var(--person-size) * -.7 - 6px)}
+/* after a hand card: "Use card from stash?" with a big "Finish boast" button */
+.arena .actionbox.stash-ask{background:none;border:0;box-shadow:none;padding:0}
+.arena .actionbox.stash-ask :is(.turnline,#help,#forecast){display:none}
+.arena .actionbox.stash-ask #prompt{font:700 30px/1.1 var(--serif);color:#fff3d4;text-shadow:0 2px 0 #3a1408,0 0 12px #000c;margin:0 0 10px}
+.arena .actionbox.stash-ask #actions{justify-content:center}
+.arena .actionbox.stash-ask #actions .act{min-width:200px;padding:10px 30px 12px;border:3px solid #ffd56b;border-radius:16px;background:radial-gradient(ellipse at 50% 30%,#d8642a,#8a2a12 70%);color:#fff3c7;
+  font:800 28px/1 var(--serif);letter-spacing:.04em;text-shadow:0 3px 0 #4a1408,0 0 14px #ffb34a;box-shadow:0 0 0 3px #3a1408,0 0 26px 6px #ff8a2a88,inset 0 -5px 0 #0004}
+.arena .actionbox.stash-ask #actions .act:hover{scale:1.06}
+/* "Add card from stash?": the playable stash cards wiggle to invite a tap */
+.arena.stash-ask .stash-rack:not(.rival-rack) .card:enabled:not(.ineligible){animation:stash-wiggle .9s ease-in-out infinite;transform-origin:50% 90%}
+.arena.stash-ask .stash-rack:not(.rival-rack) .card:enabled:not(.ineligible):nth-child(2n){animation-delay:-.45s}
+.arena.stash-ask .stash-rack:not(.rival-rack) .card:enabled:not(.ineligible):hover{animation:none}
+@keyframes stash-wiggle{0%,100%{rotate:0deg}20%{rotate:-4deg}40%{rotate:3.5deg}60%{rotate:-2.5deg}80%{rotate:1.5deg}}
+@media (prefers-reduced-motion:reduce){.arena.stash-ask .stash-rack .card{animation:none!important}}
+/* hand cards only lift (and preview) when you can actually do something with them */
+.arena #hand .hand-slot:hover .card:disabled,.arena #hand .hand-slot:hover .card.ineligible{transform:none!important}
+.arena #hand .hand-slot:has(.card:disabled):hover{z-index:auto}
+.arena #hand .hand-slot:hover .card:disabled .peg-preview,.hand-slot:has(.card:disabled):hover .peg-preview{display:none!important}
+.arena #hand .card:disabled{cursor:default}
+.arena .stash-rack .card:disabled:hover,.arena .stash-rack .card:disabled:focus-visible{transform:none!important;box-shadow:1px 4px 7px #2119!important;z-index:auto!important;cursor:default}
+/* "Add card from stash?": drawn above the grail, in the label font; the stash cards wiggle just once */
+.arena .actionbox.stash-ask{z-index:30}
+.arena .actionbox.stash-ask #prompt{font-family:var(--sans)!important;font-weight:700!important;font-size:22px!important;letter-spacing:.13em;text-transform:uppercase;color:#fff3d4;text-shadow:0 1px 4px #141a14,0 2px 3px #000,0 0 14px #000c}
+.arena.stash-ask .stash-rack:not(.rival-rack) .card:enabled:not(.ineligible){animation-iteration-count:1}
+/* no little play-by-play captions on screen ("The crowd rises." etc.); still announced to screen readers */
+.arena .arena-caption,.arena.acclaim .arena-caption{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;opacity:0!important}
+/* words and buttons sit above the grail and the firefly */
+.arena .actionbox{z-index:30}
+.arena > #tributePot{z-index:8!important}
+.turnfly{z-index:19}
+.grail-ghost{z-index:19!important}
+/* the seer stands in front of the cart (hands on its handle) */
+.arena .oracle,.arena .oracle.revealing{z-index:6}
+/* the rival's Toast choice, lit up just before it moves */
+#cardStage .card.rival-pick{transform:translateY(-6px) scale(1.06)!important;box-shadow:0 0 0 3px #ffd56b,0 0 18px 4px #ffcf4aaa,0 6px 12px #0008!important;z-index:5;transition:transform .12s,box-shadow .12s}
+/* nothing to say or do: the action box disappears entirely (no empty little box) */
+.arena .actionbox.idle{visibility:hidden}
+/* disabled buttons look clearly off (e.g. "Send to Tribute" until both cards are chosen) */
+.arena .act:disabled,.arena button.act[disabled]{filter:brightness(.5) saturate(.4);opacity:1;cursor:default;box-shadow:none!important;animation:none!important}
+.arena .act:disabled:hover{scale:1!important}
+/* one typeface for everything outside the cards: the label font (Avenir Next, bold, uppercase, spaced) */
+.arena :not(.card,.card *,svg,svg *,canvas),.game-tools button{
+  font-family:var(--sans)!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.1em}
+/* an action box with nothing visible in it (e.g. your boast, where you just tap a card) is not drawn at all */
+.arena .actionbox.pegging:not(.go-only):not(.stash-ask):not(:has(#actions > *)),
+.arena .actionbox:not(:has(#actions > *)):has(#prompt:empty){visibility:hidden}
+/* disabled cards ignore the pointer entirely: no hover, lift, preview, focus or sound */
+.arena .card:disabled,.arena .card.ineligible,.arena #hand .hand-slot:has(> .card:disabled),.arena #hand .hand-slot:has(.card.ineligible){pointer-events:none!important}
+/* "Finish boast": a quaint little wooden sign, not a fiery banner */
+.arena .actionbox.stash-ask #actions .act{min-width:0;padding:7px 18px 8px;border:2px solid #6b4526;border-radius:10px;
+  background:linear-gradient(#f6e7c4,#e8d1a2);color:#5a3a1e;font-size:14px!important;letter-spacing:.12em;text-shadow:0 1px 0 #fff8e4;
+  box-shadow:0 2px 0 #4a2e18,0 4px 8px #0006,inset 0 1px 0 #fffaf0;animation:none}
+.arena .actionbox.stash-ask #actions .act:hover{scale:1;translate:0 -1px;background:linear-gradient(#fff2d4,#f0dcb0)}
+.arena .actionbox.stash-ask #actions .act:active{translate:0 1px;box-shadow:0 1px 0 #4a2e18,0 2px 4px #0006}
+/* boast-time buttons ("Enshrine nothing", "Finish boast" …): no panel or shadow behind them, one little wiggle as they appear */
+.arena .actionbox.pegging,.arena .actionbox.stash-ask{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.arena .actionbox.pegging::before,.arena .actionbox.pegging::after,.arena .actionbox.stash-ask::before,.arena .actionbox.stash-ask::after{display:none!important}
+.arena .actionbox.pegging #actions .act,.arena .actionbox.stash-ask #actions .act{box-shadow:none!important;filter:none;animation:stash-wiggle .7s ease-in-out 1 both}
+.arena .actionbox.pegging #actions .act:active,.arena .actionbox.stash-ask #actions .act:active{box-shadow:none!important}
+/* every button hints it can be pressed: hover lifts it a touch, warms it and grows a soft glow ring */
+:is(.arena,.game-tools,dialog) button:not(.card):not(:disabled){cursor:pointer;transition:translate .14s ease,filter .14s ease}
+:is(.arena,.game-tools,dialog) button:not(.card):not(:disabled):hover{translate:0 -2px!important;filter:brightness(1.12) saturate(1.1)!important}
+:is(.arena,.game-tools,dialog) button:not(.card):not(:disabled):active{translate:0 1px!important;filter:brightness(.95)!important;transition-duration:.05s}
+
+/* calls to action speak in a soft storybook serif */
+.arena button.act,.arena #actions button,.arena .act{font-family:var(--cute)!important;font-weight:700!important;text-transform:none!important;letter-spacing:.01em!important;font-size:17px}
+/* the stash question is a call to action too */
+.arena .actionbox.stash-ask #prompt{font-family:var(--cute)!important;font-weight:700!important;text-transform:none!important;letter-spacing:.01em!important;font-size:28px!important}
+/* card reference: what each suit is for, above the deck */
+.suit-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px}
+.suit-row{padding:10px 12px;border-radius:10px;background:#fffaf0;border:1px solid var(--line);border-left:5px solid var(--gold)}
+.suit-row-0{border-left-color:#e2733d}.suit-row-1{border-left-color:#8b76c4}.suit-row-2{border-left-color:#7fae7a}.suit-row-3{border-left-color:#d9a93a}
+.suit-row strong{display:flex;align-items:center;gap:6px;font-family:var(--cute)!important;font-size:17px;text-transform:none!important;letter-spacing:0!important;color:var(--ink)}
+.suit-row strong svg{width:16px;height:16px}
+.suit-row em{display:block;font-style:normal;font-size:11px;color:var(--dim);margin:2px 0 6px}
+.suit-row p{margin:0;font:400 13px/1.4 var(--serif)!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)}
+.shrine-name .suit-tip{display:none!important}
+/* the count sits a little up and left, out in the clearing */
+.arena .midtable .tablegroup:last-child{right:27%!important;top:35%!important}
+/* reminder of the values making up the count */
+#countTrail{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:180px;margin:2px auto 0;font:700 13px/1.2 var(--sans);color:#f3dcb6;text-transform:none!important;letter-spacing:.02em!important}
+#countTrail:empty{display:none}
+#countTrail .plus{opacity:.5}
+#countTrail .preview{color:#ffd56b;text-decoration:underline dotted}
+/* stashes swap corners: the rival's stash on the left, yours at the bottom right beside your hand */
+.arena .stash-rack:not(.rival-rack){left:auto!important;right:calc(var(--map-w,0px) + var(--map-gutter,0px) * 2 + 1%)!important;top:auto!important;bottom:2%!important;height:auto!important;max-height:46%;justify-content:flex-end}
+/* the seer draws above the villagers (and still in front of his cart) */
+.arena .oracle,.arena .oracle.revealing{z-index:14!important}
+/* buttons in jewel tones instead of brown: gem-teal calls to action (the colour of the 💎),
+   and a berry-violet "Stash" tag, with a little shine sweeping across on hover */
+:root{--gem-hi:#7fe3e0;--gem:#2bb3b8;--gem-lo:#16707e;--gem-edge:#0f4f5c;--berry-hi:#e6a3f0;--berry:#b25fd0;--berry-lo:#7a3399}
+.arena .act:not(:disabled),.arena .actionbox.stash-ask #actions .act:not(:disabled),.arena .actionbox.go-only #actions .act:not(:disabled),
+.toast-group .act:not(:disabled),.toast-group .act.primary:not(:disabled){
+  position:relative;overflow:hidden;border:2px solid var(--gem-edge)!important;border-radius:12px!important;
+  background:linear-gradient(180deg,var(--gem-hi) 0%,var(--gem) 45%,var(--gem-lo) 100%)!important;color:#fff!important;
+  text-shadow:0 1px 0 #0d4b55,0 0 6px #0b3d4688!important}
+.arena .act:not(:disabled)::after,.toast-group .act:not(:disabled)::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,#ffffff88 45%,transparent 60%);translate:-120% 0;transition:translate .5s ease}
+.arena .act:not(:disabled):hover::after,.toast-group .act:not(:disabled):hover::after{translate:120% 0}
+.toast-group .act:not(:disabled):hover,.arena .act:not(:disabled):hover{background:linear-gradient(180deg,#a2f0ec 0%,#3cc6c9 45%,#1a8191 100%)!important}
+.toast-group .act:disabled,.arena .act:disabled{background:#4d5a5a!important;color:#c9d3d0!important;border-color:#3a4545!important;text-shadow:none!important}
+/* the stash tag on Toast cards */
+.toast-group .card .stash-choice{border-radius:9px;border:2px solid #5a2373;background:linear-gradient(180deg,var(--berry-hi),var(--berry) 50%,var(--berry-lo));color:#fff;text-shadow:0 1px 0 #4a1a60;
+  font-family:var(--cute)!important;font-weight:700!important;text-transform:none!important;font-size:13px!important}
+.toast-group .card.stashable:hover .stash-choice{filter:brightness(1.12);scale:1.05}
+.toast-group .card.too-costly .stash-choice{background:#4a3f4f;border-color:#3a3040;color:#b8aabd;text-shadow:none}
+/* the guarding seer stands centred on the card, both ways */
+.card .seer-guard{top:50%!important;bottom:auto!important;translate:-50% -50%!important}
+/* "Your Toast" says it all: no little "Toast" eyebrow above it */
+.arena.active-toast .actionbox .turnline,.arena.toasting .actionbox .turnline{display:none!important}
+/* during the Toast the seer's cart parks just right of the rival's stash, not on top of it */
+/* the grail stands behind your hand's cards (still in front of the villagers) */
+.arena > #tributePot{z-index:5!important}
+/* no gold focus ring on the action buttons (they're focused automatically when they appear) */
+.arena #actions .act:focus,.arena #actions .act:focus-visible,.toast-group .act:focus,.toast-group .act:focus-visible{outline:none!important;box-shadow:none!important}
+/* "Go!" popping over the rival when they can't play */
+.go-pop{position:fixed;z-index:40;translate:-50% -100%;pointer-events:none;font:700 34px/1 var(--cute);color:#fff6d8;
+  -webkit-text-stroke:2px #5a2a10;paint-order:stroke fill;text-shadow:0 3px 0 #5a2a10,0 0 14px #ffb84a99;
+  animation:go-pop 1.05s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes go-pop{0%{scale:.2;opacity:0;rotate:-14deg}22%{scale:1.25;opacity:1;rotate:6deg}38%{scale:.95;rotate:-3deg}52%{scale:1.05;rotate:0deg}80%{scale:1;opacity:1;translate:-50% -112%}100%{scale:.9;opacity:0;translate:-50% -135%}}
+@media (prefers-reduced-motion:reduce){.go-pop{animation:none}}
+/* your stash: one long row of six, a second row from the seventh card */
+.arena .stash-rack:not(.rival-rack){width:auto!important;max-width:none!important;max-height:none!important;overflow:visible!important}
+.arena .stash-rack:not(.rival-rack) .stashhead{justify-content:flex-end}
+.arena #stash.compact{display:grid;grid-template-columns:repeat(6,auto);justify-content:end;justify-items:center;align-items:start;gap:4px}
+.arena #stash.compact > .card:last-child:nth-child(odd){grid-column:auto;justify-self:center}
+.arena .stash-rack:not(.rival-rack){z-index:7!important}
+.arena #stash.compact .card{zoom:.42!important}
+.arena .stash-rack:not(.rival-rack) .stashhead{width:max-content;margin-left:auto}
+.arena .stash-rack:not(.rival-rack){right:1.2%!important}
+/* ole-tyme painted signs instead of glossy web buttons:
+   deep enamel pine for calls to action, plum ribbon for "Stash", each with a cream pinstripe inset like an old shop label */
+:root{--sign:#2f5a4f;--sign-lo:#22423a;--sign-edge:#16302a;--plum:#7b3a55;--plum-lo:#5c2840;--plum-edge:#3e1a2b;--cream:#f4e6c4}
+.arena .act:not(:disabled),.arena .actionbox.stash-ask #actions .act:not(:disabled),.arena .actionbox.go-only #actions .act:not(:disabled),
+.toast-group .act:not(:disabled),.toast-group .act.primary:not(:disabled){
+  background:linear-gradient(180deg,var(--sign),var(--sign-lo))!important;border:2px solid var(--sign-edge)!important;border-radius:7px!important;
+  color:var(--cream)!important;text-shadow:0 1px 0 #0d1f1a!important;
+  box-shadow:inset 0 0 0 2px var(--sign-lo),inset 0 0 0 3px #f4e6c499!important}
+.arena .act:not(:disabled)::after,.toast-group .act:not(:disabled)::after{display:none!important}
+.toast-group .act:not(:disabled):hover,.arena .act:not(:disabled):hover{background:linear-gradient(180deg,#386b5e,#284d43)!important}
+.toast-group .card .stash-choice{padding:6px 4px 7px!important;border-radius:5px!important;border:2px solid var(--plum-edge)!important;
+  background:linear-gradient(180deg,var(--plum),var(--plum-lo))!important;color:var(--cream)!important;text-shadow:0 1px 0 #2a0f1c!important;
+  box-shadow:inset 0 0 0 2px var(--plum-lo),inset 0 0 0 3px #f4e6c488,0 2px 4px #0006!important}
+.toast-group .card.too-costly .stash-choice{background:#5a5050!important;border-color:#3a3333!important;color:#cfc3b3!important;box-shadow:inset 0 0 0 2px #4a4242,inset 0 0 0 3px #cfc3b355!important}
+.arena #stash.compact{grid-template-columns:repeat(5,auto)!important}
+/* with cards in your stash, a big hand shifts a little left and fans a bit tighter, keeping a clear gap before the stash */
+.arena:has(#stash .card) #hand:has(.hand-slot:nth-child(5)){translate:-30px 0}
+.arena:has(#stash .card) #hand:has(.hand-slot:nth-child(6)){translate:-54px 0}
+.arena:has(#stash .card) #hand:has(.hand-slot:nth-child(6)) .hand-slot+.hand-slot{margin-left:-39px}
+.arena:has(#stash .card) #hand:has(.hand-slot:nth-child(7)) .hand-slot+.hand-slot{margin-left:-62px}
+.arena.tribute-choice-phase:has(#stash .card) #hand:has(.hand-slot:nth-child(6)) .hand-slot+.hand-slot{margin-left:-62px}
+/* ── Enshrining: a little ceremony that takes over the clearing ── */
+.offering-veil{position:absolute;inset:-2px;z-index:23;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s;overflow:hidden;
+  background:radial-gradient(ellipse 50% 45% at 50% 48%,#ffd77a26,#0000 70%),radial-gradient(ellipse at 50% 48%,#07090799,#040504ee 70%)}
+.arena.offering .offering-veil{opacity:1;visibility:visible;transition:opacity .45s ease}
+.offering-rays{position:absolute;left:50%;top:48%;width:160vmax;height:160vmax;translate:-50% -50%;
+  background:repeating-conic-gradient(from 0deg,#ffe3a024 0deg 6deg,#0000 6deg 20deg);
+  -webkit-mask:radial-gradient(circle,#000 0,#000 10%,#0000 42%);mask:radial-gradient(circle,#000 0,#000 10%,#0000 42%);animation:offering-rays 40s linear infinite}
+@keyframes offering-in{from{opacity:0}}
+@keyframes offering-rays{to{rotate:360deg}}
+.arena.offering .actionbox{display:none!important}
+.arena.offering #cardStage{z-index:24!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;translate:-50% -50%;
+  width:min(92%,1060px);max-height:none!important;overflow:visible!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.offering-panel{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;padding:22px 26px 24px;border-radius:18px;
+  background:linear-gradient(180deg,#2b2233f2,#1b1622f2);border:2px solid #c9a45a;box-shadow:0 0 0 4px #1b1622,0 0 0 5px #c9a45a77,0 20px 60px #000c,0 0 80px #ffcf6a33;
+  animation:offering-rise .55s cubic-bezier(.2,1.3,.4,1) both}
+.offering-panel::before,.offering-panel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(2px 2px at 12% 30%,#fff6cf,#0000),radial-gradient(2px 2px at 82% 22%,#fff6cf,#0000),radial-gradient(1.5px 1.5px at 30% 80%,#ffe39a,#0000),radial-gradient(2px 2px at 64% 70%,#fff6cf,#0000),radial-gradient(1.5px 1.5px at 92% 60%,#ffe39a,#0000),radial-gradient(1.5px 1.5px at 6% 66%,#fff6cf,#0000);
+  animation:offering-twinkle 3.2s ease-in-out infinite}
+.offering-panel::after{animation-delay:-1.6s;scale:-1 1}
+@keyframes offering-rise{from{opacity:0;translate:0 26px;scale:.94}}
+@keyframes offering-twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.offering-title{margin:0;font:700 26px/1.1 var(--cute)!important;text-transform:none!important;letter-spacing:.01em!important;color:#ffe9b0;text-shadow:0 2px 0 #3a2410,0 0 18px #ffcf6a88}
+.offering-body{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap}
+.offering-panel .table-cards{gap:8px;padding:0}
+.shrine-altar{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 10px 0}
+.shrine-altar::before{content:"";position:absolute;left:50%;top:52%;width:300px;height:300px;translate:-50% -50%;z-index:-1;border-radius:50%;
+  background:repeating-conic-gradient(#ffe39a55 0 8deg,#0000 8deg 22deg);-webkit-mask:radial-gradient(circle,#000 25%,#0000 68%);mask:radial-gradient(circle,#000 25%,#0000 68%);animation:offering-rays 14s linear infinite}
+.altar-card{scale:1.12;box-shadow:0 0 0 3px #ffd56b,0 0 26px 6px #ffcf4a99,0 10px 20px #000a!important;animation:altar-float 2.6s ease-in-out infinite}
+@keyframes altar-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.altar-callout{padding:6px 14px 7px;border-radius:6px;border:2px solid var(--plum-edge,#3e1a2b);background:linear-gradient(180deg,#7b3a55,#5c2840);color:#f4e6c4;
+  box-shadow:inset 0 0 0 2px #5c2840,inset 0 0 0 3px #f4e6c488;font:700 15px/1 var(--cute)!important;text-transform:none!important;letter-spacing:.02em!important;white-space:nowrap}
+.altar-cost{margin-top:8px;font:700 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#ffe08a}
+.altar-cost.paid{color:#bdf2a8}
+.offering-panel .shrine-confirm{margin-top:2px;font-size:19px!important;padding:9px 26px 10px!important}
+.offering #cardStage .card:enabled:not(.selected):hover{translate:0 -4px}
+/* the shrine flares when a card joins it */
+.shrine.consecrated{animation:shrine-flare 1.5s ease-out}
+@keyframes shrine-flare{0%{filter:brightness(1);scale:1}18%{filter:brightness(1.8) drop-shadow(0 0 14px #ffd56b);scale:1.18}100%{filter:brightness(1);scale:1}}
+@media (prefers-reduced-motion:reduce){.arena.offering::before,.offering-panel,.offering-panel::before,.offering-panel::after,.altar-card,.shrine-altar::before{animation:none!important}}
+/* the panel rises once, then holds still while you pick */
+.offering-panel.steady{animation:none}
+/* a chosen payment card tips over, lifts and glows: unmistakably picked */
+.offering-panel .table-cards .card{transition:rotate .18s cubic-bezier(.3,1.5,.5,1),translate .18s cubic-bezier(.3,1.5,.5,1),box-shadow .18s}
+.offering-panel .table-cards .card.selected{rotate:-8deg;translate:0 -14px;box-shadow:0 0 0 3px #ffd56b,0 0 18px 4px #ffcf4aaa,0 12px 18px #000a!important;z-index:2}
+.offering-panel .table-cards .card.selected:nth-child(even){rotate:8deg}
+.offering-panel .table-cards .card.selected::after{content:"✓";position:absolute;top:-10px;right:-10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  background:#2f5a4f;color:#f4e6c4;font:700 14px/1 var(--sans);box-shadow:0 0 0 2px #f4e6c4,0 2px 4px #0008}
+.offering-panel.steady .table-cards .card{animation:none}
+.offering-panel .table-cards .card.selected::after{top:5px;right:5px}
+.shrine-altar{isolation:isolate}
+/* the rival storyteller stands a step back from the fire */
+.arena .performer-rival{bottom:64%}
+/* autoplay toggle in the top tools */
+.game-tools .autoplay-toggle{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #a98053;border-radius:6px;background:#1e1a16cc;color:#fff1cf;
+  font:700 12px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
+.game-tools .autoplay-toggle[aria-pressed="true"]{background:#2f5a4f;border-color:#ffe08a;color:white}
+.game-tools #autoStats{align-self:center;padding:0 4px;color:#ffe08a;font:700 12px/1 var(--sans);letter-spacing:.08em;white-space:nowrap}
+/* the Toast panel never runs off screen: with lots of combos the combos scroll inside it, and "Score all" stays in view below */
+.active-toast .scoring-seat{justify-content:flex-start!important}
+.active-toast .scoring-seat #cardStage{flex:0 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain;padding:14px 8px 10px!important;scrollbar-width:thin;scrollbar-color:#c9a45a #0000}
+.active-toast .scoring-seat .actionbox{flex:0 0 auto!important;max-height:none!important}
+/* "Add card from stash?" sits higher, and its box is as wide as its words so nothing gets clipped */
+.arena .actionbox.stash-ask{bottom:calc(clamp(135px,22%,205px) + 56px)!important;width:max-content!important;max-width:min(92vw,900px)!important;overflow:visible!important;padding:6px 18px!important}
+.arena .actionbox.stash-ask #prompt{white-space:nowrap;overflow:visible!important}
+/* no glowing ring around the suggested button */
+.arena .actionbox.stash-ask #actions .act,.arena .actionbox.stash-ask #actions .act.suggested,.arena #actions .act.suggested{outline:none!important}
+.arena #actions .act.suggested::before{display:none!important}
+.arena .actionbox.stash-ask #actions .act{font-size:19px!important;padding:9px 28px 10px!important}
+/* every Toast panel sits at the top of the screen (it may cover the rival's hand) */
+.active-toast[data-focus-owner="1"] .scoring-seat,.active-toast .scoring-seat{top:5%!important;bottom:8%!important;z-index:20}
+#roundtag.final{color:#ffe08a;border-color:#c9a45a;box-shadow:0 0 12px #ffcf4a66}
+/* no count meter during the Toast */
+.arena.toasting .midtable .tablegroup:last-child{display:none!important}
+/* your gains pop up low, just above your hand; the rival's stay up top */
+#pegAward[data-who="you"]{top:auto;bottom:calc(clamp(150px,25cqh,235px) + 40px)}
+/* the Tribute Toast is a little ceremony too: turning gold rays behind the panel, the clearing softly dimmed */
+.arena.tribute-glow .offering-veil{opacity:1;visibility:visible;transition:opacity .6s ease;z-index:19;
+  background:radial-gradient(ellipse 50% 45% at 50% 40%,#ffd77a2e,#0000 70%),radial-gradient(ellipse at 50% 40%,#07090766,#040504cc 75%)}
+.arena.tribute-glow .offering-rays{top:40%}
+.arena.tribute-glow .scoring-seat{z-index:21!important}
+.arena.tribute-glow .scoring-seat #cardStage{box-shadow:0 0 0 2px #c9a45a,0 0 60px #ffcf6a44!important}
+.arena.active-toast .rival > .tablelabel{visibility:hidden}
+/* the Toast always carries its title, whoever is toasting and even while points and cards are flying */
+.arena.active-toast .actionbox,.arena.active-toast .actionbox.idle{visibility:visible!important}
+.arena.active-toast .actionbox #prompt,.arena.active-toast .actionbox.idle #prompt{display:block!important;visibility:visible!important}
+/* a shrine card whose ability fires pops forward and glows for a moment */
+.shrine .card.spotlit,.shrine .shrine-name.spotlit{position:relative;z-index:30;animation:spotlit 1.4s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes spotlit{0%{scale:1;filter:none}15%{scale:1.9;filter:brightness(1.25) drop-shadow(0 0 12px #ffd56b)}70%{scale:1.7;filter:brightness(1.15) drop-shadow(0 0 10px #ffd56b)}100%{scale:1;filter:none}}
+@media (prefers-reduced-motion:reduce){.shrine .card.spotlit,.shrine .shrine-name.spotlit{animation:none;outline:3px solid #ffd56b}}
+/* handled Toast combos stay put, stamped */
+.toast-group.done{position:relative}
+.toast-group.done .table-cards{filter:saturate(.55) brightness(.7)}
+.toast-group.done .card{pointer-events:none}
+.toast-group .done-stamp{position:absolute;left:50%;top:52%;translate:-50% -50%;rotate:-8deg;z-index:6;padding:6px 18px 7px;border-radius:6px;
+  font:700 26px/1 var(--cute);letter-spacing:.02em;color:#f4e6c4;border:3px solid #f4e6c4;box-shadow:0 4px 12px #000a,inset 0 0 0 2px #0003;
+  pointer-events:none}
+.toast-group .done-stamp.fresh{animation:stamp-in .35s cubic-bezier(.2,1.5,.4,1) both}
+.toast-group.done-scored .done-stamp{background:#2f5a4fee}
+.toast-group.done-stashed .done-stamp{background:#7b3a55ee}
+.toast-group.done-broken .done-stamp{background:#5a5050ee;color:#e8ddd0;border-color:#e8ddd0}
+@keyframes stamp-in{from{scale:2.2;opacity:0}}
+
+/* enshrine price: one coin-slot per card owed, filling as you pick */
+.altar-pips{display:flex;gap:6px;margin-top:2px}
+.altar-pips i{width:14px;height:14px;border-radius:50%;border:2px solid #ffe08a;background:#0004;box-shadow:inset 0 1px 2px #0008;transition:background .2s,scale .2s}
+.altar-pips i.paid{background:radial-gradient(circle at 35% 35%,#fff3c4,#e9b84a 60%,#a8741e);scale:1.15;box-shadow:0 0 8px #ffcf4aaa}
+/* handled combos shrink down at the bottom of the Toast */
+.toast-group.done{zoom:.62}
+.toast-group.done .done-stamp{font-size:30px}
+.toast-break{flex-basis:100%;height:0}
+/* "Shrine complete!" banner */
+.shrine-complete{position:absolute;left:50%;top:42%;translate:-50% -50%;z-index:45;pointer-events:none;padding:18px 40px 20px;border-radius:14px;
+  background:linear-gradient(180deg,#3a2a14f0,#22180cf0);border:3px solid #ffd56b;box-shadow:0 0 0 5px #22180c,0 0 0 6px #ffd56b88,0 0 80px #ffcf4a88;
+  animation:banner-in .55s cubic-bezier(.2,1.5,.4,1) both}
+.shrine-complete b{font:700 clamp(34px,5cqw,60px)/1 var(--cute);color:#ffe9a8;text-shadow:0 3px 0 #6b3d10,0 0 22px #ffcf4a}
+.shrine-complete.leaving{animation:banner-out .3s ease-in both}
+@keyframes banner-in{from{scale:.3;opacity:0;rotate:-6deg}}
+@keyframes banner-out{to{scale:1.3;opacity:0}}
+/* the winner screen */
+.arena.winning .offering-veil{opacity:1;visibility:visible;transition:opacity .7s ease;z-index:40}
+.winner-screen{position:fixed;inset:auto;margin:0;left:50%;top:50%;translate:-50% -50%;z-index:41;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:min(520px,86%);
+  padding:28px 44px 30px;border-radius:20px;text-align:center;background:linear-gradient(180deg,#2b2233f4,#1b1622f4);border:2px solid #c9a45a;
+  box-shadow:0 0 0 5px #1b1622,0 0 0 6px #c9a45a88,0 24px 70px #000d,0 0 120px #ffcf6a55;animation:offering-rise .7s cubic-bezier(.2,1.3,.4,1) .2s both}
+.winner-screen::before,.winner-screen::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(2px 2px at 12% 30%,#fff6cf,#0000),radial-gradient(2px 2px at 82% 22%,#fff6cf,#0000),radial-gradient(1.5px 1.5px at 30% 80%,#ffe39a,#0000),radial-gradient(2px 2px at 64% 70%,#fff6cf,#0000),radial-gradient(1.5px 1.5px at 92% 60%,#ffe39a,#0000),radial-gradient(1.5px 1.5px at 6% 66%,#fff6cf,#0000);
+  animation:offering-twinkle 3.2s ease-in-out infinite}
+.winner-screen::after{animation-delay:-1.6s;scale:-1 1}
+.winner-why{font:700 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e9cf8f}
+.winner-screen h2{margin:0;font:700 clamp(40px,6cqw,68px)/1.05 var(--cute)!important;text-transform:none!important;letter-spacing:.01em!important;color:#ffe9a8;text-shadow:0 3px 0 #6b3d10,0 0 26px #ffcf4a99}
+.winner-screen.winner-rival h2{color:#d8e6ff;text-shadow:0 3px 0 #23345a,0 0 26px #8fb4ff88}
+.winner-margin{margin:0;font:700 30px/1 var(--cute);color:#fff3d4;text-transform:none!important;letter-spacing:0!important}
+.winner-count{display:inline-block;min-width:1.4em;font-variant-numeric:tabular-nums;color:#ffdb61}
+.winner-count.landed{animation:award-pop .45s cubic-bezier(.2,1.6,.4,1)}
+.winner-screen > *{flex-shrink:0}
+.winner-screen .winner-new{display:inline-flex;align-items:center;justify-content:center;min-height:44px;line-height:1.25;white-space:nowrap;margin-top:8px;font-size:19px!important;padding:9px 28px 10px!important}
+.shrine-complete,.shrine-complete b{text-align:center;font-family:var(--cute)!important;text-transform:none!important;letter-spacing:.01em!important;white-space:nowrap}
+.arena.winning .actionbox,.arena.winning .toast-standard,.arena.winning #cardStage{display:none!important}
+.winner-screen *{text-transform:none}
+.winner-screen .winner-why{text-transform:uppercase!important;font-family:var(--sans)!important}
+/* winner screen: the fairy and the finished shrine */
+.winner-fairy{position:absolute;top:-58px;right:-30px;width:84px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 14px #ffe6a0) drop-shadow(0 4px 4px #0008);
+  animation:winner-fairy-in 1s cubic-bezier(.2,1.2,.4,1) .5s both,winner-fairy-bob 2.4s ease-in-out 1.5s infinite}
+@keyframes winner-fairy-in{from{translate:220px -160px;rotate:30deg;opacity:0;scale:.4}}
+@keyframes winner-fairy-bob{0%,100%{translate:0 0;rotate:-4deg}50%{translate:-6px -12px;rotate:5deg}}
+.winner-shrine{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:6px}
+.winner-shrine-label{font:700 13px/1 var(--sans)!important;letter-spacing:.14em;text-transform:uppercase!important;color:#ffe08a}
+.winner-screen{max-width:92%;max-height:88%;overflow:auto;box-sizing:border-box}
+.winner-shrine{width:100%}
+.winner-shrine-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.winner-shrine-cards .card{zoom:.6;pointer-events:none;box-shadow:0 0 0 2px #ffd56b,0 0 16px #ffcf4a77!important;animation:shrine-card-in .5s cubic-bezier(.2,1.4,.4,1) both}
+.winner-shrine-cards .card:nth-child(2){animation-delay:.12s}.winner-shrine-cards .card:nth-child(3){animation-delay:.24s}.winner-shrine-cards .card:nth-child(4){animation-delay:.36s}
+@keyframes shrine-card-in{from{translate:0 30px;opacity:0;rotate:-8deg}}
+@media (prefers-reduced-motion:reduce){.winner-fairy,.winner-shrine-cards .card{animation:none}}
+.winner-shrine-cards .card{width:136px!important;min-width:136px;min-height:190px;flex:0 0 auto}
+/* winner fairy with her wings (same art as on the minimap), fluttering */
+.winner-fairy{display:block;width:84px;height:112px}
+.winner-fairy img{position:absolute;image-rendering:pixelated}
+.winner-fairy img:last-child{left:0;top:0;width:84px;height:112px}
+.winner-fairy .winner-wings{left:-9px;top:33px;width:103px;height:56px;z-index:-1;opacity:.9;transform-origin:50% 40%;filter:drop-shadow(0 0 6px #bff4ffcc);animation:wing-flap .16s ease-in-out infinite alternate}
+.winner-fairy{isolation:isolate}
+.shrine-complete span{display:block;margin-top:8px;text-align:center;font:700 16px/1 var(--sans)!important;letter-spacing:.16em;text-transform:uppercase!important;color:#ffe08a}
+/* ── Final tale: sudden death ── */
+.round-banner.sudden{padding:18px 56px 22px;background:radial-gradient(ellipse at 50% 50%,#53441aee,#29230fee 70%);border:3px solid #e9c75c;border-radius:14px;
+  box-shadow:0 0 0 5px #29230f,0 0 0 6px #e9c75c99,0 0 90px #e0bc4c99;animation:sudden-slam .6s cubic-bezier(.2,1.6,.4,1) both,sudden-shake .5s .55s ease-in-out}
+.round-banner.sudden strong{font-family:var(--cute)!important;text-transform:none!important;letter-spacing:.01em!important;color:#fff4c6;text-shadow:0 4px 0 #514018,0 0 26px #e9c454}
+.round-banner.sudden .rb-kicker{color:#f6dc86;font-size:14px;letter-spacing:.3em}
+@keyframes sudden-slam{from{scale:3;opacity:0}}
+@keyframes sudden-shake{0%,100%{translate:-50% -50%}20%{translate:calc(-50% - 8px) -50%}40%{translate:calc(-50% + 7px) -50%}60%{translate:calc(-50% - 5px) -50%}80%{translate:calc(-50% + 3px) -50%}}
+.sudden-fx{display:none}
+.arena.final-tale .sudden-fx{display:block;position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;
+  box-shadow:inset 0 0 120px 30px #c9a94b88;animation:sudden-heart 1.6s ease-in-out infinite}
+@keyframes sudden-heart{0%,100%{box-shadow:inset 0 0 110px 24px #b9964066}14%{box-shadow:inset 0 0 150px 46px #d7b953cc}28%{box-shadow:inset 0 0 120px 30px #b9964088}42%{box-shadow:inset 0 0 145px 42px #c8aa4abb}}
+/* embers drifting up out of the fire */
+.sudden-embers{position:absolute;left:30%;right:30%;top:10%;bottom:30%;
+  background-image:radial-gradient(2px 2px at 10% 90%,#f4db74,#0000),radial-gradient(2px 2px at 30% 70%,#e8c353,#0000),radial-gradient(1.5px 1.5px at 50% 95%,#fff3ad,#0000),radial-gradient(2px 2px at 70% 80%,#f6da73,#0000),radial-gradient(1.5px 1.5px at 85% 60%,#ffea97,#0000),radial-gradient(2px 2px at 20% 40%,#f0cd62,#0000),radial-gradient(1.5px 1.5px at 60% 30%,#fff3ad,#0000),radial-gradient(2px 2px at 40% 15%,#e8c353,#0000);
+  background-size:100% 100%;animation:embers-rise 3.2s linear infinite;opacity:.9;filter:drop-shadow(0 0 3px #f6da73)}
+.sudden-embers.e2{animation-duration:4.4s;animation-delay:-2s;scale:-1 1;opacity:.7}
+@keyframes embers-rise{from{translate:0 40%;opacity:0}15%{opacity:1}to{translate:0 -60%;opacity:0}}
+.arena.final-tale #fireSprite,.arena.final-tale #fireFront{filter:sepia(1) saturate(2.1) hue-rotate(5deg) brightness(1.15) drop-shadow(0 0 22px #f8d76a)!important;scale:1.08}
+.arena.final-tale .listener img{animation-duration:.9s!important}
+#roundtag.final{animation:final-tag 1.6s ease-in-out infinite;color:#fff4c6!important;border-color:#e9c75c!important}
+@keyframes final-tag{0%,100%{box-shadow:0 0 8px #e0bc4c66;background:#29230f}50%{box-shadow:0 0 22px #e9c454cc;background:#53441a}}
+@media (prefers-reduced-motion:reduce){.arena.final-tale .sudden-fx,.sudden-embers,#roundtag.final,.round-banner.sudden{animation:none}}
+.round-banner.sudden strong{white-space:nowrap;text-align:center}
+/* handled Toast combos shrink way down */
+.toast-group.done{zoom:.38}
+.toast-group.done .done-stamp{font-size:40px}
+/* break-a-combo warning */
+.break-warning{display:grid;gap:10px;text-align:center}
+.break-warning p{margin:0}
+.break-warning ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-family:var(--cute);font-size:18px;color:#7b3a20}
+.break-warning .break-lost{font-weight:700;color:#a3361a}
+.break-actions{display:flex;gap:10px;justify-content:center;margin-top:6px}
+.rival.toasting{visibility:hidden}
+.winner-screen{top:50%;width:min(860px,calc(100vw - 28px));min-width:0;max-width:none;max-height:calc(100dvh - 28px);padding:clamp(12px,2.4vw,28px);overflow:hidden;gap:8px}
+.winner-screen h2{font-size:clamp(30px,4.8vw,52px)!important}
+.winner-margin{font-size:22px}
+.winner-details{flex:0 1 auto;min-height:0;width:100%;overflow:auto;overscroll-behavior:contain;display:grid;gap:18px;padding:6px;box-sizing:border-box;text-align:center}
+.winner-scoring,.winner-shrines{display:grid;align-content:start;justify-items:stretch;gap:12px;min-width:0}
+.winner-scoring .winner-boons{max-width:none}
+.winner-screen .winner-new{margin-top:2px}
+@media(min-width:740px){
+  .winner-details:has(.winner-shrines){grid-template-columns:minmax(240px, .85fr) minmax(0,1.15fr);gap:24px}
+  .winner-details:not(:has(.winner-shrines)){max-width:480px}
+}
+@media(max-width:739px){
+  .winner-details{gap:10px}
+  .winner-shrines{gap:8px}
+  .winner-shrine-cards{gap:5px}
+  .winner-scoring{gap:5px}
+  .winner-margin{font-size:18px}
+}
+@media(max-height:500px){
+  .winner-screen{gap:3px;padding:8px 16px}
+  .winner-screen h2{font-size:26px!important}
+}
+.winner-screen::backdrop{background:transparent}
+body > .winner-fairy{position:fixed;left:calc(50% - 42px);top:8px;right:auto;z-index:42;pointer-events:none;transform:scale(.55);transform-origin:top center;inset-inline-end:auto;bottom:auto;margin:0;padding:0;border:0;background:transparent;overflow:visible;animation:none}
+body > .winner-fairy::backdrop{background:transparent;pointer-events:none}
+@media (prefers-reduced-motion:reduce){body > .winner-fairy,body > .winner-fairy .winner-wings{animation:none}}
+.winner-fairy-win .winner-wings{animation-duration:.08s}
+/* a little sparkle trail */
+.winner-fairy.winner-fairy-win::after{content:"✦";position:absolute;left:-8px;top:40px;font-size:18px;color:#fff3b0;text-shadow:0 0 8px #ffd56b;animation:fairy-trail .5s linear infinite}
+@keyframes fairy-trail{from{translate:0 0;opacity:1;scale:1}to{translate:16px 22px;opacity:0;scale:.3}}
+@media (prefers-reduced-motion:reduce){.winner-fairy.winner-fairy-win{animation:none}.winner-fairy.winner-fairy-win::after{display:none}}
+/* final score row on the winner screen */
+.winner-scores{display:flex;align-items:center;justify-content:center;gap:18px;margin:2px 0 4px}
+.winner-score{display:grid;justify-items:center;gap:4px;padding:8px 18px 10px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff1f;min-width:110px}
+.winner-score small{font:700 12px/1 var(--sans)!important;letter-spacing:.16em;text-transform:uppercase!important;color:#cdbf9f}
+.winner-score b{font:700 30px/1 var(--cute);color:#fff3d4;font-variant-numeric:tabular-nums}
+.winner-score.top{background:#ffd56b1f;border-color:#ffd56b88;box-shadow:0 0 18px #ffcf4a33}
+.winner-score.top b{color:#ffdb61}
+.score-breakdown{border-collapse:collapse;width:100%;color:#fff3d4;font:600 14px/1.3 var(--sans);font-variant-numeric:tabular-nums}
+.score-breakdown th,.score-breakdown td{padding:3px 12px;text-align:right}
+.score-breakdown th:first-child{text-align:left}
+.score-breakdown thead,.score-breakdown tfoot{color:#ffdc82}
+.score-breakdown tfoot{border-top:1px solid #a58b56;font-size:17px}
+.winner-score-dot{font:700 24px/1 var(--cute);color:#8a7c66}
+/* Boon payouts under each final score */
+.winner-scores{align-items:flex-start}
+.winner-score{min-width:150px}
+.winner-boons{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px;max-width:200px}
+.winner-boons-total{flex-basis:100%;text-align:center;font:700 12px/1.2 var(--sans)!important;letter-spacing:.1em;text-transform:uppercase!important;color:#e9cf8f}
+.winner-boon{font:600 12px/1 var(--sans)!important;padding:3px 7px;border-radius:999px;background:#c9a24a33;border:1px solid #e9c46a66;color:#ffe9b0;white-space:nowrap}
+.winner-boon.zero{opacity:.5}
+.winner-boons.none{font:600 12px/1 var(--sans)!important;color:#8a7c66}
+.winner-score.ws-fairy{background:#bff4ff14;border-color:#bff4ff55}.winner-score.ws-fairy b{color:#d8f6ff}
+
+.live-scores{position:fixed;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:12px;padding:6px 10px;border:1px solid #a98053;border-radius:6px;background:#211a15;color:#fff1cf;font:700 14px/1.2 var(--sans);font-variant-numeric:tabular-nums;pointer-events:none}
+.live-scores b{color:#ffe08a}
+
+.teller-score{position:absolute;left:100%;top:12%;z-index:2;pointer-events:none;white-space:nowrap;padding:4px 8px;border:1px solid #ffd183;border-radius:6px;background:#30180ef2;color:#ffdf99;font:800 14px/1.2 var(--sans);font-variant-numeric:tabular-nums;box-shadow:0 2px 6px #160800}
+.performer-rival .teller-score{border-color:#accbff;color:#d4e6ff}
+
+/* score breakdown: each row explains itself on hover, tap or focus */
+.score-breakdown tr.has-tip{cursor:help}
+.score-breakdown tr.has-tip:hover,.score-breakdown tr.has-tip:focus-visible{background:#ffffff14;outline:none}
+.score-breakdown tr.has-tip th:first-child{text-decoration:underline dotted #ffdc8288;text-underline-offset:3px}
+.breakdown-tip{position:absolute;z-index:5;max-width:min(340px,80%);padding:8px 11px;border:1px solid #a58b56;border-radius:8px;background:#1e1a16f2;color:#fff3d4;
+  font:500 13px/1.4 var(--sans)!important;text-transform:none!important;letter-spacing:normal!important;text-align:left;white-space:pre-wrap;box-shadow:0 6px 18px #000a;pointer-events:none}
+.breakdown-tip[hidden]{display:none}
+
+/* enshrine panel: how to use it */
+.offering-help{text-transform:none!important;letter-spacing:normal!important;margin:-6px 0 0;max-width:560px;text-align:center;color:#f1e3c2;font:500 14px/1.4 var(--sans)}
+/* Hearth ability buttons wear the Hearth colours */
+.arena .act.hearth-btn{--sign:#ec8a4c;--sign-lo:#b9501d;--sign-edge:#6e2a0e;display:inline-flex;align-items:center;gap:6px}
+.arena .act.hearth-btn:hover:enabled{--sign:#f59a5c;--sign-lo:#c75d26}
+.arena .act.hearth-btn:not(:disabled){text-shadow:0 1px 0 #5a2008!important}
+.act.hearth-btn .suit-icon{width:18px;height:18px;flex:none}
+/* Abyss powers announce themselves */
+.abyss-alerts{position:absolute;top:64px;left:50%;translate:-50% 0;z-index:30;display:grid;gap:8px;justify-items:center;pointer-events:none}
+.abyss-alert{display:grid;gap:3px;min-width:260px;max-width:420px;padding:10px 16px 11px;border-radius:12px;border:2px solid #b9a2f0;
+  background:linear-gradient(180deg,#4e3a7af2,#2c1f4af2);color:#eee6ff;box-shadow:0 0 0 3px #1c1330,0 0 26px #8b76c499,0 10px 24px #000a;
+  font:500 14px/1.35 var(--sans);text-transform:none!important;letter-spacing:normal!important;text-align:left;animation:abyss-in .35s cubic-bezier(.2,1.3,.4,1) both;transition:opacity .3s,translate .3s}
+.abyss-alert strong{text-transform:none!important;letter-spacing:normal!important;display:flex;align-items:center;gap:7px;font:700 16px/1.2 var(--sans);color:#dccdff}
+.abyss-alert .suit-icon{width:20px;height:20px;flex:none;color:#c9b6ff}
+.abyss-alert *,.offering-help{text-transform:none!important;letter-spacing:normal!important}
+.abyss-alert.out{opacity:0;translate:0 -8px}
+@keyframes abyss-in{from{opacity:0;translate:0 -12px;scale:.95}}
+@media (prefers-reduced-motion:reduce){.abyss-alert{animation:none}}
+
+/* sudden death: a slow, gentle glow (it used to throb) */
+.arena.final-tale .sudden-fx{box-shadow:inset 0 0 120px 18px #c9a94b40!important;animation:sudden-breathe 6s ease-in-out infinite!important}
+@keyframes sudden-breathe{0%,100%{box-shadow:inset 0 0 110px 16px #b9964033}50%{box-shadow:inset 0 0 135px 26px #c9a94b5c}}
+#roundtag.final{animation:final-tag-soft 6s ease-in-out infinite!important}
+@keyframes final-tag-soft{0%,100%{box-shadow:0 0 6px #e0bc4c44;background:#29230f}50%{box-shadow:0 0 12px #e9c45477;background:#3a3015}}
+/* autoplay countdown on the win screen */
+.winner-screen .winner-next{color:#f1e3c2;font:500 14px/1 var(--sans)!important;text-transform:none!important;letter-spacing:normal!important;opacity:.85}
+/* the New game dialog */
+.newgame-box{display:grid;justify-items:center;gap:8px;text-align:center;padding:4px 6px 2px}
+.newgame-fairy{position:relative;width:64px;height:64px;display:grid;place-items:center;animation:newgame-bob 2.4s ease-in-out infinite}
+.newgame-fairy img{width:56px;height:56px;image-rendering:pixelated;filter:drop-shadow(0 0 10px #ffd8f6cc)}
+.newgame-fairy::before,.newgame-fairy::after{content:"✦";position:absolute;color:#f2c94c;font-size:14px;animation:newgame-twinkle 1.8s ease-in-out infinite}
+.newgame-fairy::before{top:2px;left:-6px}.newgame-fairy::after{bottom:6px;right:-8px;font-size:11px;animation-delay:-.9s}
+@keyframes newgame-bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes newgame-twinkle{0%,100%{opacity:.2;scale:.7}50%{opacity:1;scale:1.1}}
+.newgame-ask{margin:0;font:700 22px/1.2 var(--cute);color:#5a2d18}
+.newgame-note{margin:0;max-width:300px;color:var(--dim);font:14px/1.4 var(--sans)}
+.newgame-actions{display:flex;gap:10px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+dialog:has(.newgame-box){border-radius:18px;border:2px solid #d9b46a;background:radial-gradient(ellipse at 50% 0%,#fff7e3,#f6ecd4 70%);box-shadow:0 0 0 5px #f6ecd4,0 0 0 6px #d9b46a88,0 18px 50px #0007}
+@media (prefers-reduced-motion:reduce){.newgame-fairy,.newgame-fairy::before,.newgame-fairy::after{animation:none}}

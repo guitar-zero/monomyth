@@ -1,26 +1,131 @@
 "use strict";
 const player = () => ({score:0,hand:[],show:[],stash:[],story:[],reserved:[],carry:[],used:[],pendingExchanges:[],skip:false});
-const S={p:[player(),player()],stashCountsFromRound:1,inscribeOn31FromRound:1,pricesFromRound:1,circleFromRound:1,doubleQuestFromRound:1,round:0,dealer:1,phase:"Deal",seq:[],crib:[],deck:[],discard:[],prophecy:null,log:[],final:false,turn:0,countOwner:null,countCards:[],marked:[]};
+const S={p:[player(),player()],stashCountsFromRound:1,inscribeOn31FromRound:1,pricesFromRound:1,cheapPricesFromRound:1,circleFromRound:1,doubleQuestFromRound:1,tributeStashFromRound:1,stashBreaksFromRound:1,enshrineStashFromRound:1,autoNextFromRound:1,twoFairies:true,fairiesToWin:1,shrineEndsNow:true,boonPayout:5,boonAI:true,suitLimitFromMove:0,shrinePlanFromMove:0,neutralBoonFromMove:0,boonPlanFromMove:0,oneBoonFromMove:0,boonCap:true,freeFairyFromMove:0,lockedCastleFromMove:0,rushAIFromMove:0,fairyLocked:null,castleClaimed:[false,false],lateLandings:[],fairyLastTale:true,noCap:true,castleEndgame:true,shrineSuddenFromMove:0,absolutePointsFromMove:0,firstShrineFromMove:0,firstShrine:null,landing:null,fairyEnd:null,fairyAnnounced:false,shrineEnd:null,shrineLastTale:true,shrineDone:[false,false],shrineBonus:[],lastTale:null,fairies:[0,0],fairyQueue:[],round:0,dealer:1,lead:0,over:false,phase:"Deal",seq:[],crib:[],deck:[],discard:[],prophecy:null,log:[],final:false,turn:0,countOwner:null,countCards:[],marked:[]};
 const you = i => i===0?"You":"Your rival";
 const own = i => i===0?"Your":"Your rival’s";
 const total = ()=>S.seq.reduce((n,x)=>n+x.v,0);
 const has=(i,c)=>S.p[i].story.includes(c);
+// an enshrined ability that fires gets a moment in the spotlight (purely visual)
+const uses=(i,c)=>{if(!has(i,c))return false;spotlight(i,c);return true};
 const remove=(a,c)=>{const ix=a.indexOf(c);if(ix<0)throw Error("Card missing: "+c);a.splice(ix,1);return c};
 const opt=(id,label,weight=0,extra={})=>({id,label,weight,...extra});
 const cardOpt=(c,weight=0,zone="hand")=>opt(c,cardName(c),weight,{c,zone});
 function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 function shuffled(a){for(let j=a.length-1;j>0;j--){const k=Math.floor(random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
 function say(s){S.log.push(s);if(S.log.length>150)S.log.shift()}
+const savedAutoplay=localStorage.getItem("monomyth.autoplay");
+let autoplayRate=savedAutoplay==="3"?3:savedAutoplay==="15"?15:["1","7"].includes(savedAutoplay)?7:0;
+let watchBots=autoplayRate>0;
+const speed=()=>autoplayRate||1;
 let arenaEvent=()=>{};
-function score(i,n,why){
-  S.p[i].score+=n;say(own(i)+" "+why+" · "+(n>=0?"+":"")+n);
+// One marker on a line from your WIN (+WIN) to your rival's WIN (−WIN): the first to lead by WIN wins.
+const WIN=50;
+// a fairy landing at the castle earns this (games saved before keep 20; set from the save in ui.js)
+let castleAward=50;
+const decided={};
+// Free-fairy rules (games saved before keep the old ones until this move): every full shrine earns 50, and in sudden death the fairy keeps flying
+const freeFairy=()=>replayAt>=S.freeFairyFromMove;
+function shrineAward(i){return freeFairy()||S.firstShrine===i?50:10}
+// Locked-castle rules (games saved before keep the old ones until this move): once the fairy touches a castle she stays there,
+// only 💎 scored after sudden death begins count (no head start from the fairy track), and the shrine bonus doesn't move the fairy
+const lockedCastle=()=>replayAt>=S.lockedCastleFromMove;
+function startSuddenDeath(i){
+  S.landing={scores:S.p.map(p=>p.score),by:i,track:S.fairyEnd==null?(lockedCastle()?[0,0]:[Math.max(0,S.lead),Math.max(0,-S.lead)]):[i===0?castleAward:0,i===1?castleAward:0]};
+  S.lastTale=S.round+2;
+}
+const scoreSources=[{},{}];
+// (display only) each scoring event behind those totals, for the breakdown tooltips
+const scoreItems=[{},{}];
+function resetSourcesAtLanding(side,overshoot=0){
+  for(const i of [0,1])scoreItems[i]={};
+  if(S.castleEndgame&&S.fairyEnd==null&&lockedCastle()){for(const i of [0,1])scoreSources[i]={};return}
+  for(const i of [0,1])scoreSources[i]={[S.castleEndgame&&S.fairyEnd!=null?"Castle landing":"Fairy track"]:S.landing.track?.[i]??(i===side?WIN:0)};
+  if(overshoot)scoreSources[S.landing.by]["Castle overshoot"]=overshoot;
+}
+function score(i,n,why,source="Pegging",items){
+  scoreSources[i][source]=(scoreSources[i][source]||0)+n;
+  (scoreItems[i][source]??=[]).push(...(items||[{why,n}]));
+  S.p[i].score+=n;
+  // no cap (new games): the lead keeps counting past the palace; older games cap it at ±WIN
+  if(S.castleEndgame && !S.landing && S.phase!=="Game over"){
+    S.lead=Math.max(-WIN,Math.min(WIN,S.lead+(i===0?n:-n)));
+    if(Math.abs(S.lead)===WIN){
+      S.fairyEnd=S.lead>0?0:1;S.castleClaimed[S.fairyEnd]=true;S.fairyLocked=S.fairyEnd;
+      startSuddenDeath(S.fairyEnd);resetSourcesAtLanding(S.fairyEnd);
+      say(own(S.fairyEnd)+" fairy reached the castle! Two more tales.");
+    }
+  }else if(S.castleEndgame&&S.landing&&S.phase!=="Game over"&&freeFairy()){
+    // sudden death: points count in full, and the fairy keeps flying with the lead; reaching a castle still earns the bonus (once per side)
+    // (locked-castle rules: a fairy at a castle stays there, and the shrine bonus doesn't move her)
+    if(!(lockedCastle()&&(S.fairyLocked!=null||source==="Shrine"))){
+    S.lead=Math.max(-WIN,Math.min(WIN,S.lead+(i===0?n:-n)));
+    const side=S.lead>0?0:1;
+    if(Math.abs(S.lead)===WIN&&!S.castleClaimed[side]){
+      S.castleClaimed[side]=true;S.lateLandings.push(side);if(lockedCastle())S.fairyLocked=side;
+      say(own(side)+" fairy reached the castle!");score(side,castleAward,"fairy reached the castle","Castle landing");
+    }
+    }
+  }else if(!S.castleEndgame||!S.landing){
+    if(S.noCap)S.lead+=i===0?n:-n;
+    else if(!(S.over&&Math.abs(S.lead)===WIN&&S.phase!=="Game over"))S.lead=Math.max(-WIN,Math.min(WIN,S.lead+(i===0?n:-n)));
+  } // a fairy at a palace stays put
+  if(!S.castleEndgame&&(S.noCap?Math.abs(S.lead)>=WIN&&S.fairyEnd==null:Math.abs(S.lead)===WIN)&&S.phase!=="Game over"){
+    // reaching the end of the road wins that side a fairy; the road starts again from the middle. Two fairies win.
+    if(S.fairyLastTale){
+      // the first fairy to reach a palace starts the final tale (like a full shrine); she stays there while the lead holds
+      if(S.fairyEnd==null){const side=S.lead>0?0:1;S.fairyEnd=side;
+        // (display) the final score reads: 50 for the fairy, plus what each side scores after she lands (any overshoot counts for the scorer)
+        S.landing={scores:[S.p[0].score,S.p[1].score],by:i,over:Math.abs(S.lead)-WIN};if(S.noCap)resetSourcesAtLanding(side,S.landing.over);if(S.lastTale==null)S.lastTale=S.round+1;say(own(side)+" fairy reached the palace!")}
+    }else if(S.twoFairies){
+      const side=S.lead>0?0:1;S.fairies[side]++;
+      say(own(side)+" "+(side?"wins":"win")+" a fairy ("+S.fairies[side]+" of "+S.fairiesToWin+").");
+      // the winning fairy stays at the palace (the score is not reset); an earlier fairy goes home and the road starts again
+      if(S.fairies[side]>=S.fairiesToWin)S.over=true;else{S.fairyQueue.push(side);S.lead=0}
+    }else S.over=true;
+  }
+  say(own(i)+" "+why+" · "+(n>=0?"+":"")+n);
   if(S.phase==="Toast" && n>=4)arenaEvent(i,"cheer",own(i)+" "+why+" scores "+n+".");
 }
-function inscriptionPrice(c){return S.round<S.pricesFromRound?1:inscriptionPrices[suit(c)]}
-function affordableCards(stash){return stash.filter(c=>inscriptionPrice(c)<stash.length)}
-function enshrineShortfall(stash){
+function currentScore(i){
+  const land=S.landing;
+  if(land&&(S.castleEndgame||S.noCap)){
+    const track=land.track?.[i]??(i===(S.castleEndgame?land.by:S.fairyEnd)?WIN:0);
+    const overshoot=!S.castleEndgame&&i===land.by?land.over:0;
+    return track+S.p[i].score-land.scores[i]+overshoot;
+  }
+  if(S.castleEndgame&&S.phase!=="Game over")return Math.max(0,i===0?S.lead:-S.lead);
+  return S.p[i].score;
+}
+function canSpend(i,pts){
+  let lead=S.lead;
+  if(S.castleEndgame&&S.landing){
+    if(replayAt>=S.absolutePointsFromMove)return true;
+    // Reconstruct the old moving lead for choices already recorded in a save.
+    lead+=S.p[0].score-S.landing.scores[0]-(S.p[1].score-S.landing.scores[1]);
+  }
+  return i===0?lead-pts>-WIN:lead+pts<WIN;
+}
+function hitLabel([kind,n]){
+  if(kind==="shrine")return "Shrine complete";
+  if(kind==="run")return "Run of "+n;
+  if(kind==="set")return ({2:"Pair",6:"Three of a kind",12:"Four of a kind"})[n]||"Set";
+  if(kind==="31")return "Thirty-one";
+  return kind[0].toUpperCase()+kind.slice(1);
+}
+// Stashing a card costs its Enshrine price (games saved before this rule paid the combo's value until their next round).
+function stashCost(c,g){return S.round>=S.enshrineStashFromRound?inscriptionPrice(c):g.pts}
+function inscriptionPrice(c){return S.round<S.pricesFromRound?1:(S.round>=S.cheapPricesFromRound?cheapPrices:inscriptionPrices)[suit(c)]}
+function canAddToShrine(i,c){
+  const s=suit(c);
+  // a shrine holds one card of each suit, one Boon included (games saved before keep any number of Boons until this move)
+  return replayAt<S.suitLimitFromMove||s===3&&replayAt<S.oneBoonFromMove||!S.p[i].story.some(card=>suit(card)===s);
+}
+function affordableCards(i,stash){return stash.filter(c=>canAddToShrine(i,c)&&inscriptionPrice(c)<stash.length)}
+function enshrineShortfall(i,stash){
   if(!stash.length)return "Your stash is empty. You need a card to enshrine and other stashed cards to pay for it.";
-  const cheapest=stash.reduce((a,b)=>inscriptionPrice(a)<=inscriptionPrice(b)?a:b);
+  const eligible=stash.filter(c=>canAddToShrine(i,c));
+  if(!eligible.length)return "Your shrine already holds each of these suits."+(replayAt<S.oneBoonFromMove?" Only Boons can be enshrined more than once.":"");
+  const cheapest=eligible.reduce((a,b)=>inscriptionPrice(a)<=inscriptionPrice(b)?a:b);
   const price=inscriptionPrice(cheapest),missing=price+1-stash.length;
   return cardName(cheapest)+" is your cheapest card to enshrine. It costs "+price+" other stash "+(price===1?"card":"cards")+". You need "+missing+" more.";
 }
@@ -30,30 +135,89 @@ function draw(i,n){
   const dest=S.phase==="Toast"?p.carry:p.hand;
   for(let j=0;j<n;j++){const c=pull();if(c!=null){dest.push(c);arenaEvent(i,"draw","",{c,index:j})}}
 }
+// what all of a player's enshrined Boons would pay at the end, for a given stash and shrine
+function boonPay(i,stash,story){const p={...S.p[i],stash,story},rate=boonPlan()?boonRate:S.boonPayout;return story.filter(x=>suit(x)===3).reduce((n,b)=>n+(boonPlan()?boonAward(b,p):rate*boonValue(b,p)),0)}
+// the change in that payout if this happens (cards added to / taken from the stash, cards enshrined)
+function boonGain(i,{add=[],drop=[],enshrine=[]}={}){
+  const p=S.p[i],now=boonPay(i,p.stash,p.story);
+  const stash=[...p.stash.filter(x=>!drop.includes(x)&&!enshrine.includes(x)),...add],story=[...p.story,...enshrine];
+  return boonPay(i,stash,story)-now;
+}
+// Boon-aware AI weighs a Boon point at the end a bit below a point now (the end may be far off): 2 weight units per point
+const BOON_W=2;
+// Older saves replay their original weights until the recorded move boundary.
+const legacyBoonWeights=()=>S.neutralBoonFromMove>0&&replayAt<S.neutralBoonFromMove;
+// Boon-planning AI: it weighs what its enshrined Boons will pay at the end, at their real rate (games saved before keep the Boon-blind AI until this move, so replays match)
+const boonPlan=()=>replayAt>=S.boonPlanFromMove;
+// what a Boon would add if it were enshrined, beyond what it pays just by sitting in the stash
+function boonPotential(i,c){
+  if(suit(c)!==3||!canAddToShrine(i,c))return 0;
+  const inStash=S.p[i].stash.includes(c);
+  return Math.max(0,boonGain(i,{enshrine:[c]})-(inStash?0:boonGain(i,{add:[c]})));
+}
+// weight of holding this card in the stash: what it makes the Boons pay now, plus half of a Boon's own promise (it still has to be paid for)
+function boonHold(i,c){
+  const inStash=S.p[i].stash.includes(c);
+  return BOON_W*((inStash?-boonGain(i,{drop:[c]}):boonGain(i,{add:[c]}))+boonPotential(i,c)/2);
+}
+// The AI plays a balanced game until it leads by RUSH_LEAD before sudden death, then rushes the fairy to the castle:
+// it values 💎 scored in tales twice as much and nearly stops stashing and building. (Simulations: this beat every fixed
+// strategy tried. Games saved before this AI keep the old one until this move, so replays match.)
+const RUSH_LEAD=15;
+function rushing(i){return replayAt>=S.rushAIFromMove&&S.castleEndgame&&!S.landing&&(i===0?S.lead:-S.lead)>=RUSH_LEAD}
+const aiPeg=i=>rushing(i)?8:4,aiThrift=i=>rushing(i)?20:3,aiShrine=i=>rushing(i)?0.2:1;
+function shrineProgress(i,c){return aiShrine(i)*shrineProgressBase(i,c)}
+function shrineProgressBase(i,c){
+  if(!S.castleEndgame||replayAt<S.shrinePlanFromMove)return 0;
+  const built=new Set(S.p[i].story.map(suit));
+  if(built.has(suit(c)))return 0;
+  // Pegging values an immediate point at four weight units.
+  if(built.size===3)return 4*(freeFairy()||!S.shrineDone.some(Boolean)?50:10);
+  return 4*(built.size+1);
+}
+function stashPotential(i,cards){
+  return cards.reduce((best,c)=>Math.max(best,shrineProgress(i,c)/(1+Math.max(0,inscriptionPrice(c)+1-cards.length))),0);
+}
+function worthBase(i,c){const p=S.p[i],s=suit(c);return shrineProgress(i,c)+(p.story.some(x=>suit(x)===s)?0:5)+[2,3,2,2][s]+(c===16||c===19?3:0)}
 function worth(i,c){
-  const p=S.p[i],s=suit(c);
-  return (p.story.some(x=>suit(x)===s)?0:5)+[2,3,2,2][s]+(s===3?Math.min(5,boonValue(c,p)):0)+(c===16||c===19?3:0);
+  const p=S.p[i],s=suit(c),base=worthBase(i,c);
+  if(boonPlan())return base+boonHold(i,c);
+  if(!legacyBoonWeights())return base;
+  if(S.boonAI)return base+BOON_W*boonGain(i,{add:p.stash.includes(c)?[]:[c]})+(s===3?Math.min(6,S.boonPayout*boonValue(c,p)):0);
+  return base+(s===3?Math.min(5,boonValue(c,p)):0);
 }
 const best=(opts)=>opts.reduce((a,b)=>b.weight>a.weight?b:a);
 async function choose(i,title,help,options,cfg={}){
   const n=cfg.n||1;
+  if(S.over)throw decided;
   if(!options.length)return n===1?null:[];
   let answer;
   if(i===1 || autoPlay){
+    if(i===1&&!autoPlay&&!replaying())await Turnfly.ready(1); // the firefly reaches the rival before they act
     answer=cfg.bot || [...options].sort((a,b)=>b.weight-a.weight).slice(0,n).map(x=>x.id);
-    if(i===1 && !autoPlay && !replaying() && (cfg.count||cfg.combo||cfg.shrine)){
+    if(i===1 && !autoPlay && !replaying() && (cfg.count||cfg.shrine)){ // (no single-combo view: the Toast always shows every combo)
       decision={title,help,options,n,...cfg,watch:true};render();await pause(cfg.count?950:650);decision=null;
     }
     if(i===1 && !replaying() && !autoPlay && S.phase==="Pegging" && cfg.pace){render();await pause(340)}
   }else if(replaying()){answer=historyMoves[replayAt++]}
+  else if(watchBots){
+    // autoplay: the same AI plays your side too, at table pace, and its moves are saved like yours
+    await Turnfly.ready(0);
+    answer=cfg.bot || [...options].sort((a,b)=>b.weight-a.weight).slice(0,n).map(x=>x.id);
+    if(cfg.count||cfg.shrine){decision={title,help,options,n,...cfg,watch:true};render();await pause(cfg.count?950:650);decision=null}
+    else if(S.phase==="Pegging"&&cfg.pace){render();await pause(340)}
+    else await pause(250);
+    historyMoves.push(answer);replayAt++;persist();
+  }
   else{
+    await Turnfly.ready(0); // ...and reaches you before you choose
     answer=await getDecision({title,help,options,n,...cfg});
     historyMoves.push(answer);replayAt++;persist();
   }
   return n===1?answer[0]:answer;
 }
-async function yes(i,title,help,weight=1){
-  return (await choose(i,title,help,[opt(true,"Use ability",weight),opt(false,"Pass",0)]))===true;
+async function yes(i,title,help,weight=1,cfg={}){
+  return (await choose(i,title,help,[opt(true,"Use ability",weight),opt(false,"Pass",0)],cfg))===true;
 }
 async function takeCards(i,title,help,list,n,zone="hand",bot){
   if(n<=0)return [];
@@ -65,7 +229,7 @@ function reserve(i,n){for(let k=0;k<n;k++){let c=pull();if(c!=null)S.p[i].reserv
 function gainStash(i,c){
   S.p[i].stash.push(c);
   const trigger=[22,18,24,23][suit(c)];
-  if(has(i,trigger)){
+  if(uses(i,trigger)){
     const before=S.p[i].carry.length;
     draw(i,1);
     if(S.p[i].carry.length>before)say(you(i)+" earned an extra card for the next tale.");
@@ -73,34 +237,49 @@ function gainStash(i,c){
 }
 function checkFinal(i){
   const st=S.p[i].story;
-  if(!S.final&&(st.length>=6||new Set(st.map(suit)).size===4)){S.final=true;say(you(i)+" completed a story. This is the final round.")}
+  // a shrine of every suit ends the story on the spot: the higher score wins (games saved before this rule finish the tale instead)
+  // a shrine of every suit: +10, and one more tale after this one (then the higher score wins)
+  if(S.shrineLastTale){
+    if(!S.shrineDone[i]&&new Set(st.map(suit)).size===4){
+      if(S.castleEndgame&&!S.shrineDone.some(Boolean)&&replayAt>=S.firstShrineFromMove)S.firstShrine=i;
+      S.shrineDone[i]=true;S.shrineBonus.push(i);
+      if(S.castleEndgame&&!S.landing&&replayAt>=S.shrineSuddenFromMove){S.shrineEnd=i;startSuddenDeath(i);if(S.firstShrine==null)delete S.landing.track;resetSourcesAtLanding(i)}
+      if(!S.castleEndgame&&S.lastTale==null){S.lastTale=S.round+1;S.shrineEnd=i}say("Shrine complete!")}
+    if(!S.castleEndgame&&!S.final&&st.length>=6&&S.lastTale==null){S.final=true;say(you(i)+" completed a story. This is the final tale.")}
+    return;
+  }
+  if(S.shrineEndsNow&&!S.over&&new Set(st.map(suit)).size===4){S.over=true;S.shrineEnd=i;say("Shrine complete!");return}
+  if(!S.final&&(st.length>=6||new Set(st.map(suit)).size===4)){S.final=true;say(you(i)+" completed a story. This is the final tale.")}
 }
 async function enshrine(i,c,seen=new Set()){
   const p=S.p[i];p.story.push(c);say(you(i)+" enshrined "+cardName(c)+".");checkFinal(i);
-  arenaEvent(i,"inscription",you(i)+" enshrined "+cardName(c)+".");
+  const shown=arenaEvent(i,"inscription",you(i)+" enshrined "+cardName(c)+".");
+  while(S.shrineBonus.length){const k=S.shrineBonus.shift();await shown;await arenaEvent(k,"shrine-complete",S.castleEndgame&&S.shrineEnd===k?"Sudden death · Two more tales":S.lastTale===S.round+1&&S.shrineEnd===k?"One more tale":"");const points=shrineAward(k);score(k,points,"Shrine complete","Shrine");await arenaEvent(k,"peg-award","",{hits:[["shrine",points]]})}
+  if(!S.shrineLastTale&&S.shrineEnd!=null){await shown;await arenaEvent(i,"shrine-complete","");throw decided}
   // An individual trigger resolves once within a single chain of enshrinements.
   const trig=[16,19,25,15][suit(c)];
   if(!has(i,trig)||seen.has(trig))return;
-  seen.add(trig);
+  seen.add(trig);spotlight(i,trig);
   if(trig===16){if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered."))draw(i,3)}
   if(trig===19){if(await yes(i,"Reserve four cards?","Your 7 of Abyss sends them to your stash at the Toast."))reserve(i,4)}
   if(trig===25 && p.stash.length && await yes(i,"Bring your stash into hand?","Skip your next draw and reserve three cards for the Toast.",p.stash.length<3?1:-1)){
     p.hand.push(...p.stash.splice(0));p.skip=true;reserve(i,3);
   }
-  if(trig===15 && S.prophecy!=null && S.deck.length && await yes(i,"Enshrine the prophecy?","Your 3 of Abyss reveals a replacement prophecy.")){
+  if(trig===15 && S.prophecy!=null && canAddToShrine(i,S.prophecy) && S.deck.length && await yes(i,"Enshrine the prophecy?","Your 3 of Abyss reveals a replacement prophecy.")){
     const old=S.prophecy;S.prophecy=pull();await enshrine(i,old,seen);
   }
 }
 async function build(i){
-  const stash=S.p[i].stash,available=affordableCards(stash);
+  const stash=S.p[i].stash,available=affordableCards(i,stash);
   if(!available.length)return;
-  const target=await choose(i,"Choose a card to enshrine","Choose an enshrined card you can afford.",available.map(c=>{
-    const option=cardOpt(c,worth(i,c),"stash");
+  const target=await choose(i,"Enshrine","",available.map(c=>{
+    // Boon-aware: also count how enshrining it changes what the Boons pay (it leaves the stash, joins the shrine)
+    const option=cardOpt(c,boonPlan()?worthBase(i,c)+BOON_W*boonGain(i,{enshrine:[c]}):legacyBoonWeights()&&S.boonAI?worth(i,c)+BOON_W*boonGain(i,{enshrine:[c]}):worth(i,c),"stash");
     option.label+=" · cost "+inscriptionPrice(c);
     return option;
   }),{shrine:true});
   const price=inscriptionPrice(target),others=stash.filter(c=>c!==target);
-  const payment=await choose(i,"Choose the cost to enshrine","Discard "+price+" other stashed "+(price===1?"card":"cards")+" to enshrine "+cardName(target)+".",others.map(c=>cardOpt(c,-worth(i,c),"stash")),{n:price,shrine:true,target});
+  const payment=await choose(i,"Enshrine "+cardName(target)+" · "+price+(price===1?" card":" cards"),"",others.map(c=>cardOpt(c,boonPlan()?-worthBase(i,c)+BOON_W*(boonGain(i,{enshrine:[target],drop:[c]})-boonGain(i,{enshrine:[target]})-boonPotential(i,c)/2):legacyBoonWeights()&&S.boonAI?-worth(i,c)+BOON_W*(boonGain(i,{enshrine:[target],drop:[c]})-boonGain(i,{enshrine:[target]})):-worth(i,c),"stash")),{n:price,shrine:true,target});
   const paid=price===1?[payment]:payment;
   for(const c of paid)S.discard.push(remove(stash,c));
   await enshrine(i,remove(stash,target));
@@ -117,63 +296,65 @@ function discardPlan(cards,dealer){
 async function deal(){
   if(S.round)await arenaEvent(S.dealer,"collect");
   S.round++;S.dealer=1-S.dealer;S.phase="Deal";S.turn=1-S.dealer;S.seq=[];S.crib=[];S.prophecy=null;S.discard=[];S.countOwner=null;S.marked=[];S.countCards=[];
+  await arenaEvent(S.dealer,"round-start","",{round:S.round});
   const locked=new Set(S.p.flatMap(p=>[...p.stash,...p.story,...p.carry]));
   S.deck=shuffled(Array.from({length:52},(_,i)=>i).filter(c=>!locked.has(c)));
   if(S.deck.length<13){say("The stock is exhausted. Both stories are scored.");S.final=true;return false}
   for(const p of S.p){p.show=[];p.hand=p.carry.splice(0);p.used=[];p.pendingExchanges=[]}
   for(let j=0;j<6;j++)for(const i of [1-S.dealer,S.dealer])S.p[i].hand.push(pull());
   await arenaEvent(S.dealer,"deal");
-  say("Round "+S.round+" · "+own(S.dealer).toLowerCase()+" Tribute.");
+  say("Tale "+S.round+" · "+own(S.dealer).toLowerCase()+" Tribute.");
   const extra=[0,0],predict=[null,null];
   for(const i of [1-S.dealer,S.dealer]){
     const p=S.p[i];
-    if(has(i,3)&&await yes(i,"Use the 4 of Hearth?","Both storytellers draw two cards.")){draw(i,2);draw(1-i,2)}
-    if(has(i,6)&&await yes(i,"Use the 7 of Hearth?","Keep the draw if its suit is in your stash.")){
+    if(uses(i,3)&&await yes(i,"Use the 4 of Hearth?","Both storytellers draw two cards.")){draw(i,2);draw(1-i,2)}
+    if(uses(i,6)&&await yes(i,"Use the 7 of Hearth?","Keep the draw if its suit is in your stash.")){
       let c=pull();if(c!=null){if(p.stash.some(x=>suit(x)===suit(c)))p.hand.push(c);else S.deck.unshift(c)}
     }
-    if(has(i,11)){draw(i,1);extra[i]++}
-    if(has(i,12)&&p.stash.length){
-      const c=await choose(i,"Name a stashed rank","Take matching cards from your rival’s hand.",p.stash.map(c=>cardOpt(c,0,"stash")));
+    if(uses(i,11)){draw(i,1);extra[i]++}
+    if(p.stash.length&&uses(i,12)){
+      const c=await choose(i,"Name a stashed rank","",p.stash.map(c=>cardOpt(c,0,"stash")));
       const other=S.p[1-i].hand,matching=other.filter(x=>rank(x)===rank(c));
       for(const x of matching)p.hand.push(remove(other,x));draw(1-i,matching.length);
     }
-    if(has(i,0)){
+    if(uses(i,0)){
       let options=[0,1,2].filter(n=>p.hand.length-extra[i]-n>=2);
-      extra[i]+=await choose(i,"Add extra cards to the Tribute?","Your rival draws one replacement per extra card.",options.map(n=>opt(n,String(n),S.dealer===i?n:-n)));
+      extra[i]+=await choose(i,"Extra Tribute cards?","",options.map(n=>opt(n,String(n),S.dealer===i?n:-n)),{ability:0});
       draw(1-i,extra[i]-Number(has(i,11)));
     }
   }
   for(const i of [0,1]){
     const p=S.p[i],n=Math.min(2+extra[i],p.hand.length),bot=n===2?discardPlan(p.hand,S.dealer===i):undefined;
-    const tossed=await takeCards(i,"Choose your discards","Select "+n+" cards for "+(S.dealer===0?"your":"your rival’s")+" Tribute.",p.hand,n,"hand",bot);
+    const tossed=await takeCards(i,"Choose your discards","",p.hand,n,"hand",bot);
     for(const c of tossed)S.crib.push(remove(p.hand,c));
+    await arenaEvent(i,"tribute-in","",{ids:tossed}); // the cards fly into the Tribute grail
   }
-  for(const i of [1-S.dealer,S.dealer])if(has(i,5)&&S.p[i].hand.length)predict[i]=await choose(i,"Predict the prophecy","Reveal a hand card before the cut.",S.p[i].hand.map(c=>cardOpt(c)));
+  for(const i of [1-S.dealer,S.dealer])if(S.p[i].hand.length&&uses(i,5))predict[i]=await choose(i,"Predict the prophecy","",S.p[i].hand.map(c=>cardOpt(c)));
   S.prophecy=pull()??null;
   if(S.prophecy!=null){
     say("The prophecy is "+cardName(S.prophecy)+".");
     await arenaEvent(S.dealer,"prophecy","The seer reveals "+cardName(S.prophecy)+".");
-    if(rank(S.prophecy)===11)score(S.dealer,2,"heels");
+    if(rank(S.prophecy)===11){score(S.dealer,2,"heels","Heels");await arenaEvent(S.dealer,"board","",{ids:[S.prophecy]})}
     for(const i of [1-S.dealer,S.dealer]){
       let p=S.p[i],c=predict[i];
       if(c!=null)draw(i,Number(suit(c)===suit(S.prophecy))+2*Number(rank(c)===rank(S.prophecy)));
-      if(has(i,1)&&p.stash.length&&await yes(i,"Swap the prophecy?","Exchange a stashed card for the prophecy.")){
-        c=await choose(i,"Choose the new prophecy","The old prophecy enters your stash.",p.stash.map(x=>cardOpt(x,0,"stash")));
+      if(p.stash.length&&uses(i,1)&&await yes(i,"Swap the prophecy?","Exchange a stashed card for the prophecy.")){
+        c=await choose(i,"New prophecy","",p.stash.map(x=>cardOpt(x,0,"stash")));
         remove(p.stash,c);p.stash.push(S.prophecy);S.prophecy=c;
       }
-      if(has(i,4)&&p.stash.length&&await yes(i,"Exchange your hand?","Take one to five cards from your stash.",-1)){
-        let max=Math.min(5,p.stash.length),n=await choose(i,"How many cards?","Your current hand goes into your stash.",Array.from({length:max},(_,j)=>opt(j+1,String(j+1),j)));
-        let picked=await takeCards(i,"Choose your new hand","Select cards from your stash.",p.stash,n,"stash");
+      if(p.stash.length&&uses(i,4)&&await yes(i,"Exchange your hand?","Take one to five cards from your stash.",-1)){
+        let max=Math.min(5,p.stash.length),n=await choose(i,"How many cards?","",Array.from({length:max},(_,j)=>opt(j+1,String(j+1),j)),{ability:4});
+        let picked=await takeCards(i,"Choose your new hand","",p.stash,n,"stash");
         picked.forEach(x=>remove(p.stash,x));p.stash.push(...p.hand);p.hand=picked;
       }
-      if(has(i,8)&&p.hand.length>=2&&S.p[1-i].hand.length>=2&&await yes(i,"Exchange two cards?","Offer two hand cards for two random cards from your rival.")){
-        const offer=await takeCards(i,"Offer two cards","Choose two cards from your hand.",p.hand,2);
+      if(p.hand.length>=2&&S.p[1-i].hand.length>=2&&uses(i,8)&&await yes(i,"Exchange two cards?","Offer two hand cards for two random cards from your rival.")){
+        const offer=await takeCards(i,"Offer two cards","",p.hand,2);
         let other=S.p[1-i].hand,received=shuffled([...other]).slice(0,2);
         for(const x of received)p.hand.push(remove(other,x));for(const x of offer)other.push(remove(p.hand,x));
       }
-      if(has(i,10)&&S.deck.length&&await yes(i,"Reveal a second prophecy?","Choose one card to keep as the prophecy.")){
+      if(S.deck.length&&uses(i,10)&&await yes(i,"Reveal a second prophecy?","Choose one card to keep as the prophecy.")){
         const next=pull(),old=S.prophecy;
-        S.prophecy=await choose(i,"Choose the prophecy","Return the other card to the stock.",[old,next].map(x=>cardOpt(x,0,"table")));
+        S.prophecy=await choose(i,"Prophecy","",[old,next].map(x=>cardOpt(x,0,"table")));
         S.deck.unshift(S.prophecy===old?next:old);
       }
     }
@@ -182,10 +363,11 @@ async function deal(){
 }
 async function onPeg(i,c,hits){
   const p=S.p[i];
-  if(has(i,14)&&S.prophecy!=null&&rank(c)===rank(S.prophecy)&&await yes(i,"Reserve the top card?","Your 2 of Abyss adds it to your stash at the Toast."))reserve(i,1);
+  if(S.prophecy!=null&&rank(c)===rank(S.prophecy)&&uses(i,14)&&await yes(i,"Reserve the top card?","Your 2 of Abyss adds it to your stash at the Toast."))reserve(i,1);
   const onlyOn31=S.round>=S.inscribeOn31FromRound;
   for(const [kind,ability,targetSuit] of [["run",13,0],["fifteen",17,3],["31",20,1],["set",21,2]]){
     if(!has(i,ability)||!hits.some(h=>h[0]===kind))continue;
+    spotlight(i,ability);
     p.pendingExchanges.push({ability,targetSuit});
     if(onlyOn31 && total()!==31)say(cardName(ability)+" earned an exchange for "+own(i).toLowerCase()+" next 31.");
   }
@@ -193,9 +375,10 @@ async function onPeg(i,c,hits){
   for(const {ability,targetSuit} of p.pendingExchanges.splice(0)){
     const possible=p.story.filter(x=>suit(x)===targetSuit);
     if(!has(i,ability)||!possible.length||!p.hand.length||!S.deck.some(x=>suit(x)===targetSuit))continue;
+    spotlight(i,ability);
     if(!await yes(i,"Exchange an enshrined card?","Discard a hand card. Return a built "+suits[targetSuit]+" to hand and enshrine the next one in the stock.",-1))continue;
-    let cost=await choose(i,"Choose a card to discard","Pay for the Abyss ability.",p.hand.map(x=>cardOpt(x)));
-    let target=await choose(i,"Return an enshrined card","This card enters your hand.",possible.map(x=>cardOpt(x,0,"story")));
+    let cost=await choose(i,"Abyss · discard","",p.hand.map(x=>cardOpt(x)));
+    let target=await choose(i,"Return an enshrined card","",possible.map(x=>cardOpt(x,0,"story")));
     S.discard.push(remove(p.hand,cost));p.hand.push(remove(p.story,target));
     const idx=S.deck.map(suit).lastIndexOf(targetSuit);await enshrine(i,S.deck.splice(idx,1)[0]);
   }
@@ -206,18 +389,18 @@ async function playPeg(i,c,v,source){
   if(source==="stash" && S.round<S.stashCountsFromRound)S.legacyStashPlays.push(c);
   const hits=taleHits(i,c,v);S.seq.push({c,v,i});S.last=i;
   say(you(i)+" played "+name(c)+(source==="stash"?" from stash":"")+" for "+total()+".");
-  for(const [label,n] of hits)score(i,n,label);
+  for(const [label,n] of hits)score(i,n,label,label.startsWith("Quest ")?"Quest":"Pegging");
   const points=hits.reduce((sum,hit)=>sum+hit[1],0);
   const big=total()===31||points>=3;
   await arenaEvent(i,big?"cheer":"play",you(i)+" played "+name(c)+" for "+total()+(points?" (+"+points+")":"")+".",{c,source});
   if(v>0)await arenaEvent(i,"count-rise");
   if(hits.length)await arenaEvent(i,"peg-award","",{hits});
   await onPeg(i,c,hits);
-  if(S.round>=S.inscribeOn31FromRound && total()===31 && affordableCards(p.stash).length){
-    const action=await choose(i,"31! Enshrine a card?","Choose an affordable stashed card and pay its price with other cards from your stash.",[opt("build","Enshrine a card",1),opt("pass","Pass")]);
+  if(S.round>=S.inscribeOn31FromRound && total()===31 && affordableCards(i,p.stash).length){
+    const action=await choose(i,"31!","",[opt("build","Enshrine a card",1),opt("pass","Pass")]);
     if(action==="build")await build(i);
   }else if(total()===31 && S.round>=S.circleFromRound){
-    await choose(i,"31! Too few cards to enshrine",enshrineShortfall(p.stash),[opt("continue","Oh well")]);
+    await choose(i,"31! No card to enshrine",enshrineShortfall(i,p.stash),[opt("continue","Enshrine nothing")]);
   }
 }
 function taleHits(i,c,v){
@@ -235,7 +418,10 @@ function pegOptions(i,source,delta=0){
     const v=value(c)+delta;if(v<1||v>10||v+total()>31)return [];
     const pts=taleHits(i,c,v).reduce((n,h)=>n+h[1],0);
     const remaining=source==="stash"?S.p[i].stash.filter(x=>x!==c):S.p[i].stash;
-    return [opt(source+c+(delta?"/"+delta:""),name(c),pts*4+(S.round>=S.inscribeOn31FromRound&&v+total()===31&&affordableCards(remaining).length?12:0)+(source==="hand"?4:-2)-(total()+v===21?1:0),{c,zone:source,v,source})];
+    const ready=S.round>=S.inscribeOn31FromRound&&v+total()===31?affordableCards(i,remaining):[];
+    const buildValue=ready.reduce((best,x)=>Math.max(best,shrineProgress(i,x)+(boonPlan()?BOON_W*Math.max(0,boonGain(i,{enshrine:[x]})):0)),0);
+    const lostPotential=source==="stash"?stashPotential(i,S.p[i].stash)-stashPotential(i,remaining)+(boonPlan()?boonHold(i,c):0):0;
+    return [opt(source+c+(delta?"/"+delta:""),name(c),pts*aiPeg(i)+(ready.length?12:0)+buildValue-lostPotential+(source==="hand"?4:-2)-(total()+v===21?1:0),{c,zone:source,v,source})];
   });
 }
 async function pegTurn(i){
@@ -244,39 +430,37 @@ async function pegTurn(i){
     let options=[];
     if(!hand)options.push(...pegOptions(i,"hand"));
     if(!stash || S.round>=S.circleFromRound)options.push(...pegOptions(i,"stash"));
-    if(S.round<S.inscribeOn31FromRound&&!played&&!built&&p.stash.length>=2)options.push(opt("build","Enshrine a card",27));
+    if(S.round<S.inscribeOn31FromRound&&!played&&!built&&p.stash.length>=2&&(replayAt<S.suitLimitFromMove||affordableCards(i,p.stash).length))options.push(opt("build","Enshrine a card",27));
     if(!hand){
       for(const [card,amount] of [[7,1],[9,2]]){
-        if(has(i,card)&&!p.used.includes(card)&&[-amount,amount].some(d=>pegOptions(i,"hand",d).length))options.push(opt("adjust"+card,"Use "+cardName(card),0,{adjust:card,amount}));
+        if(has(i,card)&&!p.used.includes(card)&&[-amount,amount].some(d=>pegOptions(i,"hand",d).length))options.push(opt("adjust"+card,"Use "+cardName(card),Math.max(0,...[-amount,amount].flatMap(d=>pegOptions(i,"hand",d)).filter(o=>total()+o.v===31&&affordableCards(i,p.stash).some(c=>shrineProgress(i,c)>0)).map(o=>o.weight)),{adjust:card,amount,ability:card}));
       }
       if(has(i,2)&&!p.used.includes(2)&&p.hand.length&&S.deck.length&&value(S.deck[S.deck.length-1])+total()<=31)
-        options.push(opt("blind","Use 3 of Hearth",0));
+        options.push(opt("blind","Use 3 of Hearth",0,{ability:2}));
     }
     const must=options.some(o=>o.source==="hand");
-    if(!must)options.push(opt("end",played?"Finish boast":"Go",hand?2:-1));
+    if(!must)options.push(opt("end",played?"No thanks":"Go",hand?2:-1));
     if(played && !options.some(o=>o.id!=="end"))break;
     const forcedGo=options.length===1&&options[0].label==="Go";
     if(forcedGo){
-      const room=31-total();
-      const reason=p.hand.length||p.stash.length
-        ?"The count is "+total()+". You can add at most "+room+", and none of your cards fit."
-        :"Your hand and stash are empty.";
-      await choose(i,"Time to call Go",reason+" Choose Go to pass. Your rival can keep playing until the count resets.",options,{pace:true,peg:true});
+      await choose(i,"Go","",options,{pace:true,peg:true,goOnly:true});
+      if(i===1)await arenaEvent(1,"go-pop");
       break;
     }
-    const title=hand?"Add a stashed card?":stash?"Play a hand card":"Your boast";
-    const help=hand?"Play another legal card from your stash, or finish your boast.":stash?"Continue from your stash or play a hand card.":"Play a card without taking the count above 31.";
+    const title=hand?"Add card from stash?":"Your boast",help="";
     const picked=await choose(i,title,help,options,{pace:true,peg:true}),a=options.find(o=>o.id===picked);
-    if(picked==="end")break;
+    if(picked==="end"){if(i===1&&!played)await arenaEvent(1,"go-pop");break}
     if(picked==="build"){await build(i);built=true;continue}
     let action=a;
+    if(a.adjust!=null)spotlight(i,a.adjust);
+    if(picked==="blind")spotlight(i,2);
     if(a.adjust!=null){
       const choices=[-a.amount,a.amount].flatMap(d=>pegOptions(i,"hand",d)).map(o=>({...o,zone:"table",label:name(o.c)+" as "+o.v}));
-      const which=await choose(i,"Adjust a pegging value","Choose the card and its value for this play.",choices);
+      const which=await choose(i,"Adjust a pegging value","",choices);
       action=choices.find(o=>o.id===which);p.used.push(a.adjust);
     }
     if(picked==="blind"){
-      const old=await choose(i,"Return a hand card","Play the top card of the stock in its place.",p.hand.map(c=>cardOpt(c)));
+      const old=await choose(i,"Return a hand card","",p.hand.map(c=>cardOpt(c)));
       const c=pull();S.deck.unshift(remove(p.hand,old));p.hand.push(c);p.used.push(2);action={source:"hand",v:value(c),c};
     }
     await playPeg(i,action.c,action.v,action.source);played=true;
@@ -314,35 +498,55 @@ async function pegging(){
 async function countHand(i,cards,crib){
   const p=S.p[i];S.countOwner=i;S.countCards=[...cards];S.countCrib=crib;S.marked=[];
   const pending=groups(cards,S.prophecy,crib,crib?[]:p.story);
+  // (display only) every combo stays on the table; handled ones are stamped Scored / Stashed / Broken
+  S.toastAll=[...pending];S.toastDone=new Map();
   const label=crib?"Tribute":"hand";
+  // The Tribute's owner may stash from its combos too (games saved before this rule keep the old one until the next round).
+  const stashable=!crib||S.round>=S.tributeStashFromRound;
   if(!pending.length){await arenaEvent(i,"empty-toast","");say(own(i)+" "+label+" scored zero.");return}
   while(pending.length){
     const opts=pending.map((g,j)=>{
-      const eligible=crib?[]:g.ids.filter(c=>cards.includes(c)&&!S.marked.includes(c));
+      const eligible=!stashable?[]:g.ids.filter(c=>cards.includes(c)&&!S.marked.includes(c));
       return opt(j,g.label,g.pts,{g,eligible});
     });
-    const canStash=opts.filter(o=>o.eligible.length&&p.score>=o.g.pts);
+    const canStash=opts.filter(o=>o.eligible.some(c=>canSpend(i,stashCost(c,o.g))));
     let aiChoice="all";
-    if(!crib&&p.stash.length+S.marked.length<5 && canStash.length){
-      aiChoice=canStash.sort((a,b)=>(b.eligible.reduce((m,c)=>Math.max(m,worth(i,c)),0)-3*b.g.pts)-(a.eligible.reduce((m,c)=>Math.max(m,worth(i,c)),0)-3*a.g.pts))[0].id;
-    }else if(!crib&&p.stash.length+S.marked.length<4&&pending.length>1)aiChoice=best(opts).id;
+    const shrineNeeded=c=>shrineProgress(i,c)>0&&!p.stash.some(x=>suit(x)===suit(c))||boonPlan()&&boonHold(i,c)>=BOON_W*boonRate;
+    const room=p.stash.length+S.marked.length<5;
+    const candidates=room?canStash:canStash.filter(o=>o.eligible.some(c=>shrineNeeded(c)&&canSpend(i,stashCost(c,o.g))));
+    if(stashable&&candidates.length){
+      // stashing a card also breaks every other combo it belongs to (from the round this rule applies)
+      const broken=(c,o)=>S.round>=S.stashBreaksFromRound?pending.filter((g,k)=>k!==o.id&&g.ids.includes(c)).reduce((n,g)=>n+g.pts,0):0;
+      const value=o=>o.eligible.reduce((m,c)=>Math.max(m,worth(i,c)-aiThrift(i)*stashCost(c,o.g)-aiThrift(i)*broken(c,o)),-1e9)-aiThrift(i)*o.g.pts;
+      aiChoice=candidates.sort((a,b)=>value(b)-value(a))[0].id;
+    }else if(stashable&&p.stash.length+S.marked.length<4&&pending.length>1)aiChoice=best(opts).id;
     const sum=pending.reduce((n,g)=>n+g.pts,0);
-    for(const o of [...opts])opts.push(opt("score-"+o.id,"Score +"+o.g.pts,0,{scoreFor:o.id}));
-    opts.push(opt("all","Score all remaining · +"+sum,0));
-    const j=await choose(i,own(i)+(crib?" Tribute Toast":" Toast"),crib?"Score each combo or collect all remaining points.":i===0?"Score a combo to gain points, or spend its value to stash one of its cards.":"Your rival is choosing which combos to score or spend.",opts,{count:true,bot:[aiChoice]});
-    if(j==="all"){score(i,sum,label);break}
+    for(const o of [...opts])opts.push(opt("score-"+o.id,"Score "+o.g.pts+"💎",0,{scoreFor:o.id}));
+    opts.push(opt("all","Score all "+sum+"💎",0));
+    const j=await choose(i,own(i)+(crib?" Tribute Toast":" Toast"),"",opts,{count:true,bot:[aiChoice]});
+    const settle=ids=>arenaEvent(i,"board","",{ids});
+    if(j==="all"){pending.forEach(g=>S.toastDone.set(g,"Scored"));score(i,sum,label,crib?"Tribute":"Hand",pending.map(g=>({why:g.label,n:g.pts})));await settle(pending.flatMap(g=>g.ids));break}
     const direct=opts.find(o=>o.id===j&&o.scoreFor!=null);
-    if(direct){const [g]=pending.splice(direct.scoreFor,1);score(i,g.pts,g.label);continue}
-    const {g,eligible}=opts[j],choices=[opt("score","Score +"+g.pts,0)];
-    if(p.score>=g.pts)for(const c of eligible)choices.push(opt(c,"Stash "+name(c)+" · −"+g.pts,worth(i,c),{c,zone:"count"}));
-    let help="Choose a highlighted card to put in your stash. This subtracts "+g.pts+" points from your score.";
-    if(crib)help="Tribute combos score points for the dealer.";
-    else if(!eligible.length)help="Every eligible card in this combo is already reserved.";
-    else if(p.score<g.pts)help="Stashing costs "+g.pts+" points. You have "+p.score+". Score a different combo first to afford this one.";
-    if(!crib)choices.push(opt("back","Choose another combo",-100));
+    if(direct){const [g]=pending.splice(direct.scoreFor,1);S.toastDone.set(g,"Scored");score(i,g.pts,g.label,crib?"Tribute":"Hand");await settle(g.ids);continue}
+    const {g,eligible}=opts[j],choices=[opt("score","Score "+g.pts+"💎",0)];
+    // (display only) which other combos this card would break, so the player can be warned first
+    const breaks=c=>S.round>=S.stashBreaksFromRound?pending.filter((x,k)=>k!==j&&x.ids.includes(c)).map(x=>({label:x.label,pts:x.pts})):[];
+    for(const c of eligible)if(canSpend(i,stashCost(c,g)))choices.push(opt(c,"Stash "+name(c)+" · −"+stashCost(c,g),worth(i,c)-aiThrift(i)*stashCost(c,g),{c,zone:"count",cost:stashCost(c,g),breaks:breaks(c)}));
+    let help="";
+    if(stashable&&!eligible.length)help="Every card here is already reserved.";
+    else if(stashable&&!eligible.some(c=>canSpend(i,stashCost(c,g))))help="Too costly to stash.";
+    if(stashable)choices.push(opt("back","Choose another combo",-100));
     const act=await choose(i,g.label,help,choices,{combo:g});
     if(act==="back")continue;
-    if(act==="score")score(i,g.pts,g.label);else{score(i,-g.pts,"stash of "+name(act));S.marked.push(act)}
+    if(act==="score"){S.toastDone.set(g,"Scored");score(i,g.pts,g.label,crib?"Tribute":"Hand");await settle(g.ids)}
+    else{
+      // the card goes to the stash at once (shown there while the Toast goes on); the rest of the combo is spent
+      pending.splice(j,1);S.marked.push(act);S.toastDone.set(g,"Stashed");
+      // a stashed card can't be used again: any other combo it was part of falls apart
+      if(S.round>=S.stashBreaksFromRound)for(let k=pending.length-1;k>=0;k--)if(pending[k].ids.includes(act)){say(own(i)+" "+pending[k].label+" broke.");S.toastDone.set(pending[k],"Broken");pending.splice(k,1)}
+      await arenaEvent(i,"stash-fly","",{c:act,ids:g.ids});
+      score(i,-stashCost(act,g),"stash of "+name(act),"Stash costs");await settle([act]);continue;
+    }
     pending.splice(j,1);
   }
   for(const c of S.marked)gainStash(i,c);
@@ -357,19 +561,45 @@ async function countRound(){
   }
   await countHand(S.dealer,S.crib,true);S.countOwner=null;S.countCards=[];S.marked=[];
 }
+async function announceFairy(){
+  // a fairy that reaches a castle during sudden death: just the bonus, the tales left stay as they are
+  while(S.lateLandings.length){const side=S.lateLandings.shift();await arenaEvent(side,"shrine-complete","+"+castleAward+"💎",{title:"The fairy reached "+(side?"your rival’s":"your")+" palace!"})}
+  if(S.fairyEnd==null||S.fairyAnnounced)return;S.fairyAnnounced=true;
+  await arenaEvent(S.fairyEnd,"shrine-complete",S.castleEndgame?"+"+castleAward+"💎 · Two more tales":S.lastTale===S.round+1?"One more tale":"",{title:"The fairy reached "+(S.fairyEnd?"your rival’s":"your")+" palace!"});
+}
 async function run(){
-  while(!S.final){
-    if(!await deal())break;
-    await pegging();await countRound();
-    if(!S.final){
-      S.phase="Round end";
-      await choose(0,"Round "+S.round+" complete","The Tribute changes hands for the next round.",[opt("next","Deal next round",1)]);
+  try{
+    while(!S.final&&!S.over){
+      if(!await deal())break;
+      await pegging();if(S.over)break;await announceFairy();
+      await countRound();await announceFairy();
+      if(S.lastTale!=null&&S.round>=S.lastTale)S.final=true;
+      if(!S.final&&!S.over){
+        S.phase="Round end";
+        // the next round starts by itself (games saved before this rule keep the "Deal next round" button until it applies)
+        if(S.round>=S.autoNextFromRound)await arenaEvent(0,"round-end","");
+        else await choose(0,"Tale "+S.round+" complete","",[opt("next","Next tale",1)],{autoNext:true});
+      }
     }
+  }catch(err){if(err!==decided)throw err}
+  // a fairy reaching a palace wins outright, even during the extra tale after a shrine
+  const fairyWon=S.twoFairies&&Math.max(...S.fairies)>=S.fairiesToWin,reached=fairyWon||S.over&&S.shrineEnd==null;
+  S.phase="Game over";S.countOwner=null;S.countCards=[];S.marked=[];
+  // completing a shrine of every suit is worth 10
+  if(!S.shrineLastTale&&S.shrineEnd!=null){score(S.shrineEnd,10,"Shrine complete","Shrine");await arenaEvent(S.shrineEnd,"peg-award","",{hits:[["shrine",10]]})}
+  // Boons are scored at every ending, a fairy's included (after she lands, the trailing side's Boons first, so the cap can't swallow any)
+  S.boonPaid=[[],[]]; // (display only) each Boon's payout, for the winner screen
+  for(const i of S.lead>0?[1,0]:[0,1])for(const c of S.p[i].story)if(suit(c)===3){
+    const n=boonAward(c,S.p[i]);S.boonPaid[i].push({c,n});if(!n)continue;
+    score(i,n,cardName(c),"Boons");await arenaEvent(i,"board","",{ids:[c]});
   }
-  S.phase="Game over";
-  for(const i of [0,1])for(const c of S.p[i].story)if(suit(c)===3)score(i,boonValue(c,S.p[i]),cardName(c));
-  const [a,b]=S.p.map(p=>p.score);
-  say(a===b?"The storytellers tied.":(a>b?"You won":"Your rival won")+" the tale.");
-  arenaEvent(a>=b?0:1,"finale",S.log.at(-1));
+  const margin=S.castleEndgame&&S.landing?currentScore(0)-currentScore(1):S.lead;
+  if((S.shrineEnd!=null||S.fairyEnd!=null)&&!fairyWon){
+    say(margin===0?"A tie!":(margin>0?"You win":"Your rival wins")+" by "+Math.abs(margin)+"💎");
+  }else if(S.twoFairies){
+    const margin=(S.fairies[0]-S.fairies[1])*1000+S.lead;
+    say(margin===0?"The storytellers tied.":(margin>0?"You won":"Your rival won")+" the tale"+(reached?(S.fairiesToWin===1?" by winning the fairy.":" with two fairies."):S.fairies[0]!==S.fairies[1]?" with more fairies ("+Math.max(...S.fairies)+" to "+Math.min(...S.fairies)+").":" by "+Math.abs(S.lead)+" on the road."));
+  }else say(S.lead===0?"The storytellers tied.":(S.lead>0?"You won":"Your rival won")+" the tale"+(reached?" by reaching "+WIN+".":" by "+Math.abs(S.lead)+"."));
+  arenaEvent(fairyWon?(S.fairies[0]>S.fairies[1]?0:1):margin>=0?0:1,"finale",S.log.at(-1));
   finishGame();
 }

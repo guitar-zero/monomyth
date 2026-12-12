@@ -1,6 +1,7 @@
 "use strict";
 const suits = ["Hearth","Abyss","Quest","Boon"];
 const inscriptionPrices = [2,3,1,4];
+const cheapPrices = [1,2,1,2]; // Hearth 1, Abyss 2, Quest 1, Boon 2
 const ranks = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 const suit = c => Math.floor(c/13);
 const rank = c => c%13+1;
@@ -45,8 +46,8 @@ function rule(c){
   let i=c%13;
   switch(suit(c)){
     case 0:return hearthRules[i];case 1:return abyssRules[i];
-    case 2:return questPairs[i].map(n=>ranks[n-1]).join(" + ")+" forms a "+questAward(c)+"-point combo during the tale and Toast.";
-    default:return "At the end, score one point for each "+boonRules[i]+".";
+    case 2:return questPairs[i].map(n=>ranks[n-1]).join(" + ")+" scores "+questAward(c)+"💎 during the tale and Toast.";
+    default:return "Score "+boonRate+"💎 per "+boonRules[i]+" at game end"+(S.boonCap?" (max "+boonCap+"💎).":".");
   }
 }
 function groups(cards, prophecy, crib=false, story=[]){
@@ -91,6 +92,10 @@ function pegScore(seq,c,v=value(c)){
   }
   return hits;
 }
+const boonRate=10;
+// each Boon pays at most boonCap (games saved before the cap stay uncapped)
+const boonCap=25;
+function boonAward(c,p){const n=boonRate*boonValue(c,p);return S.boonCap?Math.min(boonCap,n):n}
 function boonValue(c,p){
   const stash=p.stash,story=p.story, count=(a,s)=>a.filter(x=>suit(x)===s).length;
   switch(rank(c)){
