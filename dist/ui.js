@@ -1149,7 +1149,15 @@ function showWinner(){
   const table=node("table","score-breakdown");
   table.setAttribute("aria-label","Final score breakdown");
   const head=table.createTHead().insertRow();
-  for(const title of ["Score source","You","Rival"])head.append(node("th","",title));
+  // the fairy who began the Faerie Finale perches above her storyteller's column, holding up the Faerie bonus
+  const landerFairy=()=>{const perch=node("span","winner-myth-fairy"),bob=node("span","winner-myth-fairy-bob"),wings=document.createElement("img"),body=document.createElement("img");
+    wings.className="winner-myth-fairy-wings";wings.alt="";wings.src=document.querySelector("#minimap .mm-torch")?.src||"";body.alt="";body.src=Minimap.fairySrc();bob.append(wings,body);
+    const tag=node("span","winner-boon-tag winner-castle-tag","+"+castleAward+"💎");tag.setAttribute("aria-label","Faerie bonus: "+castleAward+" points");
+    perch.append(bob,tag);return perch};
+  ["Score source","You","Rival"].forEach((title,k)=>{const th=node("th","",title);
+    // the fairy stands centred over the name, her bonus held across her lower half
+    if(k&&S.castleEndgame&&S.fairyEnd===k-1){th.classList.add("winner-lander-col");const stack=node("span","winner-lander-stack");stack.append(landerFairy(),node("span","winner-lander-name",title));th.replaceChildren(stack)}
+    head.append(th)});
   const bodyRows=table.createTBody();
   // each row: its name on the scoring page, then the score sources it adds up (Heels count as Boasting)
   for(const [name,...keys] of [["Fairy track"],["Faerie bonus","Castle landing"],["Castle overshoot"],["Boasting","Pegging","Heels"],["Quest"],["Toast","Hand"],["Tribute"],["Stash costs"],["Monomyth"],["Boons"]].map(r=>r.length>1?r:[r[0],r[0]])){
@@ -1183,8 +1191,7 @@ function showWinner(){
    (function tick(t){const e=still?1:1-Math.pow(1-Math.max(0,Math.min(1,(t-t0)/dur)),3);for(const [v,n] of tallies)v.textContent=Math.round(n*e)+"💎";if(e<1)requestAnimationFrame(tick)})(t0)}
   // Show each storyteller’s full shrine at the end of the game.
   for(const [who,player] of S.p.entries()){
-    const lander=S.castleEndgame&&S.fairyEnd===who; // the storyteller whose fairy reached the castle and began the Faerie Finale
-    if(!player.story.length&&!lander)continue;
+    if(!player.story.length)continue;
     const complete=S.shrineLastTale?S.shrineDone[who]:S.shrineEnd===who;
     const shrine=node("div","winner-shrine");
     // the heading, with the monomyth bonus (all four suits) beside it
@@ -1204,11 +1211,6 @@ function showWinner(){
     // the four-suit bonus gets the same kind of alert, at the end of the row
     if(complete){const n=player.story.length,bonus=node("span","winner-boon-tag winner-shrine-bonus","+"+shrineAward(who)+"💎");
       bonus.prepend(node("small","","Monomyth bonus"));bonus.style.animationDelay=n*.12+.6+"s";bonus.setAttribute("aria-label","Monomyth bonus: "+shrineAward(who)+" points");head.append(bonus)}
-    // the fairy who began the Faerie Finale perches on her storyteller's myth, holding up the castle bonus
-    if(lander){const perch=node("span","winner-myth-fairy"),bob=node("span","winner-myth-fairy-bob"),wings=document.createElement("img"),body=document.createElement("img");
-      wings.className="winner-myth-fairy-wings";wings.alt="";wings.src=document.querySelector("#minimap .mm-torch")?.src||"";body.alt="";body.src=Minimap.fairySrc();bob.append(wings,body);
-      const tag=node("span","winner-boon-tag winner-castle-tag","+"+castleAward+"💎");tag.setAttribute("aria-label","Castle bonus: "+castleAward+" points");
-      perch.append(bob,tag);perch.style.animationDelay=player.story.length*.12+.3+"s";row.append(perch)}
     shrine.append(row);shrines.append(shrine);
   }
   if(shrines.childElementCount)details.append(shrines);

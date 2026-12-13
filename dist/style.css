@@ -1411,3 +1411,20 @@ body > .winner-fairy::backdrop{background:transparent;pointer-events:none}
 .newgame-actions{display:flex;gap:10px;justify-content:center;margin-top:8px;flex-wrap:wrap}
 dialog:has(.newgame-box){border-radius:18px;border:2px solid #d9b46a;background:radial-gradient(ellipse at 50% 0%,#fff7e3,#f6ecd4 70%);box-shadow:0 0 0 5px #f6ecd4,0 0 0 6px #d9b46a88,0 18px 50px #0007}
 @media (prefers-reduced-motion:reduce){.newgame-fairy,.newgame-fairy::before,.newgame-fairy::after{animation:none}}
+/* the score table on top, both myths below it on one long row */
+.winner-details:has(.winner-shrines){grid-template-columns:minmax(0,1fr)}
+.winner-scoring{justify-items:center}
+.winner-shrines{display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:flex-start;gap:28px;overflow-x:auto;padding-top:4px}
+.winner-shrines .winner-shrine{width:auto;flex:0 0 auto;margin-top:0}
+/* the lander's fairy stands above her storyteller's column name */
+/* every column name sits on the same bottom line, under the fairy */
+.winner-screen thead th{vertical-align:bottom}
+/* both myths fit on one row: slightly smaller cards, with room at the end for the tags */
+.winner-shrines .winner-shrine-cards .card{zoom:.5}
+.winner-shrines{gap:22px;padding:4px 22px 0}
+.winner-shrines .winner-shrine-head{min-height:28px}
+th.winner-lander-col .winner-myth-fairy{position:static;display:flex;justify-content:center;margin:0 auto 2px}
+.winner-lander-stack{display:inline-flex;flex-direction:column;align-items:center}
+th.winner-lander-col .winner-myth-fairy{position:relative;left:auto;top:auto;display:block;width:44px;height:60px;margin:0 0 14px}
+th.winner-lander-col .winner-myth-fairy-bob{display:block;width:44px;height:60px}
+th.winner-lander-col .winner-castle-tag{position:absolute;left:50%;top:auto;right:auto;bottom:-12px;translate:-50% 0;rotate:-6deg;z-index:2;white-space:nowrap;width:max-content}
