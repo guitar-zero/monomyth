@@ -2,6 +2,7 @@
 const suits = ["Hearth","Abyss","Quest","Boon"];
 const inscriptionPrices = [2,3,1,4];
 const cheapPrices = [1,2,1,2]; // Hearth 1, Abyss 2, Quest 1, Boon 2
+const racePrices = [1,2,0,2]; // fairy-race rules: Quests are free
 const ranks = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 const suit = c => Math.floor(c/13);
 const rank = c => c%13+1;
@@ -10,44 +11,51 @@ const name = c => ranks[c%13]+" "+suits[suit(c)];
 const cardName = c => ranks[c%13]+" of "+suits[suit(c)];
 const questPairs = [[2,4,6],[3,5,7],[1,12],[12,5],[13,5],[11,5],[1,13],[11,12],[8,5],[13,12],[1,11],[13,11],[1,5]];
 const questPoints = [12,12,6,4,4,4,4,4,4,4,4,4,4];
-function questAward(c){return questPoints[c%13]/(S.round<S.doubleQuestFromRound?2:1)}
+const raceQuestPoints = [8,8,6,4,4,4,4,4,4,4,4,4,4]; // fairy-race rules: the two 12s are worth 8
+function questAward(c){return (S.fairyRace?raceQuestPoints:questPoints)[c%13]/(S.round<S.doubleQuestFromRound?2:1)}
 const boonRules = ["enshrined card","stashed card","stashed pair","stashed Hearth","enshrined Quest","stashed Abyss","stashed Quest","stashed Hearth","stashed fifteen","stashed Boon","enshrined Boon","stashed run","enshrined Abyss"];
 const hearthRules = [
-"After the deal, add up to two extra cards to the Tribute. Your rival draws that many.",
+"After the deal, add up to 2 extra cards to the Tribute. Your rival draws that many.",
 "After the prophecy is revealed, you may swap it with a stashed card.",
-"Once per tale, return a hand card to the stock to play the top card instead.",
+"Once per tale, return a hand card to the bottom of the deck to play the top card instead.",
 "After the deal, you may draw two cards. Your rival also draws two.",
-"After the prophecy, you may exchange your hand for up to five stashed cards.",
-"Before the cut, predict with a hand card. Draw one for a suit match and two for a rank match.",
+"After the prophecy, you may exchange your hand for up to 5 stashed cards.",
+"Before the cut, predict with a hand card. Suit match: draw one card. Rank match: draw two cards.",
 "After the deal, draw one card. Keep it if its suit is in your stash.",
-"Once per tale, add or subtract one from a card’s pegging value.",
-"After the prophecy, you may exchange two hand cards with your rival.",
-"Once per tale, add or subtract two from a card’s pegging value.",
+"Once per tale, change a card’s pegging value by ±1.",
+"After the prophecy, you may exchange 2 hand cards with your rival.",
+"Once per tale, change a card’s pegging value by ±2.",
 "After the cut, reveal another prophecy and choose which one to keep.",
 "After the deal, draw one extra card and contribute one extra card to the Tribute.",
 "After the deal, name a stashed rank. Take your rival’s hand cards of that rank. They draw replacements."
 ];
 const abyssRules = [
-"Peg a run to earn an exchange. On your next 31 this round (including this play), you may discard a hand card to swap an enshrined Hearth for the next Hearth in the stock.",
+"Peg a run to earn an exchange. On your next 31 this round (including this play), you may discard a hand card to swap an enshrined Hearth for the next Hearth from the top of the deck.",
 "Peg a card matching the prophecy’s rank to reserve the top card for your stash at the Toast.",
-"After enshrining a Boon, you may enshrine the prophecy and reveal a new one.",
-"After enshrining a Hearth, you may draw three cards.",
-"Peg fifteen to earn an exchange. On your next 31 this round, you may discard a hand card to swap an enshrined Boon for the next Boon in the stock.",
-"After stashing an Abyss, draw a card.",
-"After enshrining an Abyss, reserve the top four stock cards for your stash at the Toast.",
-"After pegging 31, discard a hand card to exchange an enshrined Abyss for the next Abyss in the stock.",
-"Peg a pair or larger set to earn an exchange. On your next 31 this round (including this play), you may discard a hand card to swap an enshrined Quest for the next Quest in the stock.",
-"After stashing a Hearth, draw a card.",
-"After stashing a Boon, draw one extra card for your next tale.",
-"After stashing a Quest, draw a card.",
-"After enshrining a Quest, you may take your stash into hand, skip your next draw, and reserve three stock cards for the Toast."
+"Whenever you enshrine a Boon, you may enshrine the prophecy and reveal a new one.",
+"Whenever you enshrine a Hearth, you may draw three cards.",
+"Peg fifteen to earn an exchange. On your next 31 this round, you may discard a hand card to swap an enshrined Boon for the next Boon from the top of the deck.",
+"Whenever you stash an Abyss, draw a card.",
+"Whenever you enshrine an Abyss, reserve the top 4 cards of the deck for your stash at the Toast.",
+"Whenever you peg 31, you may discard 1 hand card and return an enshrined Abyss to your hand. If you do, enshrine the top Abyss of the deck.",
+"Peg a pair or larger set to earn an exchange. On your next 31 this round (including this play), you may discard a hand card to swap an enshrined Quest for the next Quest from the top of the deck.",
+"Whenever you stash a Hearth, draw a card.",
+"Whenever you stash a Boon, draw one extra card.",
+"Whenever you stash a Quest, draw a card.",
+"Whenever you enshrine a Quest, you may take your stash into hand, skip your next draw, and reserve the top 3 cards of the deck for the Toast."
 ];
+// fairy-race rules: these Abyss exchanges happen as soon as you peg the combo
+const raceAbyssRules = {
+  0:"Whenever you peg a run, you may discard 1 hand card and return an enshrined Hearth to your hand. If you do, enshrine the top Hearth of the deck.",
+  4:"Whenever you peg fifteen, you may discard 1 hand card and return an enshrined Boon to your hand. If you do, enshrine the top Boon of the deck.",
+  8:"Whenever you peg a pair or larger set, you may discard 1 hand card and return an enshrined Quest to your hand. If you do, enshrine the top Quest of the deck."
+};
 function rule(c){
   let i=c%13;
   switch(suit(c)){
-    case 0:return hearthRules[i];case 1:return abyssRules[i];
+    case 0:return i===0&&S.fairyRace?"After the deal, add up to 2 extra cards from the top of the deck to the Tribute. Your rival draws that many.":hearthRules[i];case 1:return S.fairyRace&&raceAbyssRules[i]||abyssRules[i];
     case 2:return questPairs[i].map(n=>ranks[n-1]).join(" + ")+" scores "+questAward(c)+"💎 during the tale and Toast.";
-    default:return "Score "+boonRate+"💎 per "+boonRules[i]+" at game end"+(S.boonCap?" (max "+boonCap+"💎).":".");
+    default:return boonRate+"💎 per "+boonRules[i]+(S.boonCap?" (max "+boonCap+"💎)":""); // (Boons pay at game end)
   }
 }
 function groups(cards, prophecy, crib=false, story=[]){

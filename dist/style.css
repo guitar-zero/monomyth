@@ -133,11 +133,11 @@ body { background: radial-gradient(ellipse at top,#263632,#172521 62%,#11201d); 
 .treasure .collection{grid-template-columns:repeat(auto-fill,minmax(min(100%,7rem),1fr))}
 .treasure .card,.shrine .card{min-height:7rem;padding:8px}
 .treasure .card-header,.shrine .card-header{min-height:2rem}.treasure .power,.shrine .power{font-size:.8rem}
-.storygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hearth hearth" "boon quest" "abyss abyss";align-items:start}
+.storygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"quest quest" "hearth boon" "abyss abyss";align-items:start}
 .shrine{display:grid;gap:5px;border-radius:7px;padding:6px;border:1px solid #bfaf91}
 .shrine-0{grid-area:hearth;background:#ebc08e}.shrine-1{grid-area:abyss;background:#bdabcd;color:#453850}
 .shrine-2{grid-area:quest;background:#c8d9b6}.shrine-3{grid-area:boon;background:#eed089}
-.shrine-0,.shrine-1{width:65%;justify-self:center}.shrine-name{position:relative;display:flex;justify-content:center;align-items:center;gap:4px;font:600 15px var(--serif)}
+.shrine-1{width:65%;justify-self:center}.shrine-name{position:relative;display:flex;justify-content:center;align-items:center;gap:4px;font:600 15px var(--serif)}
 .shrine-1 .suit-icon{color:#625071}.suit-tip{display:none;position:absolute;z-index:4;top:100%;background:#24392f;color:#fff9df;padding:7px;border-radius:4px;width:min(160px,100%);font:13px/1.35 var(--sans)}
 .shrine-name:hover .suit-tip,.shrine-name:focus .suit-tip{display:block}
 @media(max-width:700px){.arena .mini{height:34px;min-width:24px;font-size:16px}.performer-name{font-size:10px}.treasure .collection{grid-template-columns:repeat(auto-fill,minmax(6.3rem,1fr))}}
@@ -301,7 +301,7 @@ dialog:has(.reference-deck){width:min(960px,95vw)}
 .scoring-seat { display: contents }
 .active-toast .scoring-seat {
   position: absolute; z-index: 2; left: 50%; top: 8%; bottom: 51%; transform: translateX(-50%);
-  width: min(68%, 780px); display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  width: min(84%, 1000px); display: flex; flex-direction: column; justify-content: center; gap: 3px;
   pointer-events: none;
 }
 .active-toast[data-focus-owner="1"] .scoring-seat { top: 47%; bottom: 20% }
@@ -350,6 +350,7 @@ dialog:has(.reference-deck){width:min(960px,95vw)}
 .corner-shrine .shrine{width:auto;min-width:78px;padding:3px;gap:2px}
 .shrine-cards{display:flex;justify-content:center;gap:2px}
 .shrine-cards:empty{display:none}
+.myth-ring{display:block;width:150px;height:150px;flex:none;filter:drop-shadow(0 2px 3px #0007)}
 .corner-shrine .card{width:136px;min-height:150px;zoom:.62}
 .arena .hand-dock .handrow{left:clamp(90px,21%,255px)}
 .arena .rival-rack{top:30%}
@@ -703,6 +704,14 @@ html{background:#141b14}body{background:transparent!important}
 .mm-gob{width:36px;height:48px;translate:-50% -92%}
 .mm-gob .mm-body{animation:fairy-bob 1.6s ease-in-out infinite alternate}
 @keyframes fairy-bob{to{translate:0 -3px}}
+/* the fairy once she has landed: she glides onto the palace and stands there glowing */
+.mm-gob.landed{transition:left .7s cubic-bezier(.3,.7,.3,1),top .7s cubic-bezier(.3,.7,.3,1)}
+.mm-gob.landed:before{display:none}
+.mm-gob.landed img:not(.mm-torch){filter:brightness(1.15) drop-shadow(0 0 3px #fff3b0) drop-shadow(0 0 9px #ffd56b)!important}
+.mm-gob.landed .mm-body{animation:fairy-dance 2.4s ease-in-out infinite;transform-origin:50% 100%}
+/* her victory dance: a sway, a hop, a twirl, a little bow */
+@keyframes fairy-dance{0%{transform:translateY(0) rotate(0) scaleX(1)}10%{transform:translateY(0) rotate(-10deg) scaleX(1)}20%{transform:translateY(0) rotate(10deg) scaleX(1)}30%{transform:translateY(0) rotate(0) scale(1.08,.9)}38%{transform:translateY(-9px) rotate(0) scale(.95,1.08)}46%{transform:translateY(0) rotate(0) scale(1.06,.92)}52%{transform:translateY(-4px) scaleX(1)}60%{transform:translateY(-6px) scaleX(-1)}68%{transform:translateY(-4px) scaleX(1)}76%{transform:translateY(-6px) scaleX(-1)}84%{transform:translateY(0) scaleX(1)}92%{transform:translateY(1px) rotate(0) scale(1,.94)}100%{transform:translateY(0) rotate(0) scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.mm-gob.landed{transition:none}.mm-gob.landed .mm-body{animation:none}}
 .mm-gob .mm-body img{width:36px;height:48px;filter:drop-shadow(1px 0 #1a0c20) drop-shadow(-1px 0 #1a0c20) drop-shadow(0 -1px #1a0c20) drop-shadow(0 0 6px #ffc8f099)}
 .mm-gob .mm-body img.mm-torch{left:-4px;right:auto;top:14px;width:44px;height:24px;z-index:-1;opacity:.85;transform-origin:50% 40%;filter:drop-shadow(0 0 4px #bff4ffcc);animation:wing-flap .16s ease-in-out infinite alternate}
 @keyframes wing-flap{to{transform:scaleX(.62)}}
@@ -730,9 +739,9 @@ html{background:#141b14}body{background:transparent!important}
 /* Toast: the heading and explanation sit above the combos; "Score all remaining" stays below them. */
 .active-toast .scoring-seat .actionbox{display:contents}
 .active-toast .scoring-seat :is(.turnline,#prompt,#help){order:-1;pointer-events:auto;margin:0;padding:2px 18px;text-align:center;justify-content:center;background:#1c1208d9;color:#f6e7c4}
-.active-toast .scoring-seat .turnline{order:-3;padding-top:10px;border-radius:12px 12px 0 0;align-self:center;width:min(100%,640px)}
-.active-toast .scoring-seat #prompt{order:-2;align-self:center;width:min(100%,640px);color:#fff3d6}
-.active-toast .scoring-seat #help{order:-1;align-self:center;width:min(100%,640px);padding-bottom:10px;border-radius:0 0 12px 12px;margin-bottom:6px}
+.active-toast .scoring-seat .turnline{order:-3;padding-top:10px;border-radius:12px 12px 0 0;align-self:center;width:min(100%,820px)}
+.active-toast .scoring-seat #prompt{order:-2;align-self:center;width:min(100%,820px);color:#fff3d6}
+.active-toast .scoring-seat #help{order:-1;align-self:center;width:min(100%,820px);padding-bottom:10px;border-radius:0 0 12px 12px;margin-bottom:6px}
 .active-toast .scoring-seat #cardStage{order:0}
 .active-toast .scoring-seat #actions{order:1;justify-content:center;pointer-events:auto;margin-top:6px}
 .active-toast .scoring-seat .turnline{order:-3!important}
@@ -885,7 +894,17 @@ html{background:#141b14}body{background:transparent!important}
 .arena .card .card-tag{font-size:10px!important;letter-spacing:.08em!important}
 .arena .toast-group > strong{color:#ffe9b0}
 .arena.toasting.rival-counting .rival{visibility:visible;z-index:7}
+/* a card back the height of a line of text, standing in for a drawn card in card text */
+.icon-keep{white-space:nowrap}
+.back.card-back-icon{display:inline-block;position:relative;width:.7em;height:1em;margin:0 .07em;vertical-align:-.16em;border-width:1px;border-radius:2px;box-shadow:0 1px 1px #10251e66}
+/* the rival's hand, a little bigger */
+.arena #backs .back{width:30px;height:42px;margin-left:-12px}
+.arena #backs.face-up .card{zoom:.46}
 .tribute-flight{position:fixed!important;z-index:60!important;margin:0!important;pointer-events:none;transform-origin:50% 50%}
+/* the enshrined card's flight into the shrine: haloed in gold */
+.enshrine-rays{position:fixed;z-index:60;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,#fff6c8ee,#ffd56b99 30%,transparent 72%),repeating-conic-gradient(from 0deg,#ffe08a88 0 6deg,transparent 6deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent)}
+.enshrine-mote{position:fixed;z-index:61;width:7px;height:7px;pointer-events:none;border-radius:50%;background:radial-gradient(#fffbe0,#ffd56b 45%,transparent 70%);box-shadow:0 0 8px 2px #ffcf4a99}
+.enshrine-flight{position:fixed!important;z-index:61!important;margin:0!important;pointer-events:none;transform-origin:50% 50%;box-shadow:0 0 0 2px #ffd56b,0 0 26px 8px #ffcf4acc,0 0 60px 18px #ffb84a66!important}
 i.back.tribute-flight{display:block;border-radius:3px;box-shadow:0 3px 8px #0008}
 /* the grail's own layer, above the Toast panel */
 .arena > #tributePot{position:absolute!important;right:auto!important;bottom:auto!important;translate:none!important;width:calc(var(--person-size,48px) * .62)!important;height:calc(var(--person-size,48px) * .78)!important;z-index:20!important}
@@ -1196,6 +1215,26 @@ i.back.tribute-flight{display:block;border-radius:3px;box-shadow:0 3px 8px #0008
 .winner-screen{max-width:92%;max-height:88%;overflow:auto;box-sizing:border-box}
 .winner-shrine{width:100%}
 .winner-shrine-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+/* a Boon's payout, as a little alert at its right edge */
+.winner-shrine-slot{position:relative;display:flex}
+.winner-boon-tag{position:absolute;left:auto;right:0;top:6%;z-index:2;translate:12% -20%;rotate:12deg;white-space:nowrap;padding:4px 9px;border-radius:999px;border:2px solid #fff3c4;background:linear-gradient(#ffd56b,#e0a52e);color:#3a2200;font:800 14px/1 var(--sans);box-shadow:0 3px 10px #0008,0 0 14px #ffcf4a88;animation:boon-tag-in .45s cubic-bezier(.2,1.6,.4,1) both}
+.winner-boon-tag.zero{background:#4a3a2a;border-color:#8a7a5a;color:#d8c8a8;box-shadow:0 3px 10px #0008}
+@keyframes boon-tag-in{from{opacity:0;scale:.3}}
+.winner-shrine-cards{flex-wrap:nowrap!important}
+.winner-shrine-cards .card.quest-tuck{margin-left:-92px!important;box-shadow:-4px 0 10px #0007,0 0 0 2px #ffd56b!important}
+/* the lander's fairy, perched on the top-left corner of her storyteller's myth with the castle bonus */
+.winner-shrine-cards{position:relative}
+.winner-myth-fairy{position:absolute;left:-18px;top:-34px;z-index:3;display:flex;align-items:center;gap:2px;pointer-events:none;animation:boon-tag-in .5s cubic-bezier(.2,1.6,.4,1) both}
+.winner-myth-fairy-bob{position:relative;width:34px;height:46px;animation:fairy-bob 1.3s ease-in-out infinite alternate}
+.winner-myth-fairy-bob img{position:absolute;image-rendering:pixelated}
+.winner-myth-fairy-bob img:not(.winner-myth-fairy-wings){inset:0;width:100%;height:100%;filter:drop-shadow(0 0 4px #ffd6ee) drop-shadow(0 0 10px #f39ad4aa)}
+.winner-myth-fairy-wings{left:-15%;top:22%;width:130%;height:60%;z-index:-1;opacity:.85;transform-origin:50% 40%;filter:drop-shadow(0 0 4px #bff4ffcc);animation:wing-flap .16s ease-in-out infinite alternate}
+.winner-boon-tag.winner-castle-tag{position:static;translate:none;rotate:-8deg;background:linear-gradient(#ffd6ee,#f39ad4);border-color:#fff;color:#4a1638;box-shadow:0 3px 10px #0008,0 0 14px #f39ad488;animation:none}
+@media (prefers-reduced-motion:reduce){.winner-myth-fairy,.winner-myth-fairy-bob,.winner-myth-fairy-wings{animation:none}}
+.winner-shrine-head{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.winner-boon-tag.winner-shrine-bonus{position:static;translate:none;rotate:none;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:14px}
+.winner-shrine-bonus small{font:800 9px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.winner-boon-tag{animation:none}}
 .winner-shrine-cards .card{zoom:.6;pointer-events:none;box-shadow:0 0 0 2px #ffd56b,0 0 16px #ffcf4a77!important;animation:shrine-card-in .5s cubic-bezier(.2,1.4,.4,1) both}
 .winner-shrine-cards .card:nth-child(2){animation-delay:.12s}.winner-shrine-cards .card:nth-child(3){animation-delay:.24s}.winner-shrine-cards .card:nth-child(4){animation-delay:.36s}
 @keyframes shrine-card-in{from{translate:0 30px;opacity:0;rotate:-8deg}}
@@ -1298,7 +1337,7 @@ body > .winner-fairy::backdrop{background:transparent;pointer-events:none}
 .live-scores{position:fixed;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:12px;padding:6px 10px;border:1px solid #a98053;border-radius:6px;background:#211a15;color:#fff1cf;font:700 14px/1.2 var(--sans);font-variant-numeric:tabular-nums;pointer-events:none}
 .live-scores b{color:#ffe08a}
 
-.teller-score{position:absolute;left:100%;top:12%;z-index:2;pointer-events:none;white-space:nowrap;padding:4px 8px;border:1px solid #ffd183;border-radius:6px;background:#30180ef2;color:#ffdf99;font:800 14px/1.2 var(--sans);font-variant-numeric:tabular-nums;box-shadow:0 2px 6px #160800}
+.teller-score{position:absolute;left:100%;top:-8%;z-index:2;pointer-events:none;white-space:nowrap;padding:5px 10px;border:2px solid #ffd183;border-radius:8px;background:#30180ef2;color:#ffdf99;font:800 18px/1.2 var(--sans);font-variant-numeric:tabular-nums;box-shadow:0 2px 6px #160800}
 .performer-rival .teller-score{border-color:#accbff;color:#d4e6ff}
 
 /* score breakdown: each row explains itself on hover, tap or focus */
@@ -1325,6 +1364,17 @@ body > .winner-fairy::backdrop{background:transparent;pointer-events:none}
 .abyss-alert .suit-icon{width:20px;height:20px;flex:none;color:#c9b6ff}
 .abyss-alert *,.offering-help{text-transform:none!important;letter-spacing:normal!important}
 .abyss-alert.out{opacity:0;translate:0 -8px}
+/* suit icons standing in for suit names inside card text */
+.power .suit-icon,.abyss-alert span .suit-icon{width:1.15em;height:1.15em;vertical-align:-.2em}
+/* every suit icon on a card wears its suit's color */
+.card .suit-icon.suit-0{color:#b8401f}.card .suit-icon.suit-1{color:#5b2d91}.card .suit-icon.suit-2{color:#2f7a32}.card .suit-icon.suit-3{color:#8a5a00}
+/* Boon and Quest cards: the text (not the header) sits in the middle of the card; Boon text larger, a Quest's 💎 value larger and centered */
+.card .rule-power{display:grid!important;align-self:stretch;align-content:center;justify-items:center;text-align:center}
+.card .boon-power,.card .quest-power{display:grid!important;align-self:stretch;align-content:center;justify-items:center;text-align:center}
+.card .boon-power{font-size:11.5cqw!important;padding-bottom:3cqw}
+.card .boon-max{font-size:.7em;font-style:italic}
+.card .quest-power .quest-combo{font-size:21cqw!important}
+.card .quest-power>span{justify-self:center;font:400 18cqw/1 var(--serif)}
 @keyframes abyss-in{from{opacity:0;translate:0 -12px;scale:.95}}
 @media (prefers-reduced-motion:reduce){.abyss-alert{animation:none}}
 
@@ -1333,6 +1383,19 @@ body > .winner-fairy::backdrop{background:transparent;pointer-events:none}
 @keyframes sudden-breathe{0%,100%{box-shadow:inset 0 0 110px 16px #b9964033}50%{box-shadow:inset 0 0 135px 26px #c9a94b5c}}
 #roundtag.final{animation:final-tag-soft 6s ease-in-out infinite!important}
 @keyframes final-tag-soft{0%,100%{box-shadow:0 0 6px #e0bc4c44;background:#29230f}50%{box-shadow:0 0 12px #e9c45477;background:#3a3015}}
+/* the fairy final: the edge glow takes the fairy's colors (pink hair, teal dress, glassy wings) */
+.arena.final-tale .sudden-fx{box-shadow:inset 0 0 110px 14px #f39ad455,inset 0 0 40px 4px #7fd8f055!important;animation:fairy-glow 8s ease-in-out infinite!important}
+@keyframes fairy-glow{0%,100%{box-shadow:inset 0 0 110px 14px #f39ad455,inset 0 0 40px 4px #7fd8f044}33%{box-shadow:inset 0 0 135px 24px #36c2b466,inset 0 0 44px 6px #ffd6ee55}66%{box-shadow:inset 0 0 125px 20px #7fd8f066,inset 0 0 42px 5px #f39ad455}}
+/* fairies circling the edge of the table */
+.final-fairy{position:absolute;left:0;top:0;width:30px;height:40px;pointer-events:none;will-change:transform}
+.final-fairy.f2{width:24px;height:32px}
+.final-fairy.f3{width:26px;height:35px}
+.final-fairy-bob{position:absolute;inset:0;animation:fairy-bob 1.3s ease-in-out infinite alternate}
+.final-fairy.f1 .final-fairy-bob{animation-duration:1.7s}.final-fairy.f2 .final-fairy-bob{animation-duration:1.1s}
+.final-fairy-bob img{position:absolute;image-rendering:pixelated}
+.final-fairy-bob img:not(.final-fairy-wings){inset:0;width:100%;height:100%;filter:drop-shadow(0 0 4px #ffd6ee) drop-shadow(0 0 10px #f39ad488)}
+.final-fairy-wings{left:-15%;top:22%;width:130%;height:60%;z-index:-1;opacity:.85;transform-origin:50% 40%;filter:drop-shadow(0 0 4px #bff4ffcc);animation:wing-flap .16s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.final-fairy{display:none}.arena.final-tale .sudden-fx{animation:none!important}}
 /* autoplay countdown on the win screen */
 .winner-screen .winner-next{color:#f1e3c2;font:500 14px/1 var(--sans)!important;text-transform:none!important;letter-spacing:normal!important;opacity:.85}
 /* the New game dialog */

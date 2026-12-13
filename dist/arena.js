@@ -206,11 +206,38 @@ const playSound=(()=>{
   // a shrine card whose ability fires lights up for a moment (see uses() in game.js)
   window.spotlight=(player,c)=>{
     if(suit(c)===1&&!replaying())abyssAlert(player,c);
+    celebrate(player,c);
     if(autoPlay||replaying())return;
     const shrine=[...document.querySelectorAll(".shrine.shrine-"+suit(c))].find(x=>!!x.closest(".rival-shrine")===(player===1));
     const card=shrine?.querySelector('.card[data-card="'+c+'"]');
     for(const e of [card,shrine?.querySelector(".shrine-name")].filter(Boolean)){e.classList.remove("spotlit");void e.offsetWidth;e.classList.add("spotlit");setTimeout(()=>e.classList.remove("spotlit"),1500/speed())}
     playSound("pick");
+  };
+  // whenever a shrine card fires, it leaps out of its shrine, loops all around the screen for 2 seconds trailing gold, and flies home
+  const celebrating=new Set();
+  window.celebrate=(player,c)=>{
+    if(autoPlay||replaying()||reduced()||!document.body.animate||celebrating.has(c))return;
+    const cell=[...document.querySelectorAll(".shrine.shrine-"+suit(c))].find(x=>!!x.closest(".rival-shrine")===(player===1));
+    const home=cell?.querySelector('.card[data-card="'+c+'"]')||cell;
+    const from=home?.getBoundingClientRect();if(!from?.width)return;
+    celebrating.add(c);
+    const ghost=face(c,null,true),W=innerWidth,H=innerHeight,size=Math.min(120,W*.1);
+    ghost.classList.add("enshrine-flight","celebrate-flight");
+    Object.assign(ghost.style,{left:from.left+from.width/2-size/2+"px",top:from.top+from.height/2-size*.7+"px",width:size+"px"});
+    document.body.append(ghost);
+    const card=home.classList?.contains("card")?home:null;if(card)card.style.visibility="hidden";
+    // one lap of an ellipse around the screen, starting and ending at the shrine
+    const sx=from.left+from.width/2,sy=from.top+from.height/2,cx=W/2,cy=H/2,rx=W*.36,ry=H*.32,a0=Math.atan2((sy-cy)/ry,(sx-cx)/rx),dir=player?1:-1,steps=10,small=Math.max(.2,from.width/size);
+    const frames=[{transform:"translate(0,0) scale("+small+") rotate(0)",offset:0}];
+    for(let k=1;k<steps;k++){const a=a0+dir*2*Math.PI*k/steps,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+      frames.push({transform:"translate("+(x-sx)+"px,"+(y-sy)+"px) scale("+(1+.15*Math.sin(k*1.7))+") rotate("+dir*k*36+"deg)",offset:.06+.84*(k-1)/(steps-2)})}
+    frames.push({transform:"translate(0,0) scale("+small+") rotate("+dir*360+"deg)",offset:1});
+    const T=2000/speed(),fly=ghost.animate(frames,{duration:T,easing:"ease-in-out",fill:"forwards"});
+    const trail=setInterval(()=>{const r=ghost.getBoundingClientRect(),m=node("i","enshrine-mote");
+      Object.assign(m.style,{left:r.left+r.width*Math.random()+"px",top:r.top+r.height*Math.random()+"px"});document.body.append(m);
+      m.animate([{opacity:1,transform:"translate(-50%,-50%) scale(1.2)"},{opacity:0,transform:"translate(-50%,calc(-50% + 24px)) scale(.2)"}],{duration:700,easing:"ease-out"}).finished.then(()=>m.remove(),()=>m.remove());
+    },40);
+    fly.finished.catch(()=>{}).then(()=>{clearInterval(trail);ghost.remove();if(card)card.style.visibility="";celebrating.delete(c)});
   };
   // an Abyss power firing gets a purple notice at the top of the table
   function abyssAlert(player,c){
@@ -218,10 +245,51 @@ const playSound=(()=>{
     if(!box){box=document.createElement("div");box.className="abyss-alerts";box.setAttribute("role","status");document.getElementById("arena").append(box)}
     const note=document.createElement("div");note.className="abyss-alert";
     const head=document.createElement("strong");head.append(suitIcon(1),document.createTextNode((player?"Your rival’s ":"Your ")+cardName(c)+" stirs"));
-    const text=document.createElement("span");text.textContent=rule(c);
+    const text=document.createElement("span");text.append(...ruleNodes(rule(c)));
     note.append(head,text);box.append(note);
     while(box.childElementCount>3)box.firstChild.remove();
     setTimeout(()=>{note.classList.add("out");setTimeout(()=>note.remove(),320)},3200/speed());
+  }
+  // a freshly enshrined card rises from the offering in a golden glow, arcs over the table and sinks into its shrine
+  async function enshrineFlight(player,c){
+    const snap=enshrineSnapshot?.c===c?enshrineSnapshot:null;enshrineSnapshot=null;
+    const cell=[...document.querySelectorAll(".shrine.shrine-"+suit(c))].find(x=>!!x.closest(".rival-shrine")===(player===1));
+    if(!cell||reduced()||!document.body.animate)return;
+    // where it starts: the offering you chose it from, else the rival's offering still on view, else wherever the card was (stash, prophecy)
+    const src=snap?null:document.querySelector(['.shrine-altar .altar-card','.offering-panel .card','#stash .card','#rivalStash .card','#cutCard .card','#hand .card'].map(z=>z+'[data-card="'+c+'"]').join(","));
+    const from=snap?.rect||src?.getBoundingClientRect();
+    if(!from?.width)return;
+    const to=cell.getBoundingClientRect(),ghost=face(c,null,true);
+    ghost.classList.add("enshrine-flight");
+    Object.assign(ghost.style,{left:from.left+"px",top:from.top+"px",width:from.width+"px"});
+    document.body.append(ghost);
+    const dx=to.left+to.width/2-(from.left+from.width/2),dy=to.top+to.height/2-(from.top+from.height/2),end=Math.max(.15,Math.min(1,to.height/from.height));
+    // the copy already drawn in the shrine waits until the flight lands
+    const landed=cell.querySelector('.card[data-card="'+c+'"]');if(landed)landed.style.visibility="hidden";
+    // slow and glorious: it lifts into a burst of golden rays and hangs there, then sails in a high arc, trailing sparkles, and sinks into its shrine
+    const T=3600/speed(),lift=Math.min(70,from.top-20),rise="translate(0,"+-lift+"px) scale(1.35)";
+    const rays=node("i","enshrine-rays");Object.assign(rays.style,{left:from.left+from.width/2+"px",top:from.top+from.height/2-lift+"px",width:from.width*3+"px",height:from.width*3+"px"});
+    document.body.append(rays);
+    rays.animate([{opacity:0,transform:"translate(-50%,-50%) scale(.3) rotate(0)"},{opacity:1,transform:"translate(-50%,-50%) scale(1) rotate(40deg)",offset:.3},{opacity:.9,transform:"translate(-50%,-50%) scale(1.1) rotate(80deg)",offset:.6},{opacity:0,transform:"translate(-50%,-50%) scale(1.4) rotate(120deg)"}],{duration:T*.45,easing:"ease-out",fill:"forwards"}).finished.then(()=>rays.remove(),()=>rays.remove());
+    const flight=ghost.animate([
+      {transform:"translate(0,0) scale(1)",filter:"brightness(1)",easing:"cubic-bezier(.2,.8,.3,1)"},
+      {transform:rise+" rotate(-3deg)",filter:"brightness(1.35)",offset:.18,easing:"ease-in-out"},
+      {transform:rise+" rotate(2deg)",filter:"brightness(1.5)",offset:.32,easing:"ease-in-out"},
+      {transform:rise+" rotate(0)",filter:"brightness(1.4)",offset:.4,easing:"ease-in"},
+      {transform:"translate("+dx*.45+"px,"+(dy*.45-lift-90)+"px) scale("+(end+.55)+") rotate(8deg)",filter:"brightness(1.5)",offset:.66,easing:"linear"},
+      {transform:"translate("+dx*.85+"px,"+(dy*.85-30)+"px) scale("+(end+.15)+") rotate(3deg)",filter:"brightness(1.7)",offset:.84,easing:"ease-out"},
+      {transform:"translate("+dx+"px,"+dy+"px) scale("+end+") rotate(0)",filter:"brightness(2)",opacity:1,offset:.94},
+      {transform:"translate("+dx+"px,"+dy+"px) scale("+end*.85+")",filter:"brightness(2.4)",opacity:0}
+    ],{duration:T,fill:"forwards"});
+    // a trail of golden motes shed along the arc
+    const trail=setInterval(()=>{
+      const t=flight.currentTime/T;if(!(t>.38&&t<.95))return;
+      const r=ghost.getBoundingClientRect(),m=node("i","enshrine-mote");
+      Object.assign(m.style,{left:r.left+r.width*(.2+Math.random()*.6)+"px",top:r.top+r.height*(.3+Math.random()*.5)+"px"});document.body.append(m);
+      m.animate([{opacity:1,transform:"translate(-50%,-50%) scale(1)"},{opacity:0,transform:"translate(calc(-50% + "+(Math.random()*30-15)+"px),calc(-50% + "+(20+Math.random()*30)+"px)) scale(.2)"}],{duration:900,easing:"ease-out"}).finished.then(()=>m.remove(),()=>m.remove());
+    },45);
+    await flight.finished.catch(()=>{});clearInterval(trail);
+    ghost.remove();if(landed)landed.style.visibility="";
   }
   // a freshly enshrined card makes its shrine flare with light and sparkles
   function consecrate(player,c){
@@ -330,6 +398,7 @@ const playSound=(()=>{
     if(rects.length&&!reduced()&&document.body.animate){
       const {x:tx,y:ty}=Minimap.target();
       const at=(x,y,size)=>"translate("+x+"px,"+y+"px) translate(-50%,-50%) scale("+size+")";
+      const quick=S.phase==="Toast"; // Toast scoring moves at 0.1s a combo
       await Promise.all(rects.map((from,k)=>{
         const chip=document.createElement("b");
         chip.className="score-flight"+(player?" rival":"")+(pts<0?" loss":"")+(k?" spark":"");chip.ariaHidden="true";
@@ -341,7 +410,7 @@ const playSound=(()=>{
           {transform:at(sx,sy-18,1.2),opacity:1,offset:.2},
           {transform:at(midX,midY,1),opacity:1,offset:.6},
           {transform:at(tx,ty,.4),opacity:.85}
-        ],{duration:760,delay:k*90,easing:"cubic-bezier(.35,.1,.35,1)",fill:"both"}).finished.catch(()=>{}).then(()=>chip.remove());
+        ],{duration:quick?100:760,delay:k*(quick?10:90),easing:"cubic-bezier(.35,.1,.35,1)",fill:"both"}).finished.catch(()=>{}).then(()=>chip.remove());
       }));
     }
     await Minimap.settle(goal,player);
@@ -405,9 +474,9 @@ const playSound=(()=>{
       const last=S.lastTale!=null&&play.round>=S.lastTale;
       if(S.castleEndgame&&S.landing){
         banner.classList.add("sudden");
-        banner.innerHTML='<span class="rb-kicker">Sudden death · '+(last?'2':'1')+' of 2</span><strong>'+(last?'Final tale!':'Two tales left!')+'</strong>';
+        banner.innerHTML='<span class="rb-kicker">Faerie Finale · '+(last?'2':'1')+' of 2</span><strong>'+(last?'Final tale!':'Two tales left!')+'</strong>';
         react(S.landing.by,true);
-      }else if(last){banner.classList.add("sudden");banner.innerHTML="<span class=\"rb-kicker\">Sudden death</span><strong>Final tale!</strong>";render()}
+      }else if(last){banner.classList.add("sudden");banner.innerHTML="<span class=\"rb-kicker\">Faerie Finale</span><strong>Final tale!</strong>";render()}
       else banner.innerHTML="<span class=\"rb-kicker\">A new tale begins</span><strong>Tale "+play.round+"!</strong>";
       stage.append(banner);playSound(last?"reset":"full");if(last)setTimeout(()=>playSound("finale"),420/speed());
       if(last)await pause(reduced()?600:900);
@@ -426,7 +495,7 @@ const playSound=(()=>{
         let ghost,from;
         const snap=shots.find(x=>x.c===id);
         if(snap){ghost=snap.node;from=snap.rect;ghost.classList.add("tribute-flight");}
-        else{from=document.getElementById("backs").getBoundingClientRect();ghost=document.createElement("i");ghost.className="back tribute-flight";from={left:from.left+from.width/2-14,top:from.top,width:28,height:40}}
+        else{from=((play.fromDeck&&document.getElementById("stock"))||document.getElementById("backs")).getBoundingClientRect();ghost=document.createElement("i");ghost.className="back tribute-flight";from={left:from.left+from.width/2-14,top:from.top,width:28,height:40}}
         Object.assign(ghost.style,{left:from.left+"px",top:from.top+"px",width:from.width+"px",height:from.height+"px"});
         document.body.append(ghost);
         const dx=cx-(from.left+from.width/2),dy=cy-(from.top+from.height/2),end=Math.max(.12,c.width*.5/from.width);
@@ -442,7 +511,7 @@ const playSound=(()=>{
     }
     if(kind==="shrine-complete"){
       // a big golden banner when a shrine of every suit is finished
-      const b=document.createElement("div");b.className="shrine-complete";b.innerHTML="<b>"+(play?.title||"Shrine complete!")+"</b>"+(message?"<span>"+message+"</span>":"");
+      const b=document.createElement("div");b.className="shrine-complete";b.innerHTML="<b>"+(play?.title||"Monomyth!")+"</b>"+(message?"<span>"+message+"</span>":"");
       document.getElementById("arena").append(b);playSound("finale");
       await pause(reduced()?900:1900);b.classList.add("leaving");await pause(300);b.remove();return;
     }
@@ -554,7 +623,7 @@ const playSound=(()=>{
     react(player,big);
     const flight=play&&!reduced()?flyCard(player,play):undefined;
     if(!big)return flight;
-    if(kind==="inscription"&&S.p[player].story.length)consecrate(player,S.p[player].story.at(-1));
+    if(kind==="inscription"&&S.p[player].story.length){const c=S.p[player].story.at(-1);enshrineFlight(player,c).then(()=>consecrate(player,c))}
     const description=kind==="inscription"?"The circle applauds.":kind==="finale"?"The crowd rises.":"A cheer goes up.";
     caption.textContent=message+" "+description;
     stage.classList.add("acclaim");clearTimeout(captionTimer);
