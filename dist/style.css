@@ -1113,7 +1113,6 @@ i.back.tribute-flight{display:block;border-radius:3px;box-shadow:0 3px 8px #0008
 /* a chosen payment card tips over, lifts and glows: unmistakably picked */
 .offering-panel .table-cards .card{transition:rotate .18s cubic-bezier(.3,1.5,.5,1),translate .18s cubic-bezier(.3,1.5,.5,1),box-shadow .18s}
 .offering-panel .table-cards .card.selected{rotate:-8deg;translate:0 -14px;box-shadow:0 0 0 3px #ffd56b,0 0 18px 4px #ffcf4aaa,0 12px 18px #000a!important;z-index:2}
-.offering-panel .table-cards .card.selected:nth-child(even){rotate:8deg}
 .offering-panel .table-cards .card.selected::after{content:"✓";position:absolute;top:-10px;right:-10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
   background:#2f5a4f;color:#f4e6c4;font:700 14px/1 var(--sans);box-shadow:0 0 0 2px #f4e6c4,0 2px 4px #0008}
 .offering-panel.steady .table-cards .card{animation:none}
@@ -1527,6 +1526,65 @@ th.winner-lander-col .winner-castle-tag{position:absolute;left:50%;top:auto;righ
 .act.too-costly,.act.too-costly:disabled{opacity:.6;filter:saturate(.3);cursor:not-allowed}
 .adv-hero.tag-above2 .adv-tag{bottom:calc(100% + 26px)}
 
+/* enshrine: what a myth is for, where yours stands, and each card's price */
+.offering-info{max-width:640px;margin:0 auto 10px;text-align:center;color:#e8d6b0;font:500 15px/1.4 var(--sans);text-transform:none!important;letter-spacing:normal!important}
+.offering-info *{text-transform:none!important}
+.offering-info p{margin:0 0 6px}
+.offering-status{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+.offering-status .myth-label{font-weight:700;color:#ffdc82}
+.offering-status .myth-suit{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:10px;border:1px dashed #9a8a6a;color:#bfae8c;font-weight:700}
+.offering-status .myth-suit.have{border-style:solid;border-color:#ffd56b;color:#fff3d4;background:#ffd56b22}
+.offering-status .myth-suit svg{width:14px;height:14px}
+.offering-status .myth-left{font-weight:700;color:#ffdc82}
+.offering-panel .table-cards .card{position:relative}
+.offering-panel .offer-note{position:absolute;left:6px;right:6px;bottom:6px;z-index:2;padding:3px 4px;border-radius:7px;background:#2a1c10ee;color:#ffe9a8;font:800 13px/1.1 var(--sans);text-align:center;letter-spacing:.02em;pointer-events:none}
+.offering-panel .offer-note.off{background:#3a3030ee;color:#d8c8b8;font-weight:700}
+/* the winner screen's points-per-tale chart */
+.tale-chart{width:min(100%,560px);margin:16px auto 6px;color:#e8d6b0}
+.tale-chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.tale-chart h4{margin:0;font:800 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#ffdc82}
+.tale-chart-legend{display:flex;gap:14px;font:700 13px var(--sans);color:#e8d6b0}
+.tale-chart-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tale-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tale-chart .tc-grid{stroke:#ffffff1c;stroke-width:1}
+.tale-chart .tc-zero{stroke:#e8d6b099;stroke-width:1.5}
+.tale-chart text{fill:#cdbb98;font:600 11px var(--sans);translate:none;position:static}
+.tale-chart text.tc-val{font:700 10px var(--sans);fill:#f3e6c8}
+.tale-chart text.tc-end{font-weight:800;fill:#ffdc82}
+.tale-chart .tc-hit{fill:transparent;outline:none}
+.tale-chart .tc-hit:is(:hover,:focus-visible){fill:#ffffff14}
+.breakdown-tip{white-space:pre-line}
+.tale-chart-table{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* a hero's arrival: a pixel "+3" pops above them, rises and fades */
+.adv-pop{position:absolute;z-index:8;translate:-50% 0;image-rendering:pixelated;pointer-events:none;animation:adv-pop 1.2s cubic-bezier(.2,.9,.3,1) both}
+@keyframes adv-pop{0%{opacity:0;transform:translateY(8px) scale(.6)}15%{opacity:1;transform:translateY(-4px) scale(1.15)}30%{transform:translateY(-6px) scale(1)}75%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+@media (prefers-reduced-motion:reduce){.adv-pop{animation:adv-pop-still 1.2s both}@keyframes adv-pop-still{0%,80%{opacity:1}100%{opacity:0}}}
+
+/* the Dragon's Den popup: the sleeping dragon at the banner's right end, snoring */
+.shrine-complete.dragon-den{padding-right:150px}
+.den-art{position:absolute;right:26px;top:50%;translate:0 -50%;width:126px;height:42px}
+.den-dragon{width:126px;height:42px;scale:-1 1;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #0006)}
+.den-zzz{position:absolute;right:-16px;top:-20px;font:800 16px/1 var(--sans);color:#e8e0ff;text-shadow:0 1px 2px #000;animation:adv-zzz 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.den-zzz{animation:none}}
+/* the winner's column on the score table */
+.winner-screen table .win-col{background:#ffd56b1f;box-shadow:inset 1px 0 #ffd56b55,inset -1px 0 #ffd56b55}
+.winner-screen thead .win-col{border-radius:8px 8px 0 0;box-shadow:inset 1px 0 #ffd56b55,inset -1px 0 #ffd56b55,inset 0 1px #ffd56b55}
+.winner-screen tfoot .win-col{border-radius:0 0 8px 8px;background:#ffd56b33;box-shadow:inset 1px 0 #ffd56b55,inset -1px 0 #ffd56b55,inset 0 -1px #ffd56b55}
+.winner-screen .win-crown{font-size:.9em}
+/* the Enshrine button: gold, glowing, with a light sweeping across it and sparkles drifting up */
+:is(#actions,.arena #actions) .act.enshrine-btn{position:relative;overflow:visible;isolation:isolate;padding:9px 20px!important;border:2px solid #fff3c4!important;border-radius:10px!important;
+  background:linear-gradient(180deg,#fff6c8 0%,#ffd860 38%,#e8a42a 70%,#c07a18 100%)!important;color:#4a2a06!important;font:800 15px var(--serif)!important;letter-spacing:.03em!important;
+  text-shadow:0 1px 0 #fff6d0!important;box-shadow:0 0 0 2px #8a5a14,0 3px 0 #6a420c,0 0 18px 4px #ffd25a99,0 0 42px 10px #ffb02e55!important;
+  animation:enshrine-pulse 2.2s ease-in-out infinite}
+:is(#actions,.arena #actions) .act.enshrine-btn::before{content:"";position:absolute;inset:0;border-radius:8px!important;z-index:-1;overflow:hidden;
+  background:linear-gradient(105deg,transparent 30%,#ffffffd0 45%,#ffffff00 60%) no-repeat!important;background-size:250% 100%;animation:enshrine-sheen 2.8s ease-in-out infinite}
+:is(#actions,.arena #actions) .act.enshrine-btn:hover:enabled{background:linear-gradient(180deg,#fffbe0 0%,#ffe48a 38%,#f2b43c 70%,#cf8a22 100%)!important;border-color:#fff!important;
+  box-shadow:0 0 0 2px #8a5a14,0 3px 0 #6a420c,0 0 24px 8px #ffd25acc,0 0 60px 18px #ffb02e77!important;transform:translateY(-1px) scale(1.04)}
+:is(#actions,.arena #actions) .act.enshrine-btn:active:enabled{transform:translateY(1px) scale(.99)}
+@keyframes enshrine-pulse{0%,100%{filter:drop-shadow(0 0 2px #ffd25a80) brightness(1)}50%{filter:drop-shadow(0 0 12px #ffd25a) brightness(1.08)}}
+@keyframes enshrine-sheen{0%,20%{background-position:120% 0}70%,100%{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){:is(#actions,.arena #actions) .act.enshrine-btn,:is(#actions,.arena #actions) .act.enshrine-btn::before{animation:none}}
 /* PHONE-START */
 /* ── Phones (html.phone, set in index.html). Held sideways the page is laid out 560px tall and scaled to fit;
       held upright, a card asks for sideways. ── */
@@ -1540,13 +1598,13 @@ th.winner-lander-col .winner-castle-tag{position:absolute;left:50%;top:auto;righ
 .phone .game-tools button{font-size:17px!important;padding:9px 16px!important;text-align:left;min-height:40px}
 .phone .game-tools .menu-btn{font-size:22px!important;line-height:1;width:46px;height:46px;min-height:0;padding:0!important;text-align:center;overflow:hidden;white-space:nowrap;text-indent:0}
 .phone .game-tools.open .menu-btn{width:auto;height:auto;padding:9px 16px!important}
+/* the winner screen scrolls (score table, points-per-tale chart, both myths) rather than hiding the myths behind its button */
+.winner-screen{overflow-y:auto!important;overscroll-behavior:contain}
+.winner-screen :is(.winner-details,.winner-shrines){flex:none!important;overflow:visible!important}
 /* short screens (phones sideways, small laptop windows): the table fills the height; the empty myth rings fit it */
 @media (max-height:620px){
   .arena{min-height:0!important}
   .corner-shrine .myth-ring,.corner-shrine svg{max-height:100%}
-  /* the winner screen scrolls rather than hiding the myths behind its button */
-  .winner-screen{overflow-y:auto!important;overscroll-behavior:contain}
-  .winner-screen :is(.winner-details,.winner-shrines){flex:none!important;overflow:visible!important}
   .winner-screen h2{font-size:clamp(34px,5cqw,52px)!important}
 }
 /* held upright */

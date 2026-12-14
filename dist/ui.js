@@ -50,7 +50,8 @@ S.landEnshrine=saved?.landEnshrine??!historyMoves.length; // new games: a fairy 
 if(S.fairyRace){WIN=S.track;castleAward=S.landEnshrine?0:S.castle25?25:40}
 // new games: race to 121 with no fairy (her code stays for older saves; WIN out of reach means she never lands), one Quest per myth
 S.raceTo=saved?.raceTo??(historyMoves.length?null:121);S.oneQuest=saved?.oneQuest??!historyMoves.length;S.noDebt=saved?.noDebt??false; // (a few saves from the no-debt trial: stashes paid only from 💎 you have)
-S.debtToRival=saved?.debtToRival??!historyMoves.length; // new games: a stash you can't fully pay puts you in debt: the rest goes to your rival
+S.debtToRival=saved?.debtToRival??!historyMoves.length;S.startQuest=saved?.startQuest??!historyMoves.length; // new games: each side starts with a random Quest stashed
+ // new games: a stash you can't fully pay puts you in debt: the rest goes to your rival
 if(S.raceTo)WIN=1e9;
 S.boonAI=saved?.boonAI??!historyMoves.length;
 S.fairyLastTale=saved?.fairyLastTale??!historyMoves.length;
@@ -60,7 +61,7 @@ S.shrineSuddenFromMove=saved?.shrineSuddenFromMove??historyMoves.length;
 S.castleEndgame=saved?.castleEndgame??!historyMoves.length;
 S.noCap=saved?.noCap??!historyMoves.length; // the lead is not capped at the palace // a fairy at a palace starts the final tale (older saves: she wins at once) // the AI plans for its Boons (games saved before keep the old AI, so replays match) // a full shrine: +10 and one more tale (older saves keep their rule) // a shrine of every suit ends the game at once (older saves: final tale) // one fairy wins; games saved before this rule still need two // saved games keep the one-fairy rule
 const replaying=()=>replayAt<historyMoves.length;
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({seed:initialSeed,moves:historyMoves,stashCountsFromRound:S.stashCountsFromRound,inscribeOn31FromRound:S.inscribeOn31FromRound,pricesFromRound:S.pricesFromRound,cheapPricesFromRound:S.cheapPricesFromRound,fairiesToWin:S.fairiesToWin,shrineEndsNow:S.shrineEndsNow,shrineLastTale:S.shrineLastTale,boonAI:S.boonAI,suitLimitFromMove:S.suitLimitFromMove,shrinePlanFromMove:S.shrinePlanFromMove,neutralBoonFromMove:S.neutralBoonFromMove,boonPlanFromMove:S.boonPlanFromMove,oneBoonFromMove:S.oneBoonFromMove,boonCap:S.boonCap,castleAward,fairyRace:S.fairyRace,landEnshrine:S.landEnshrine,raceTo:S.raceTo,oneQuest:S.oneQuest,noDebt:S.noDebt,debtToRival:S.debtToRival,dealStash:S.dealStash,abyssDeal:S.abyssDeal,hearthDeal:S.hearthDeal,abyssSelf:S.abyssSelf,queenDraw:S.queenDraw,track:S.track,playKeep:S.playKeep,toastKeep:S.toastKeep,toastFourFromMove:S.toastFourFromMove,stashToastFromMove:S.stashToastFromMove,castle25:S.castle25,monoAtEnd:S.monoAtEnd,handCapFromMove:S.handCapFromMove,twoTaleFromMove:S.twoTaleFromMove,monomythScoreFromMove:S.monomythScoreFromMove,freeFairyFromMove:S.freeFairyFromMove,lockedCastleFromMove:S.lockedCastleFromMove,rushAIFromMove:S.rushAIFromMove,fairyLastTale:S.fairyLastTale,castleEndgame:S.castleEndgame,shrineSuddenFromMove:S.shrineSuddenFromMove,firstShrineFromMove:S.firstShrineFromMove,absolutePointsFromMove:S.absolutePointsFromMove,noCap:S.noCap,circleFromRound:S.circleFromRound,doubleQuestFromRound:S.doubleQuestFromRound,tributeStashFromRound:S.tributeStashFromRound,enshrineStashFromRound:S.enshrineStashFromRound,autoNextFromRound:S.autoNextFromRound,stashBreaksFromRound:S.stashBreaksFromRound,twoFairies:S.twoFairies}))}catch{}};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({seed:initialSeed,moves:historyMoves,stashCountsFromRound:S.stashCountsFromRound,inscribeOn31FromRound:S.inscribeOn31FromRound,pricesFromRound:S.pricesFromRound,cheapPricesFromRound:S.cheapPricesFromRound,fairiesToWin:S.fairiesToWin,shrineEndsNow:S.shrineEndsNow,shrineLastTale:S.shrineLastTale,boonAI:S.boonAI,suitLimitFromMove:S.suitLimitFromMove,shrinePlanFromMove:S.shrinePlanFromMove,neutralBoonFromMove:S.neutralBoonFromMove,boonPlanFromMove:S.boonPlanFromMove,oneBoonFromMove:S.oneBoonFromMove,boonCap:S.boonCap,castleAward,fairyRace:S.fairyRace,landEnshrine:S.landEnshrine,raceTo:S.raceTo,oneQuest:S.oneQuest,noDebt:S.noDebt,debtToRival:S.debtToRival,startQuest:S.startQuest,dealStash:S.dealStash,abyssDeal:S.abyssDeal,hearthDeal:S.hearthDeal,abyssSelf:S.abyssSelf,queenDraw:S.queenDraw,track:S.track,playKeep:S.playKeep,toastKeep:S.toastKeep,toastFourFromMove:S.toastFourFromMove,stashToastFromMove:S.stashToastFromMove,castle25:S.castle25,monoAtEnd:S.monoAtEnd,handCapFromMove:S.handCapFromMove,twoTaleFromMove:S.twoTaleFromMove,monomythScoreFromMove:S.monomythScoreFromMove,freeFairyFromMove:S.freeFairyFromMove,lockedCastleFromMove:S.lockedCastleFromMove,rushAIFromMove:S.rushAIFromMove,fairyLastTale:S.fairyLastTale,castleEndgame:S.castleEndgame,shrineSuddenFromMove:S.shrineSuddenFromMove,firstShrineFromMove:S.firstShrineFromMove,absolutePointsFromMove:S.absolutePointsFromMove,noCap:S.noCap,circleFromRound:S.circleFromRound,doubleQuestFromRound:S.doubleQuestFromRound,tributeStashFromRound:S.tributeStashFromRound,enshrineStashFromRound:S.enshrineStashFromRound,autoNextFromRound:S.autoNextFromRound,stashBreaksFromRound:S.stashBreaksFromRound,twoFairies:S.twoFairies}))}catch{}};
 // Gameplay waits and finite animations follow the selected autoplay speed.
 const pause=ms=>new Promise(r=>setTimeout(r,ms/speed()));
 (function quicken(){
@@ -881,7 +882,8 @@ function renderTable(){
     if(o.g||o.scoreFor!=null||o.c!=null&&!(o.zone==="hand"&&!hand.includes(o.c)))continue;
     if(o.zone==="hand"&&hand.includes(o.c))continue;
     if(o.zone==="stash"&&decision.peg)continue;
-    const b=act(o.label,()=>pick(o),o.g?"combo":(o.id==="all"||o.id==="next"||o.id==="score"?"primary":""));
+    const b=act(o.label,()=>pick(o),o.g?"combo":(o.id==="all"||o.id==="next"||o.id==="score"?"primary":o.id==="build"?"enshrine-btn":""));
+    if(o.id==="build"){b.textContent="";b.append(node("span","enshrine-label","✦ "+o.label+" ✦"))} // the glorious one
     if(o.id==="end"&&(o.label==="No thanks"||!options.some(x=>x.source||x.adjust!=null||x.id==="blind")))b.classList.add("primary","suggested");
     if(o.source && o.v!=null)b.dataset.pegValue=o.v;
     if(o.disabled){b.disabled=true;b.classList.add("too-costly")} // (no debt) a stash you can't afford yet
@@ -992,7 +994,17 @@ function renderCenter(options){
     if(!decision.watch)panel.append(node("p","offering-help",decision.free?"Your fairy reached the castle! Tap stashed cards to enshrine them for free, as many as your myth has room for. Press Done when you’re finished.":target!=null
       ?(need===1?"Tap one stash card to pay. It is discarded, and "+cardName(target)+" joins your myth."
         :"Tap "+need+" stash cards to pay (tap again to put one back), then press Pay for myth. Paid cards are discarded, and "+cardName(target)+" joins your myth.")
-      :"Add a card to your myth. Pay its Enshrine cost in stashed cards."));
+      :"Choose a stashed card to add to your myth. Its price is its Enshrine number: discard that many of your other stashed cards to pay."));
+    // (choosing which card) what a myth is for, and where yours stands
+    if(!decision.watch&&target==null&&!decision.free){
+      const story=S.p[owner].story,have=suitOrder.filter(s=>story.some(c=>suit(c)===s)),missing=4-have.length;
+      const info=node("div","offering-info");
+      info.append(node("p","","Your myth holds one card of each suit, for the rest of the game. Enshrined Hearth and Abyss powers work for you every tale, a Quest scores whenever you gather its ranks, and Boons pay at the end. Fill all four suits for the Monomyth bonus: +25💎 at the end."));
+      const status=node("p","offering-status");status.append(node("span","myth-label","Your myth:"));
+      for(const s of suitOrder){const tag=node("span","myth-suit"+(have.includes(s)?" have":""));tag.append(suitIcon(s),document.createTextNode(suits[s]+(have.includes(s)?" ✓":"")));status.append(tag)}
+      status.append(node("span","myth-left",missing?missing+" more for the Monomyth":"Monomyth complete!"));
+      info.append(status);panel.append(info);
+    }
     const body=node("div","offering-body"),row=node("div","table-cards");
     if(target!=null){
       const altar=node("div","shrine-altar"),tc=face(target,null,true);tc.classList.add("altar-card");
@@ -1001,6 +1013,12 @@ function renderCenter(options){
       body.append(altar);
     }
     cardsFor(row,sortedCards(S.p[owner].stash).filter(c=>c!==target),c=>options.find(o=>o.c===c));
+    // (choosing which card) each stashed card says what it costs, or why it can't join your myth now
+    if(!decision.watch&&target==null&&!decision.free)for(const b of row.querySelectorAll(".card")){
+      const c=Number(b.dataset.card),o=options.find(x=>x.c===c),price=inscriptionPrice(c);
+      const why=o?(price?"Costs "+price+" card"+(price===1?"":"s"):"Free"):!canAddToShrine(owner,c)?"Myth has its "+suits[suit(c)]:"Needs "+price+" other card"+(price===1?"":"s");
+      b.append(node("span","offer-note"+(o?"":" off"),why));
+    }
     body.append(row);panel.append(body);
     if(target!=null&&need>1&&!decision.watch){const b=act(left>0?"Pay "+left+" more card"+(left===1?"":"s"):"Pay for myth",()=>submit(selected),"primary shrine-confirm");b.disabled=selected.length!==need;panel.append(b)}
     stage.append(panel);
@@ -1170,7 +1188,9 @@ function showWinner(){
   fairy.setAttribute("popover","manual");
   if(S.raceTo)fairy.style.display="none"; // (race-to-121 rules) no fairy: the heroes cheer on the map instead
   document.body.append(fairy);
-  panel.append(node("small","winner-why",why),node("h2","",tie?"A tie!":you?"You win!":"Your rival wins!"));
+  // (race rules) no kicker above the headline
+  if(!S.raceTo)panel.append(node("small","winner-why",why));
+  panel.append(node("h2","",tie?"A tie!":you?"You win!":"Your rival wins!"));
   if(fairyWin)fairy.classList.add("winner-fairy-win");
   if(!tie&&!fairyWin){const line=node("p","winner-margin","by ");line.append(count,document.createTextNode("💎"));panel.append(line)}
   // the final score, always: both totals count up
@@ -1202,6 +1222,8 @@ function showWinner(){
     const total=Object.values(sources).reduce((sum,n)=>sum+n,0);
     const cell=footer.insertCell();cell.textContent="0";tallies.push([cell,total]);
   }
+  // the winner's column is highlighted, top to bottom, with a crown by their name
+  if(!tie){const k=you?1:2;for(const r of table.rows)r.cells[k]?.classList.add("win-col");table.tHead.rows[0].cells[k].append(node("span","win-crown"," 👑"))}
   const details=node("div","winner-details"),scores=node("div","winner-scoring"),shrines=node("div","winner-shrines");
   // one floating tooltip for the whole panel: hover, tap or focus a row to see how its numbers were made
   const tipBox=node("div","breakdown-tip");tipBox.setAttribute("role","tooltip");tipBox.id="breakdownTip";tipBox.hidden=true;panel.append(tipBox);
@@ -1216,7 +1238,7 @@ function showWinner(){
     row.addEventListener("pointerenter",show);row.addEventListener("focus",show);
     row.addEventListener("pointerleave",hide);row.addEventListener("blur",hide);
   }
-  board.append(table);scores.append(board);details.append(scores);panel.append(details);
+  board.append(table);scores.append(board);details.append(scores);{const chart=taleChart(tip);if(chart)details.append(chart)}panel.append(details);
   {const t0=performance.now(),dur=1400/speed();const still=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
    (function tick(t){const e=still?1:1-Math.pow(1-Math.max(0,Math.min(1,(t-t0)/dur)),3);for(const [v,n] of tallies)v.textContent=Math.round(n*e)+"💎";if(e<1)requestAnimationFrame(tick)})(t0)}
   // Show each storyteller’s full shrine at the end of the game.
@@ -1233,6 +1255,7 @@ function showWinner(){
       card.style.animationDelay=k*.12+"s";
       // Quests after the first tuck in close behind it, fanned like a hand, to keep each myth on one row
       if(suit(c)===2&&k>0&&suit(sortedCards(player.story)[k-1])===2)card.classList.add("quest-tuck");
+      tip(card,mythCardTip(who,c));
       if(!paid){row.append(card);return}
       const slot=node("span","winner-shrine-slot"),tag=node("span","winner-boon-tag"+(paid.n?"":" zero"),"+"+paid.n+"💎");
       tag.style.animationDelay=k*.12+.45+"s";tag.setAttribute("aria-label",cardName(c)+" paid "+paid.n+" points");
@@ -1279,8 +1302,9 @@ function breakdownTip(label,keys=[label]){
     "Boasting":"Combos made as cards are played in a tale, plus 2💎 to the dealer when the prophecy is a Jack.",
     "Hand":"Combos counted in your own Toast.",
     "Tribute":"Combos in the Tribute, counted by that tale’s dealer.",
-    "Stash costs":"Each stashed card costs its Enshrine price.",
-    "Monomyth":S.fairyRace?shrineAward(0)+"💎 for a monomyth: a myth holding all four suits. "+(S.monoAtEnd?"Added at the end of the game; it never moves the fairy.":"Before the Faerie Finale it moves the fairy."):"The bonus for a monomyth: a myth holding one card of each suit."+(lockedCastle()?" It doesn’t move the fairy.":""),
+    "Stash costs":"Each stashed card costs its Enshrine price."+(S.debtToRival?" A score never drops below 0: what you can’t pay goes to your rival.":""),
+    "Debt":"💎 your rival couldn’t pay for their stashes, paid to you instead.",
+    "Monomyth":S.fairyRace?shrineAward(0)+"💎 for a monomyth: a myth holding all four suits. "+(S.monoAtEnd?"Added at the end of the game"+(S.raceTo?".":"; it never moves the fairy.")+"":"Before the Faerie Finale it moves the fairy."):"The bonus for a monomyth: a myth holding one card of each suit."+(lockedCastle()?" It doesn’t move the fairy.":""),
     "Boons":"Each enshrined Boon: "+boonRate+"💎 per match"+(S.boonCap?", up to "+boonCap+"💎":"")+"."
   }[keys.length>1&&keys.includes("Heels")?"Boasting":label]||"";
   const lines=[about+(sudden&&!["Fairy track","Castle landing","Castle overshoot","Boons"].includes(label)?" Counted from the start of the Faerie Finale.":"")];
@@ -1300,6 +1324,57 @@ function restart(){try{localStorage.removeItem(KEY)}catch{}location.reload()}
 el("quickSimBtn").onclick=()=>{try{sessionStorage.setItem("monomyth.quicksim","1")}catch{}restart()};
 el("closeModal").onclick=()=>el("modal").close();
 el("modal").onclick=e=>{if(e.target===el("modal"))el("modal").close()};
+// (winner screen) a myth card's tip: how many times it triggered over the game, and what that earned
+function mythCardTip(who,c){
+  const t=S.fired?.[who]?.[c]||{},times=n=>n+(n===1?" time":" times"),lines=[cardName(c)];
+  if(t.dealt)lines.push("Dealt "+(who?"your rival ":"you ")+t.dealt+" extra card"+(t.dealt===1?"":"s"));
+  if(t.fired)lines.push("Ability triggered "+times(t.fired));
+  if(t.scored)lines.push("Quest completed "+times(t.scored)+" · "+(t.pts||0)+"💎");
+  if(t.paid&&suit(c)===3)lines.push("Paid "+(t.pts||0)+"💎 at the end");
+  if(lines.length===1)lines.push("Never triggered");
+  return lines.join("\n");
+}
+// Points per tale (winner screen, race rules): each tale's net 💎 for you and your rival side by side, then the game-end
+// bonuses. Hover, tap or focus a tale to see where its points came from. (Bars: blue you, orange your rival, validated on
+// the panel's dark surface; a hidden table carries the same numbers.)
+function taleChart(tip){
+  const log=S.taleLog||[];if(!S.raceTo||!log.length)return null;
+  const LABEL={Pegging:"Boasting",Heels:"Boasting",Hand:"Toast",Debt:"Debt collected"};
+  const groups=[];let prev={score:[0,0],src:[{},{}]};
+  const push=(label,cur,title)=>{
+    const pts=[0,1].map(i=>cur.score[i]-prev.score[i]);
+    const why=[0,1].map(i=>{const m={};for(const k of new Set([...Object.keys(cur.src[i]),...Object.keys(prev.src[i])])){const n=(cur.src[i][k]||0)-(prev.src[i][k]||0),l=LABEL[k]||k;if(n)m[l]=(m[l]||0)+n}
+      return Object.entries(m).filter(([,n])=>n).map(([k,n])=>k+" "+(n>0?"+":"−")+Math.abs(n)).join(", ")||"nothing"});
+    groups.push({label,title,pts,why,dealer:cur.dealer});prev=cur};
+  for(const t of log)push(String(t.tale),t,"Tale "+t.tale);
+  const COL=["#5f9cf5","#dd7a2c"],WHO=["You","Rival"],sign=n=>(n<0?"−":"+")+Math.abs(n);
+  const W=560,H=182,L=30,R=6,T=20,B=34,vals=groups.flatMap(g=>g.pts);
+  const step=Math.max(...vals)-Math.min(0,...vals)>60?20:10,top=Math.max(step,Math.ceil(Math.max(...vals)/step)*step),bot=Math.min(0,Math.floor(Math.min(...vals)/step)*step);
+  const y=v=>T+(top-v)/(top-bot)*(H-T-B),gw=(W-L-R)/groups.length,bw=Math.max(4,Math.min(16,gw*.34));
+  const ns="http://www.w3.org/2000/svg",svgEl=(tag,attrs)=>{const e=document.createElementNS(ns,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
+  const svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Points per tale. "+groups.map(g=>g.title+": you "+sign(g.pts[0])+", rival "+sign(g.pts[1])).join("; ")});
+  for(let v=bot;v<=top;v+=step){svg.append(svgEl("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),class:v===0?"tc-zero":"tc-grid"}));const t=svgEl("text",{x:L-6,y:y(v)+4,class:"tc-tick","text-anchor":"end"});t.textContent=v;svg.append(t)}
+  const bar=(x,v)=>{const y0=y(0),y1=y(v),h=Math.abs(y1-y0);if(h<.5)return null;const r=Math.min(4,bw/2,h),up=v>0,t=up?y1:y0,b=up?y0:y1;
+    // rounded at the data end, square on the baseline
+    return svgEl("path",{d:up?"M"+x+","+b+"V"+(t+r)+"Q"+x+","+t+" "+(x+r)+","+t+"H"+(x+bw-r)+"Q"+(x+bw)+","+t+" "+(x+bw)+","+(t+r)+"V"+b+"Z"
+      :"M"+x+","+t+"V"+(b-r)+"Q"+x+","+b+" "+(x+r)+","+b+"H"+(x+bw-r)+"Q"+(x+bw)+","+b+" "+(x+bw)+","+(b-r)+"V"+t+"Z"})};
+  const every=groups.length>16?2:1;
+  groups.forEach((g,k)=>{
+    const cx=L+gw*(k+.5);
+    g.pts.forEach((v,i)=>{const x=cx+(i?1:-1-bw),b=bar(x,v);if(b){b.setAttribute("fill",COL[i]);svg.append(b)}
+      // each bar's value just past its end (above, or below a loss), in text ink
+      if(v){const t=svgEl("text",{x:x+bw/2,y:v>0?y(v)-4:y(v)+11,class:"tc-val","text-anchor":"middle"});t.textContent=v<0?"−"+Math.abs(v):v;svg.append(t)}});
+    if(k%every===0||g.label==="End"){const t=svgEl("text",{x:cx,y:H-6,class:"tc-tale"+(g.label==="End"?" tc-end":""),"text-anchor":"middle"});t.textContent=g.label;svg.append(t)}
+    const hit=svgEl("rect",{x:L+gw*k,y:T,width:gw,height:H-T-B,class:"tc-hit"});svg.append(hit);
+    tip(hit,g.title+"\nYou "+sign(g.pts[0])+": "+g.why[0]+"\nRival "+sign(g.pts[1])+": "+g.why[1]);
+  });
+  const box=node("div","tale-chart"),head=node("div","tale-chart-head"),legend=node("div","tale-chart-legend");
+  WHO.forEach((w,i)=>{const s=node("span","");const sw=node("i","");sw.style.background=COL[i];s.append(sw,document.createTextNode(w));legend.append(s)});
+  head.append(node("h4","","Points per tale"),legend);
+  const table=node("table","tale-chart-table");const hr=table.createTHead().insertRow();for(const h of ["Tale","You","Rival"])hr.append(node("th","",h));
+  for(const g of groups){const r=table.insertRow();r.insertCell().textContent=g.label;r.insertCell().textContent=sign(g.pts[0]);r.insertCell().textContent=sign(g.pts[1])}
+  box.append(head,svg,table);return box;
+}
 // (phones) the toolbar folds into a ☰ Menu: tap to open, and it closes after a choice or a tap elsewhere
 {const tools=el("gameTools"),menu=el("menuBtn");
   const setOpen=open=>{tools.classList.toggle("open",open);menu.setAttribute("aria-expanded",String(open))};

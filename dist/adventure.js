@@ -274,7 +274,7 @@ const Adventure=(()=>{
     return p;
   }
   const FONT={"0":"111101101101111","1":"010110010010111","2":"111001111100111","3":"111001111001111","4":"101101111001001","5":"111100111001111","6":"111100111101111","7":"111001010010010","8":"111101111101111","9":"111101111001111",
-    "-":"000000111000000"," ":"000000000000000",Y:"101101010010010",O:"111101101101111",U:"101101101101111",R:"110101110101101",I:"111010010010111",V:"101101101101010",A:"010101111101101",L:"100100100100111"};
+    "+":"000010111010000","-":"000000111000000"," ":"000000000000000",Y:"101101010010010",O:"111101101101111",U:"101101101101111",R:"110101110101101",I:"111010010010111",V:"101101101101010",A:"010101111101101",L:"100100100100111"};
   function label(i,v){
     const H_=heroes[i],text=(i?"RIVAL ":"YOU ")+Math.round(v);if(H_.text===text)return;H_.text=text;
     const c=H_.tag,cw=text.length*4+5,ch=11,k=2,g=c.getContext("2d");c.width=cw;c.height=ch;
@@ -314,11 +314,25 @@ const Adventure=(()=>{
       +"The first to reach "+goal()+"💎, the Dragon’s Hoard, makes that tale the last; then each monomyth (25💎) and each Boon is added, and the higher total wins.");
   }
   // walk one hero to their score, one step per 💎, swinging their legs as they go
+  // when a hero arrives, a little pixel "+3" (or "−2") pops above their head in their colour, rises and fades
+  function pop(i,delta){
+    if(!delta||!built)return;
+    const text=(delta>0?"+":"-")+Math.abs(delta),c=document.createElement("canvas"),g=c.getContext("2d"),cw=text.length*4+3,ch=7;
+    c.width=cw;c.height=ch;c.className="adv-pop"+(i?" adv-pop-rival":"");
+    const ink=i?"#ffb877":"#a8cfff",dots=[];
+    [...text].forEach((t,n)=>{const bits=FONT[t]||FONT[" "];for(let b=0;b<15;b++)if(bits[b]==="1")dots.push([2+n*4+b%3,1+Math.floor(b/3)])});
+    g.fillStyle="#140a06";for(const [x,y] of dots)g.fillRect(x-1,y-1,3,3); // a dark pixel outline
+    g.fillStyle=ink;for(const [x,y] of dots)g.fillRect(x,y,1,1);
+    c.style.width=cw*3+"px";c.style.height=ch*3+"px";
+    const h=heroes[i].hero;c.style.left=h.style.left;c.style.top=(parseFloat(h.style.top)-(h.classList.contains("tag-below")?62:84))+"px"; // (above the head, clear of the score tag)
+    map.append(c);setTimeout(()=>c.remove(),1300);
+  }
   function settle(i){
     init();if(!built)return Promise.resolve();
     const from=shown[i],to=S.p[i].score;
     if(from===to){paint();return Promise.resolve()}
     const fast=S.phase==="Toast";
+    pop(i,to-from); // the moment the points reach the hero, before the walk
     if(reduced()||!document.body.animate){shown[i]=to;paint();return Promise.resolve()}
     const steps=Math.abs(Math.min(to,goal())-Math.min(from,goal())),duration=(fast?120:Math.min(1100,260+steps*45))/speed();
     walking[i]=true;const H_=heroes[i],t0=performance.now();

@@ -510,11 +510,20 @@ const playSound=(()=>{
       });
       await Promise.all(flights);fresh.forEach(b=>b.style.visibility="");playSound("pick");return;
     }
+    // (race rules) the Dragon's Den: the map's sleeping dragon curls up at the banner's right end, snoring
+    function dragonArt(){
+      const ROWS=["..................S...S...S.........",".................oWo.oWo.oWo........","................oWWWoWWWoWWWo.....oo","...............oWwWWWwWWWwWWo....oSS",".....T.T.....ooRRRRRRRRRRRRRRo..oSSo","....oToTo..ooRRRRRRRRRRRRRRRRRo.oRo.","...oRRRRRooRRRRRRRRRRRRRRRRRRRRooRo.","..oRRRRRRRoRRRRRRRRRRRRRRRRRRRRRRo..",".oRRRReeeRoRRBBBBBBBRRRRRRRRRRRRo...","oRRRRRRRRRRRBBBBBBBBBRRRRRRRRRRo....","nRRpRRRRRRRBBBBBBBBBBBRRRRRRRRo.....","oooooooooooooooooooooooooooooo......"];
+      const pal={o:"#3a121e",n:"#3a121e",e:"#3a121e",R:"#e85c50",W:"#b03446",w:"#782032",S:"#b03446",T:"#ffecbe",B:"#ffd68c",C:"#ffecbe",p:"#ff96aa"};
+      const c=document.createElement("canvas"),g=c.getContext("2d");c.width=ROWS[0].length;c.height=ROWS.length;c.className="den-dragon";c.setAttribute("aria-hidden","true");
+      ROWS.forEach((row,y)=>[...row].forEach((ch,x)=>{if(pal[ch]){g.fillStyle=pal[ch];g.fillRect(x,y,1,1)}}));
+      const box=document.createElement("span");box.className="den-art";box.append(c,Object.assign(document.createElement("b"),{className:"den-zzz",textContent:"z"}));return box;
+    }
     if(kind==="shrine-complete"){
       // a big golden banner when a shrine of every suit is finished
       const b=document.createElement("div");b.className="shrine-complete";b.innerHTML="<b>"+(play?.title||"Monomyth!")+"</b>"+(message?"<span>"+message+"</span>":"");
+      if(play?.dragon)b.append(dragonArt());b.classList.toggle("dragon-den",!!play?.dragon);
       document.getElementById("arena").append(b);playSound("finale");
-      await pause(reduced()?900:1900);b.classList.add("leaving");await pause(300);b.remove();return;
+      await pause(reduced()?900:play?.dragon?2600:1900);b.classList.add("leaving");await pause(300);b.remove();return;
     }
     if(kind==="go-pop"){
       // the rival calls "Go!": a bubbly word pops up over their head

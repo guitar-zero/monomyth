@@ -6,7 +6,10 @@ const own = i => i===0?"Your":"Your rival’s";
 const total = ()=>S.seq.reduce((n,x)=>n+x.v,0);
 const has=(i,c)=>S.p[i].story.includes(c);
 // an enshrined ability that fires gets a moment in the spotlight (purely visual)
-const uses=(i,c)=>{if(!has(i,c))return false;spotlight(i,c);return true};
+const uses=(i,c)=>{if(!has(i,c))return false;fired(i,c);return true};
+// (display) every time a myth card does something, tallied for the winner screen's card tips; then its spotlight
+function tally(i,c,kind,n=0){const t=((S.fired??=[{},{}])[i][c]??={});t[kind]=(t[kind]||0)+1;if(n)t.pts=(t.pts||0)+n}
+function fired(i,c){tally(i,c,"fired");if(typeof spotlight==="function")spotlight(i,c)}
 const remove=(a,c)=>{const ix=a.indexOf(c);if(ix<0)throw Error("Card missing: "+c);a.splice(ix,1);return c};
 const opt=(id,label,weight=0,extra={})=>({id,label,weight,...extra});
 const cardOpt=(c,weight=0,zone="hand")=>opt(c,cardName(c),weight,{c,zone});
@@ -61,7 +64,7 @@ function resetSourcesAtLanding(side,overshoot=0){
 }
 function score(i,n,why,source="Pegging",items){
   // (display only) a Quest that scores, or a Boon that pays, flies from its shrine in celebration
-  if(n>0&&typeof celebrate==="function")for(const it of items||[{why}]){const c=S.p[i].story.find(c=>suit(c)===2&&it.why==="Quest "+name(c)||source==="Boons"&&suit(c)===3&&it.why===cardName(c));if(c!=null)celebrate(i,c)}
+  if(n>0)for(const it of items||[{why,n}]){const c=S.p[i].story.find(c=>suit(c)===2&&it.why==="Quest "+name(c)||source==="Boons"&&suit(c)===3&&it.why===cardName(c));if(c!=null){tally(i,c,suit(c)===2?"scored":"paid",it.n??n);if(typeof celebrate==="function")celebrate(i,c)}}
   scoreSources[i][source]=(scoreSources[i][source]||0)+n;
   (scoreItems[i][source]??=[]).push(...(items||[{why,n}]));
   S.p[i].score+=n;
@@ -300,10 +303,10 @@ async function enshrine(i,c,seen=new Set()){
   if(!S.shrineLastTale&&S.shrineEnd!=null){await shown;await arenaEvent(i,"shrine-complete","");throw decided}
   // An individual trigger resolves once within a single chain of enshrinements.
   // (new games) the 4 of Abyss also triggers on its own enshrinement
-  if(c===16&&S.abyssSelf&&!seen.has(16)){seen.add(16);spotlight(i,16);if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered."))draw(i,3)}
+  if(c===16&&S.abyssSelf&&!seen.has(16)){seen.add(16);fired(i,16);if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered."))draw(i,3)}
   const trig=[16,19,25,15][suit(c)];
   if(!has(i,trig)||seen.has(trig))return;
-  seen.add(trig);spotlight(i,trig);
+  seen.add(trig);fired(i,trig);
   if(trig===16){if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered."))draw(i,3)}
   if(trig===19){if(await yes(i,"Reserve four cards?","Your 7 of Abyss sends them to your stash at the Toast."))reserve(i,4)}
   if(trig===25 && p.stash.length && await yes(i,"Bring your stash into hand?","Skip your next draw and reserve three cards for the Toast.",p.stash.length<3?1:-1)){
@@ -396,6 +399,11 @@ async function deal(){
   if(S.freeEnshrineFor!=null){const k=S.freeEnshrineFor,was=S.phase;S.freeEnshrineFor=null;S.phase="Toast";await freeEnshrine(k);S.phase=was}
   S.round++;S.dealer=1-S.dealer;S.phase="Deal";S.turn=1-S.dealer;S.seq=[];S.crib=[];S.prophecy=null;S.discard=[];S.countOwner=null;S.marked=[];S.countCards=[];
   await arenaEvent(S.dealer,"round-start","",{round:S.round});
+  // (new games) each storyteller starts with a random Quest in their stash: a Quest is free to enshrine, so a 31 in the first tale is never wasted
+  if(S.round===1&&S.startQuest&&!S.p.some(p=>p.stash.length)){
+    for(const p of S.p){const pool=Array.from({length:52},(_,c)=>c).filter(c=>suit(c)===2&&!S.p.some(q=>q.stash.includes(c)));p.stash.push(pool[Math.floor(random()*pool.length)])}
+    say("Each storyteller begins with a Quest in their stash: you hold "+cardName(S.p[0].stash[0])+".");
+  }
   const locked=new Set(S.p.flatMap(p=>[...p.stash,...p.story,...p.carry]));
   S.deck=shuffled(Array.from({length:52},(_,i)=>i).filter(c=>!locked.has(c)));
   if(S.deck.length<13){say("The deck is exhausted. Both stories are scored.");S.final=true;return false}
@@ -403,7 +411,7 @@ async function deal(){
   for(let j=0;j<6;j++)for(const i of [1-S.dealer,S.dealer])S.p[i].hand.push(pull());
   // (new games) the Hearth is the deal suit: each Hearth in your myth deals you one extra card
   // (newer games) the Abyss does too
-  if(S.hearthDeal)for(const i of [1-S.dealer,S.dealer])for(const c of S.p[i].story)if(suit(c)===0||suit(c)===1&&S.abyssDeal){const x=pull();if(x!=null)S.p[i].hand.push(x)}
+  if(S.hearthDeal)for(const i of [1-S.dealer,S.dealer])for(const c of S.p[i].story)if(suit(c)===0||suit(c)===1&&S.abyssDeal){const x=pull();if(x!=null){S.p[i].hand.push(x);tally(i,c,"dealt")}}
   await arenaEvent(S.dealer,"deal");
   say("Tale "+S.round+" · "+own(S.dealer).toLowerCase()+" Tribute.");
   const extra=[0,0],predict=[null,null];
@@ -479,7 +487,7 @@ async function onPeg(i,c,hits){
   const onlyOn31=!S.fairyRace&&S.round>=S.inscribeOn31FromRound;
   for(const [kind,ability,targetSuit] of [["run",13,0],["fifteen",17,3],["31",20,1],["set",21,2]]){
     if(!has(i,ability)||!hits.some(h=>h[0]===kind))continue;
-    spotlight(i,ability);
+    fired(i,ability);
     p.pendingExchanges.push({ability,targetSuit});
     if(onlyOn31 && total()!==31)say(cardName(ability)+" earned an exchange for "+own(i).toLowerCase()+" next 31.");
   }
@@ -487,7 +495,7 @@ async function onPeg(i,c,hits){
   for(const {ability,targetSuit} of p.pendingExchanges.splice(0)){
     const possible=p.story.filter(x=>suit(x)===targetSuit);
     if(!has(i,ability)||!possible.length||!p.hand.length||!S.deck.some(x=>suit(x)===targetSuit))continue;
-    spotlight(i,ability);
+    fired(i,ability);
     if(!await yes(i,"Exchange an enshrined card?","Discard a hand card. Return a built "+suits[targetSuit]+" to hand and enshrine the next one from the top of the deck.",-1))continue;
     let cost=await choose(i,"Abyss · discard","",p.hand.map(x=>cardOpt(x)));
     let target=await choose(i,"Return an enshrined card","",possible.map(x=>cardOpt(x,0,"story")));
@@ -564,8 +572,8 @@ async function pegTurn(i){
     if(picked==="end"){if(i===1&&!played)await arenaEvent(1,"go-pop");break}
     if(picked==="build"){await build(i);built=true;continue}
     let action=a;
-    if(a.adjust!=null)spotlight(i,a.adjust);
-    if(picked==="blind")spotlight(i,2);
+    if(a.adjust!=null)fired(i,a.adjust);
+    if(picked==="blind")fired(i,2);
     if(a.adjust!=null){
       const choices=[-a.amount,a.amount].flatMap(d=>pegOptions(i,"hand",d)).map(o=>({...o,zone:"table",label:name(o.c)+" as "+o.v}));
       const which=await choose(i,"Adjust a pegging value","",choices);
@@ -701,11 +709,13 @@ async function run(){
       if(!await deal())break;
       await pegging();if(S.over)break;await announceFairy();
       await countRound();await announceFairy();
+      // (display) each tale's closing scores and sources, for the winner screen's points-per-tale chart
+      (S.taleLog??=[]).push({tale:S.round,dealer:S.dealer,score:S.p.map(p=>p.score),src:scoreSources.map(s=>({...s}))});
       // (race-to-121 rules) a tale in which someone reaches the goal is the last one
       if(S.raceTo&&!S.final&&Math.max(S.p[0].score,S.p[1].score)>=S.raceTo){
         S.final=true;S.raceEnd=S.p[0].score>=S.p[1].score?0:1;
-        say(you(S.raceEnd)+" reached the Dragon’s Hoard at "+S.p[S.raceEnd].score+"💎!");
-        await arenaEvent(S.raceEnd,"shrine-complete","Monomyths and Boons are added next",{title:(S.raceEnd?"Your rival reached ":"You reached ")+S.raceTo+"!"});
+        say(you(S.raceEnd)+" reached the Dragon’s Den at "+S.p[S.raceEnd].score+"💎!");
+        await arenaEvent(S.raceEnd,"shrine-complete","Monomyths and Boons are added next",{title:(S.raceEnd?"Your rival reached ":"You reached ")+"the Dragon’s Den!",dragon:true});
       }
       if(S.lastTale!=null&&S.round>=S.lastTale)S.final=true;
       if(!S.final&&!S.over){
