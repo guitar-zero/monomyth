@@ -509,6 +509,10 @@ dialog:has(.reference-deck){width:min(960px,95vw)}
 .card .price{margin:0 7cqw 6cqw;font-size:6.6cqw!important}
 .card .corner-index{position:absolute;right:6cqw;bottom:5cqw;display:flex;align-items:center;gap:1cqw;rotate:180deg;font:600 9cqw/1 var(--serif)}
 .card .corner-index .suit-icon{width:.8em;height:.8em}
+/* the Hearth's trait: +1 card in the deal while enshrined */
+.card .suit-trait{position:relative;display:inline-flex;margin-left:2.5cqw;vertical-align:.1em;letter-spacing:0;align-items:center;gap:.5cqw;padding:.6cqw 2.4cqw;border-radius:99px;background:#fff3dccc;border:1px solid #c9773f;color:#6e2c10;font:800 8cqw/1 var(--sans);box-shadow:0 1px 2px #6e2c1033}
+.card .suit-trait .card-back-icon{font-size:1.15em}
+.card[data-suit="1"] .suit-trait{background:#f1ebf8cc;border-color:#7b6595;color:#382a46;box-shadow:0 1px 2px #382a4633}
 .card-header img{width:46%!important}
 .flying-card{min-height:0!important}
 /* Hand cards: as wide as the dock allows while staying fully on screen. */
@@ -1427,4 +1431,130 @@ th.winner-lander-col .winner-myth-fairy{position:static;display:flex;justify-con
 .winner-lander-stack{display:inline-flex;flex-direction:column;align-items:center}
 th.winner-lander-col .winner-myth-fairy{position:relative;left:auto;top:auto;display:block;width:44px;height:60px;margin:0 0 14px}
 th.winner-lander-col .winner-myth-fairy-bob{display:block;width:44px;height:60px}
+th.winner-lander-col .winner-castle-tag.winner-free-tag{display:flex;flex-direction:column;align-items:center;width:min-content;min-width:64px;white-space:normal;text-align:center;font-size:10px;line-height:1.05;padding:3px 8px}
+th.winner-lander-col .winner-free-tag b{font-size:12px}
 th.winner-lander-col .winner-castle-tag{position:absolute;left:50%;top:auto;right:auto;bottom:-12px;translate:-50% 0;rotate:-6deg;z-index:2;white-space:nowrap;width:max-content}
+
+/* ── The adventure map (race-to-121 rules): two little heroes walk a winding road through the biomes to the Dragon's Hoard.
+   It takes the fairy minimap's place and its frame (it shares the .minimap class); the minimap stays for older saves. ── */
+.minimap[hidden]{display:none!important}
+.minimap.adventure{background:#1c1424;opacity:1}
+.adv-scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.adv-place{position:absolute;z-index:1;translate:-50% -50%;padding:1px 6px;border-radius:6px;background:#120a06b8;color:#f0e2c0;font:italic 700 9px/1.3 var(--serif);letter-spacing:0;text-transform:none;white-space:normal;max-width:calc(100% - 8px);width:max-content;text-align:center;pointer-events:none;opacity:.88}
+.adv-hoard{position:absolute;z-index:1;width:96px;height:60px;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#ffd24a70,#ffb3302a 60%,transparent);pointer-events:none;animation:torch-halo 1.6s ease-in-out infinite alternate}
+.adv-zzz{position:absolute;z-index:2;font:800 11px/1 var(--sans);color:#e8e0ff;text-shadow:0 1px 2px #000;pointer-events:none;animation:adv-zzz 2.6s ease-in-out infinite}
+@keyframes adv-zzz{0%{opacity:0;translate:0 4px}30%{opacity:1}100%{opacity:0;translate:7px -14px}}
+.adv-goal{position:absolute;z-index:2;translate:-50% -50%;padding:1px 7px;border-radius:7px;background:#2a1609e6;border:1px solid #ffd24a;color:#ffe27a;font:800 11px/15px var(--sans);letter-spacing:.06em;pointer-events:none;box-shadow:0 0 8px #ffd24a66}
+.adv-hero{position:absolute;z-index:4;width:42px;height:48px;translate:-50% -92%}
+.adv-hero:before{content:"";position:absolute;left:50%;bottom:-2px;width:30px;height:8px;translate:-50% 0;border-radius:50%;background:#000a}
+.adv-bob{position:absolute;inset:0;display:block}
+.adv-hero img{display:block;width:42px;height:48px;image-rendering:pixelated}
+.adv-hero img[hidden]{display:none}
+.adv-tag{position:absolute;left:50%;bottom:calc(100% + 1px);translate:-50% 0;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 2px 0 #0009)}
+.adv-hero.tag-below .adv-tag{bottom:auto;top:calc(100% + 4px)}
+.adv-hero.tag-below2 .adv-tag{top:calc(100% + 28px)}
+.adv-mile{position:absolute;z-index:2;translate:-50% -100%;padding:0 4px;border-radius:4px;background:#c89a5c;border:1px solid #3a2414;color:#2a1408;font:800 9px/12px var(--sans);pointer-events:none;box-shadow:0 1px 0 #0006}
+.adv-hero.leading .adv-tag{filter:drop-shadow(0 2px 0 #0009) drop-shadow(0 0 4px #ffc152aa)}
+.adv-hero.adv-rival.leading .adv-tag{filter:drop-shadow(0 2px 0 #0009) drop-shadow(0 0 4px #7fb4ffcc)}
+/* whoever is choosing: a pulsing ring of light at their feet, in their colour; the Tribute's owner holds its goblet */
+.adv-hero{--hero-glow:#ffc152}
+.adv-hero.adv-rival{--hero-glow:#7fb4ff}
+.adv-hero.choosing:after{content:"";position:absolute;z-index:-1;left:50%;bottom:-7px;width:48px;height:16px;translate:-50% 0;border-radius:50%;border:2px solid var(--hero-glow);background:color-mix(in srgb,var(--hero-glow) 30%,transparent);box-shadow:0 0 10px 2px var(--hero-glow);animation:adv-ring 1.1s ease-in-out infinite alternate}
+@keyframes adv-ring{from{opacity:.65;scale:.9}to{opacity:1;scale:1.08}}
+.adv-hero.choosing img{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px var(--hero-glow))}
+.adv-hero .adv-cup{position:absolute;z-index:1;bottom:2px;left:-12px;width:21px;height:24px;filter:none;image-rendering:pixelated;filter:drop-shadow(0 0 4px #ffd24acc) drop-shadow(0 1px 0 #000)}
+.adv-hero .adv-cup[hidden]{display:none}
+.adv-hero.adv-rival .adv-cup{left:auto;right:-11px}
+@media (prefers-reduced-motion:reduce){.adv-hero.choosing:after{animation:none}}
+.adv-hero.arrived .adv-bob{animation:adv-cheer .75s ease-in-out infinite}
+@keyframes adv-cheer{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media (prefers-reduced-motion:reduce){.adv-hoard,.adv-zzz,.adv-hero.arrived .adv-bob{animation:none}}
+
+/* one Quest per myth: the four suits sit in an even 2×2 square, one card each */
+.storygrid.one-quest{grid-template-areas:"quest hearth" "abyss boon"}
+.storygrid.one-quest .shrine-1{width:auto;justify-self:stretch}
+
+/* lighting for whoever is choosing: the map falls to dusk around a soft spotlight on them, with a beam from above */
+.adv-spot{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .45s ease;--lx:50%;--ly:50%;--tint:#ffd27a;
+  background:radial-gradient(circle 56px at var(--lx) var(--ly),color-mix(in srgb,var(--tint) 45%,transparent) 0,color-mix(in srgb,var(--tint) 14%,transparent) 60%,transparent 100%),
+             radial-gradient(circle 170px at var(--lx) var(--ly),transparent 32%,#0a061480 100%)}
+.adv-spot[data-who="rival"]{--tint:#8fc0ff}
+.adv-spot.on{opacity:1}
+.adv-hero .adv-beam{position:absolute;z-index:-1;left:50%;bottom:-4px;width:64px;height:150px;translate:-50% 0;pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:linear-gradient(to top,color-mix(in srgb,var(--hero-glow) 80%,transparent),color-mix(in srgb,var(--hero-glow) 35%,transparent) 50%,transparent);
+  clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);filter:blur(1.5px)}
+.adv-spot.on ~ .adv-hero:not(.choosing) .adv-bob{filter:brightness(.62) saturate(.6);transition:filter .45s ease}
+.adv-hero.choosing .adv-beam{opacity:1;animation:adv-beam 1.6s ease-in-out infinite alternate}
+@keyframes adv-beam{from{opacity:.7}to{opacity:1}}
+.adv-hero.choosing{z-index:6!important}
+.adv-hero.choosing .adv-tag{filter:drop-shadow(0 2px 0 #0009) drop-shadow(0 0 6px var(--hero-glow))}
+.adv-hero.choosing:after{width:56px;height:18px;border-width:3px;box-shadow:0 0 14px 4px var(--hero-glow),inset 0 0 8px var(--hero-glow)}
+.adv-hero.choosing img{filter:brightness(1.15) drop-shadow(0 0 2px #fff) drop-shadow(0 0 10px var(--hero-glow))}
+.adv-hero .adv-cup{animation:adv-cup 1.8s ease-in-out infinite alternate}
+@keyframes adv-cup{from{filter:drop-shadow(0 0 3px #ffd24a99) drop-shadow(0 1px 0 #000)}to{filter:brightness(1.25) drop-shadow(0 0 8px #ffe27a) drop-shadow(0 1px 0 #000)}}
+@media (prefers-reduced-motion:reduce){.adv-hero.choosing .adv-beam,.adv-hero .adv-cup{animation:none}}
+
+/* ── Colours: blue is you, orange is your rival, everywhere (these override the older gold-you / blue-rival pairs above) ── */
+.pole-you b{color:#28406a}.pole-rival b{color:#7a3a0a}
+.crib-board[data-leader="you"] .peg{background:radial-gradient(circle at 35% 30%,#eef6ff,#7fb0f0 45%,#264c8a)}
+.crib-board[data-leader="rival"] .peg{background:radial-gradient(circle at 35% 30%,#fff1e0,#f08a3a 45%,#8a3a0f)}
+.crib-board[data-leader="you"] .board-trail{background:#a8cfff;box-shadow:0 0 8px #6aa6ff}
+.crib-board[data-leader="rival"] .board-trail{background:#ffb877;box-shadow:0 0 8px #ff8a2a}
+.crib-board[data-leader="you"] .board-readout{color:#cfe2ff}.crib-board[data-leader="rival"] .board-readout{color:#ffd6a8}
+.crib-board[data-leader="you"]{--hole-glow:#7fb4ff}.crib-board[data-leader="rival"]{--hole-glow:#ff9a4a}
+.score-flight{border-color:#a8cfff;color:#dcecff;background:#1f2c48;text-shadow:0 2px #0d1a33;box-shadow:0 0 12px 3px #6aa6ff99}
+.score-flight.rival{border-color:#ffb877;color:#ffe6c8;background:#4a2410;text-shadow:0 2px #7b3927;box-shadow:0 0 12px 3px #ff8a2a99}
+.score-flight.spark{background:radial-gradient(circle,#f2f8ff,#7fb4ff 55%,#3d6fd000 72%)}
+.score-flight.rival.spark{background:radial-gradient(circle,#fff4e6,#ff9a4a 55%,#ff6a1a00 72%)}
+.mm-rival{background:#ff9a4a}.mm-you{background:#7fb4ff}
+.mm-end-rival{color:#ffd6a8}.mm-end-you{color:#cfe2ff}
+.mm-emote{color:#bcd6ff}.mm-emote.rival{color:#ffd6a8}
+.minimap[data-leader="you"]{--mm-glow:#7fb4ff}.minimap[data-leader="rival"]{--mm-glow:#ff9a4a}
+.minimap[data-leader="you"] .mm-readout{color:#cfe2ff}.minimap[data-leader="rival"] .mm-readout{color:#ffd6a8}
+.mm-tally{border-color:#a8cfff;color:#dcecff}.mm-tally.rival{border-color:#ffb877;color:#ffe6c8}
+.winner-screen.winner-you h2{color:#d8e6ff;text-shadow:0 3px 0 #23345a,0 0 26px #8fb4ff88}
+.winner-screen.winner-rival h2{color:#ffe2c0;text-shadow:0 3px 0 #6b2d08,0 0 26px #ff9a4a88}
+.teller-score{border-color:#accbff;color:#d4e6ff;background:#16203af2}
+.performer-rival .teller-score{border-color:#ffb877;color:#ffdcb4;background:#30180ef2}
+.adv-hero{--hero-glow:#7fb4ff}.adv-hero.adv-rival{--hero-glow:#ff9a4a}
+.adv-hero.leading .adv-tag{filter:drop-shadow(0 2px 0 #0009) drop-shadow(0 0 4px #7fb4ffcc)}
+.adv-hero.adv-rival.leading .adv-tag{filter:drop-shadow(0 2px 0 #0009) drop-shadow(0 0 4px #ff9a4acc)}
+.adv-hero.choosing .adv-tag{filter:drop-shadow(0 2px 0 #0009) drop-shadow(0 0 6px var(--hero-glow))}
+.adv-spot{--tint:#8fc0ff}.adv-spot[data-who="rival"]{--tint:#ffb066}
+.winner-screen th.col-you{color:#a8cfff}.winner-screen th.col-rival{color:#ffb877}
+
+/* (no debt) a stash you can't afford yet: shown, greyed out */
+.act.too-costly,.act.too-costly:disabled{opacity:.6;filter:saturate(.3);cursor:not-allowed}
+.adv-hero.tag-above2 .adv-tag{bottom:calc(100% + 26px)}
+
+/* PHONE-START */
+/* ── Phones (html.phone, set in index.html). Held sideways the page is laid out 560px tall and scaled to fit;
+      held upright, a card asks for sideways. ── */
+.menu-btn,.rotate-hint{display:none}
+/* the toolbar folds into a ☰ Menu */
+.phone .game-tools{left:calc(2% + 112px)!important;right:auto!important;top:12px!important;flex-direction:column;align-items:stretch;gap:4px;z-index:60!important}
+.phone .game-tools > *{display:none!important}
+.phone .game-tools > .menu-btn{display:block!important}
+.phone .game-tools.open{padding:8px;border-radius:12px;border:1px solid #968259;background:#1c1712f5;box-shadow:0 8px 20px #000a}
+.phone .game-tools.open > *:not(#autoStats){display:block!important}
+.phone .game-tools button{font-size:17px!important;padding:9px 16px!important;text-align:left;min-height:40px}
+.phone .game-tools .menu-btn{font-size:22px!important;line-height:1;width:46px;height:46px;min-height:0;padding:0!important;text-align:center;overflow:hidden;white-space:nowrap;text-indent:0}
+.phone .game-tools.open .menu-btn{width:auto;height:auto;padding:9px 16px!important}
+/* short screens (phones sideways, small laptop windows): the table fills the height; the empty myth rings fit it */
+@media (max-height:620px){
+  .arena{min-height:0!important}
+  .corner-shrine .myth-ring,.corner-shrine svg{max-height:100%}
+  /* the winner screen scrolls rather than hiding the myths behind its button */
+  .winner-screen{overflow-y:auto!important;overscroll-behavior:contain}
+  .winner-screen :is(.winner-details,.winner-shrines){flex:none!important;overflow:visible!important}
+  .winner-screen h2{font-size:clamp(34px,5cqw,52px)!important}
+}
+/* held upright */
+@media (orientation:portrait){
+  .phone .rotate-hint{display:flex;position:fixed;inset:0;z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px;text-align:center;
+    background:radial-gradient(ellipse at 50% 40%,#2a3a30,#101812 75%);color:#ffe9b8;font:700 26px/1.2 var(--cute,serif)}
+  .phone .rotate-hint:before{content:"📱";font-size:64px;animation:rotate-hint 2.4s ease-in-out infinite}
+  .phone .rotate-hint span{font:600 15px/1.3 var(--sans);color:#e8d6ae}
+  @keyframes rotate-hint{0%,25%{rotate:0deg}55%,85%{rotate:-90deg}100%{rotate:0deg}}
+}
+/* PHONE-END */

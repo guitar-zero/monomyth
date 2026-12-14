@@ -24,10 +24,13 @@ let WIN=50; // the fairy's track under the fairy-race rules: 30 in new games, 40
 // a fairy landing at the castle earns this (games saved before keep 20; set from the save in ui.js)
 let castleAward=50;
 // Fairy-race rules, locked in for new games (each save keeps the rules it started with; see the flags in ui.js):
-// the fairy lands at a lead of 30 (S.track) for +25 (S.castle25), and only she starts the Faerie Finale, two more tales;
+// the fairy lands at a lead of 30 (S.track); instead of points, her storyteller gets a free enshrine phase (S.landEnshrine), and only she starts the Faerie Finale, two more tales;
 // a monomyth (four-suit myth) adds 25 at the end of the game and never moves the fairy (S.monoAtEnd);
 // before pegging everyone discards down to 5 (S.playKeep), and the Toast counts each player's best 5 played cards, stash plays included (S.toastKeep).
 // Older saves: track 40, castle 40, the monomyth's 25 moves the fairy.
+// Race-to-121 rules, locked in for new games (S.raceTo; the fairy code stays for older saves): no fairy lands (WIN is set out of reach in ui.js);
+// every 💎 counts toward the final score. A tale in which someone reaches 121 is the last; then the monomyth bonuses (25 each)
+// and Boons (up to 25 each) are added, and the higher total wins. A myth holds one Quest (S.oneQuest). The AI is the thrifty builder (below).
 // Quests cost nothing and a shrine holds up to three; the AI stashes more freely. (Tuned by simulation.)
 const decided={};
 // Free-fairy rules (games saved before keep the old ones until this move): every full shrine earns 50, and in sudden death the fairy keeps flying
@@ -39,6 +42,8 @@ const lockedCastle=()=>replayAt>=S.lockedCastleFromMove;
 // sudden death lasts two tales (fairy-race games saved before this rule keep one tale until this move)
 const suddenTales=()=>S.fairyRace&&replayAt<S.twoTaleFromMove?1:2;
 function startSuddenDeath(i){
+  // (experiment, S.landEnshrine) the storyteller whose fairy lands gets a free enshrine phase at the start of the next tale
+  if(S.landEnshrine&&S.fairyEnd!=null)S.freeEnshrineFor=S.fairyEnd;
   S.landing={scores:S.p.map(p=>p.score),by:i,track:S.fairyEnd==null?(lockedCastle()?[0,0]:[Math.max(0,S.lead),Math.max(0,-S.lead)]):[i===0?castleAward:0,i===1?castleAward:0]};
   // (fairy race; games saved before keep the old rule until this move) a monomyth bonus already paid still counts in the final score
   if(S.fairyRace&&!S.monoAtEnd&&replayAt>=S.monomythScoreFromMove)S.landing.mono=[0,1].map(k=>S.shrineDone[k]&&!S.shrineBonus.includes(k)?shrineAward(k):0);
@@ -101,6 +106,7 @@ function score(i,n,why,source="Pegging",items){
   if(S.phase==="Toast" && n>=4)arenaEvent(i,"cheer",own(i)+" "+why+" scores "+n+".");
 }
 function currentScore(i){
+  if(S.raceTo)return S.p[i].score; // (race-to-121 rules) every 💎 counts
   const land=S.landing;
   if(land&&(S.castleEndgame||S.noCap)){
     const track=land.track?.[i]??(i===(S.castleEndgame?land.by:S.fairyEnd)?WIN:0);
@@ -111,6 +117,9 @@ function currentScore(i){
   return S.p[i].score;
 }
 function canSpend(i,pts){
+  // (saves from the brief no-debt rule) a stash is paid from 💎 already scored; (new games) debt is allowed and goes to the rival (payStash)
+  if(S.noDebt)return S.p[i].score>=pts;
+  if(S.debtToRival)return true;
   let lead=S.lead;
   if(S.castleEndgame&&S.landing){
     if(replayAt>=S.absolutePointsFromMove)return true;
@@ -127,13 +136,23 @@ function hitLabel([kind,n]){
   return kind[0].toUpperCase()+kind.slice(1);
 }
 // Stashing a card costs its Enshrine price (games saved before this rule paid the combo's value until their next round).
+// Paying for a stash. (new games, S.debtToRival) a score never drops below 0: whatever you can't pay from your own 💎 goes to your rival instead.
+function payStash(i,price,why){
+  if(!price)return;
+  if(!S.debtToRival){score(i,-price,why,"Stash costs");return}
+  const own=Math.min(price,Math.max(0,S.p[i].score)),debt=price-own;
+  if(own)score(i,-own,why,"Stash costs");
+  if(debt){score(1-i,debt,you(i)+" paid in debt","Debt");say(you(i)+" went into debt: "+you(1-i).toLowerCase()+" gained "+debt+"💎.")}
+}
+// (display) the price on a stash button: past your 💎, the rest is shown going to your rival
+function priceTag(i,price){if(!price)return " · free";const own=S.debtToRival?Math.min(price,Math.max(0,S.p[i].score)):price,debt=price-own;return (own?" · −"+own:"")+(debt?" · "+(i?"you":"rival")+" +"+debt:"")}
 function stashCost(c,g){return S.round>=S.enshrineStashFromRound?inscriptionPrice(c):g.pts}
 function inscriptionPrice(c){return S.round<S.pricesFromRound?1:(S.fairyRace?racePrices:S.round>=S.cheapPricesFromRound?cheapPrices:inscriptionPrices)[suit(c)]}
 function canAddToShrine(i,c){
   const s=suit(c);
   // a shrine holds one card of each suit, one Boon included (games saved before keep any number of Boons until this move)
   // (fairy-race rules: up to three Quests)
-  if(S.fairyRace&&s===2)return S.p[i].story.filter(card=>suit(card)===2).length<3;
+  if(S.fairyRace&&s===2)return S.p[i].story.filter(card=>suit(card)===2).length<(S.oneQuest?1:3);
   return replayAt<S.suitLimitFromMove||s===3&&replayAt<S.oneBoonFromMove||!S.p[i].story.some(card=>suit(card)===s);
 }
 function affordableCards(i,stash){return stash.filter(c=>canAddToShrine(i,c)&&inscriptionPrice(c)<stash.length)}
@@ -182,7 +201,9 @@ function boonHold(i,c){
 const RUSH_LEAD=15;
 function rushing(i){return replayAt>=S.rushAIFromMove&&S.castleEndgame&&!S.landing&&(i===0?S.lead:-S.lead)>=RUSH_LEAD}
 // (fairy-race rules: until sudden death it stashes more freely, thrift 1.5 instead of 3)
-const aiPeg=i=>rushing(i)?8:4,aiThrift=i=>rushing(i)?20:S.fairyRace&&!S.landing?1.5:3,aiShrine=i=>rushing(i)?0.2:1;
+// (race-to-121 rules) the thrifty builder: every 💎 counts, so it pays for a stash only when the card is worth more than its price,
+// pegs a little less eagerly and never rushes (by simulation it beat the fairy-race AI 70% of games under these rules)
+const aiPeg=i=>S.raceTo?3:rushing(i)?8:4,aiThrift=i=>S.raceTo?4:rushing(i)?20:S.fairyRace&&!S.landing?1.5:3,aiShrine=i=>S.raceTo?1:rushing(i)?0.2:1;
 function shrineProgress(i,c){return aiShrine(i)*shrineProgressBase(i,c)}
 function shrineProgressBase(i,c){
   if(!S.castleEndgame||replayAt<S.shrinePlanFromMove)return 0;
@@ -207,6 +228,8 @@ function worth(i,c){
 const best=(opts)=>opts.reduce((a,b)=>b.weight>a.weight?b:a);
 async function choose(i,title,help,options,cfg={}){
   const n=cfg.n||1;
+  // (display only) who is choosing, for the adventure map's highlight
+  S.chooser=i;if(S.raceTo&&typeof Adventure!=="undefined"&&!autoPlay&&!replaying())Adventure.paint();
   if(S.over)throw decided;
   if(!options.length)return n===1?null:[];
   let answer;
@@ -276,6 +299,8 @@ async function enshrine(i,c,seen=new Set()){
   while(S.shrineBonus.length){const k=S.shrineBonus.shift();await shown;await arenaEvent(k,"shrine-complete",S.castleEndgame&&S.shrineEnd===k?"Faerie Finale · Two more tales":S.lastTale===S.round+1&&S.shrineEnd===k?"One more tale":S.monoAtEnd?"+"+shrineAward(k)+"💎 at the end of the game":"");if(S.monoAtEnd)continue;const points=shrineAward(k);score(k,points,"Monomyth","Monomyth");await arenaEvent(k,"peg-award","",{hits:[["shrine",points]]})}
   if(!S.shrineLastTale&&S.shrineEnd!=null){await shown;await arenaEvent(i,"shrine-complete","");throw decided}
   // An individual trigger resolves once within a single chain of enshrinements.
+  // (new games) the 4 of Abyss also triggers on its own enshrinement
+  if(c===16&&S.abyssSelf&&!seen.has(16)){seen.add(16);spotlight(i,16);if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered."))draw(i,3)}
   const trig=[16,19,25,15][suit(c)];
   if(!has(i,trig)||seen.has(trig))return;
   seen.add(trig);spotlight(i,trig);
@@ -303,6 +328,19 @@ async function build(i){
   for(const c of paid)S.discard.push(remove(stash,c));
   await enshrine(i,remove(stash,target));
 }
+// (experiment) a free enshrine phase: enshrine any stashed cards the myth has room for, paying nothing
+async function freeEnshrine(i){
+  const p=S.p[i];let n=0;
+  // (experiment, S.landEnshrine==="paid") instead: enshrine as many cards as you can pay for, at the usual prices
+  if(S.landEnshrine==="paid"){while(affordableCards(i,p.stash).length&&await yes(i,"Enshrine a card?","Your fairy reached the castle: enshrine as many cards as you can pay for.")){n++;await build(i)}return n}
+  for(;;){
+    const ok=p.stash.filter(c=>canAddToShrine(i,c));if(!ok.length)break;
+    const c=await choose(i,"Free enshrine","Your fairy reached the castle: enshrine stashed cards for free.",[...ok.map(c=>cardOpt(c,1+Math.max(0,worth(i,c))/1000,"stash")),opt("done","Done",0)],{shrine:true,free:true});
+    if(c==="done"||c==null)break;
+    n++;S.freeEnshrined=n;await enshrine(i,remove(p.stash,c));
+  }
+  return n;
+}
 // (fairy race; games saved before keep the old rule until this move) extra cards are a choice, not a bigger hand:
 // before the Tribute discards, a hand over 6 (plus any cards owed to the Tribute) is discarded down, and a Tribute over 4 is trimmed by its owner;
 // cards drawn after that, before play, are trimmed again so everyone plays at most S.playKeep (4 unless set).
@@ -319,11 +357,29 @@ function trimPlan(cards,over,value){
     for(let j=start;j<=cards.length-k;j++){acc.push(cards[j]);pick(j+1,k-1,acc);acc.pop()}};
   pick(0,over,[]);return drop;
 }
-async function trimHand(i,keep,title){
+async function trimHand(i,keep,title,stashable=false){
   const p=S.p[i],over=p.hand.length-keep;if(over<=0)return;
-  const gone=await takeCards(i,title,"You hold "+p.hand.length+" cards. Choose "+over+" to discard.",p.hand,over,"hand",trimPlan(p.hand,over,cards=>keepValue(cards,S.dealer===i)));
-  for(const c of gone)S.discard.push(remove(p.hand,c));
-  say(you(i)+" discarded "+over+" down to "+keep+".");
+  const gone=await takeCards(i,title,"You hold "+p.hand.length+" cards. Choose "+over+(stashable==="free"?" to stash.":" to discard.")+(stashable&&stashable!=="free"?" You may stash them instead, for their Enshrine price.":""),p.hand,over,"hand",trimPlan(p.hand,over,stashable
+    // (free stash) keep the 5 that would count best in the Toast, plus what the trimmed cards are worth in the stash
+    ?kept=>groups(kept,S.prophecy,false,p.story).reduce((n,g)=>n+g.pts,0)+p.hand.filter(c=>!kept.includes(c)).reduce((n,c)=>n+(stashable==="free"?worth(i,c):canSpend(i,inscriptionPrice(c))?Math.max(0,worth(i,c)-aiThrift(i)*inscriptionPrice(c)):0),0)/aiThrift(i)
+    :cards=>keepValue(cards,S.dealer===i)));
+  let stashed=0;
+  for(const c of gone){
+    remove(p.hand,c);
+    // (experiment, S.dealStash) a card trimmed before pegging may go to the stash instead, for its Enshrine price in 💎, as in the Toast
+    // (experiment, S.dealStash==="free") every trimmed card is stashed, free
+    if(stashable==="free"){gainStash(i,c);stashed++;await arenaEvent(i,"stash-fly","",{c,ids:[c]});continue}
+    const price=inscriptionPrice(c);
+    if(stashable&&canSpend(i,price)){
+      const keepIt=worth(i,c)-aiThrift(i)*price,room=p.stash.length<5;
+      const act=await choose(i,"Stash or discard "+cardName(c)+"?","Stashing costs its Enshrine price.",[opt("stash","Stash "+name(c)+priceTag(i,price),room&&keepIt>0?1:-1,{c,zone:"hand"}),opt("discard","Discard",0)]);
+      if(act==="stash"){payStash(i,price,"stash of "+name(c));gainStash(i,c);stashed++;await arenaEvent(i,"stash-fly","",{c,ids:[c]});continue}
+    }
+    // (new games, no debt) you still see the stash you can't afford, greyed out, beside Discard
+    else if(stashable&&S.noDebt&&i===0)await choose(i,"Stash or discard "+cardName(c)+"?","Stashing it costs "+price+"💎 and you have "+Math.max(0,S.p[i].score)+"💎.",[opt("stash","Stash "+name(c)+" · needs "+price+"💎",-1e9,{c,zone:"hand",disabled:true}),opt("discard","Discard",0)]);
+    S.discard.push(c);
+  }
+  say(you(i)+" trimmed "+over+" down to "+keep+(stashed?", stashing "+stashed:"")+".");
 }
 function discardPlan(cards,dealer){
   let bestScore=-Infinity,pair=cards.slice(0,2);
@@ -336,6 +392,8 @@ function discardPlan(cards,dealer){
 }
 async function deal(){
   if(S.round)await arenaEvent(S.dealer,"collect");
+  // (draws it triggers wait for the coming deal, like draws during the Toast)
+  if(S.freeEnshrineFor!=null){const k=S.freeEnshrineFor,was=S.phase;S.freeEnshrineFor=null;S.phase="Toast";await freeEnshrine(k);S.phase=was}
   S.round++;S.dealer=1-S.dealer;S.phase="Deal";S.turn=1-S.dealer;S.seq=[];S.crib=[];S.prophecy=null;S.discard=[];S.countOwner=null;S.marked=[];S.countCards=[];
   await arenaEvent(S.dealer,"round-start","",{round:S.round});
   const locked=new Set(S.p.flatMap(p=>[...p.stash,...p.story,...p.carry]));
@@ -343,16 +401,19 @@ async function deal(){
   if(S.deck.length<13){say("The deck is exhausted. Both stories are scored.");S.final=true;return false}
   for(const p of S.p){p.show=[];p.hand=p.carry.splice(0);p.used=[];p.pendingExchanges=[]}
   for(let j=0;j<6;j++)for(const i of [1-S.dealer,S.dealer])S.p[i].hand.push(pull());
+  // (new games) the Hearth is the deal suit: each Hearth in your myth deals you one extra card
+  // (newer games) the Abyss does too
+  if(S.hearthDeal)for(const i of [1-S.dealer,S.dealer])for(const c of S.p[i].story)if(suit(c)===0||suit(c)===1&&S.abyssDeal){const x=pull();if(x!=null)S.p[i].hand.push(x)}
   await arenaEvent(S.dealer,"deal");
   say("Tale "+S.round+" · "+own(S.dealer).toLowerCase()+" Tribute.");
   const extra=[0,0],predict=[null,null];
   for(const i of [1-S.dealer,S.dealer]){
     const p=S.p[i];
-    if(uses(i,3)&&await yes(i,"Use the 4 of Hearth?","Both storytellers draw two cards.")){draw(i,2);draw(1-i,2)}
-    if(uses(i,6)&&await yes(i,"Use the 7 of Hearth?","Keep the draw if its suit is in your stash.")){
+    if(uses(i,3)&&await yes(i,"Use the 4 of Hearth?","Both storytellers get dealt two extra cards.")){draw(i,2);draw(1-i,2)}
+    if(uses(i,6)&&await yes(i,"Use the 7 of Hearth?","Get dealt one extra card. Keep it only if its suit is in your stash.")){
       let c=pull();if(c!=null){if(p.stash.some(x=>suit(x)===suit(c)))p.hand.push(c);else S.deck.unshift(c)}
     }
-    if(uses(i,11)){draw(i,1);extra[i]++}
+    if(uses(i,11)){draw(i,1);if(!S.queenDraw)extra[i]++} // (new games: the Queen of Hearth just draws; saves keep her extra Tribute card)
     if(p.stash.length&&uses(i,12)){
       const c=await choose(i,"Name a stashed rank","",p.stash.map(c=>cardOpt(c,0,"stash")));
       const other=S.p[1-i].hand,matching=other.filter(x=>rank(x)===rank(c));
@@ -360,19 +421,20 @@ async function deal(){
     }
     if(uses(i,0)&&S.fairyRace){
       // fairy-race rules: the extra Tribute cards come from the top of the deck, not your hand; your rival still draws that many
-      const n=await choose(i,"Extra Tribute cards?","From the top of the deck. Your rival draws that many.",[0,1,2].filter(n=>n<=S.deck.length).map(n=>opt(n,String(n),S.dealer===i?n:-n)),{ability:0});
+      const n=await choose(i,"Extra Tribute cards?","From the top of the deck. Your rival gets dealt that many extra cards.",[0,1,2].filter(n=>n<=S.deck.length).map(n=>opt(n,String(n),S.dealer===i?n:-n)),{ability:0});
       const added=[];for(let k=0;k<n;k++){const c=pull();if(c!=null){S.crib.push(c);added.push(c)}}
       if(added.length)await arenaEvent(i,"tribute-in","",{ids:added,fromDeck:true});
       draw(1-i,n);
     }else if(uses(i,0)){
       let options=[0,1,2].filter(n=>p.hand.length-extra[i]-n>=2);
       extra[i]+=await choose(i,"Extra Tribute cards?","",options.map(n=>opt(n,String(n),S.dealer===i?n:-n)),{ability:0});
-      draw(1-i,extra[i]-Number(has(i,11)));
+      draw(1-i,extra[i]-Number(has(i,11)&&!S.queenDraw));
     }
   }
   for(const i of [0,1]){
     // (play hand of 5: just the one discard, before pegging)
-    if(handCap()&&(S.playKeep??4)<5){const cap=(S.playKeep??4)+2+extra[i];await trimHand(i,cap,"Discard down to "+cap)}
+    if(handCap()&&(S.playKeep??4)<5&&!S.dealStash){ // (stashing extras: they wait for the stash step before pegging)
+    const cap=(S.playKeep??4)+2+extra[i];await trimHand(i,cap,"Discard down to "+cap)}
     const p=S.p[i],n=Math.min(2+extra[i],p.hand.length),bot=n===2?discardPlan(p.hand,S.dealer===i):undefined;
     const tossed=await takeCards(i,"Choose your discards","",p.hand,n,"hand",bot);
     for(const c of tossed)S.crib.push(remove(p.hand,c));
@@ -525,7 +587,7 @@ async function pegging(){
     if(S.crib.length>4){const over=S.crib.length-4,d=S.dealer,gone=await takeCards(d,"Trim the Tribute","The Tribute holds "+S.crib.length+" cards. Choose "+over+" to discard.",S.crib,over,"tribute",trimPlan(S.crib,over,cards=>groups(cards,null,true).reduce((n,g)=>n+g.pts,0)));
       for(const c of gone)S.discard.push(remove(S.crib,c));say(own(d)+" Tribute was trimmed to 4.")}
     // cards drawn since the Tribute discards (the prophecy's draws) are a choice too: everyone plays 4
-    for(const i of [1-S.dealer,S.dealer])await trimHand(i,S.playKeep??4,"Discard down to "+(S.playKeep??4));
+    for(const i of [1-S.dealer,S.dealer])await trimHand(i,S.playKeep??4,(S.dealStash==="free"?"Stash down to ":S.dealStash?"Keep ":"Discard down to ")+(S.playKeep??4),S.dealStash==="free"?"free":!!S.dealStash);
   }
   S.phase="Pegging";S.legacyStashPlays=[];S.last=null;let i=1-S.dealer,passed=[false,false];
   while(S.p.some(p=>p.hand.length)){
@@ -597,7 +659,7 @@ async function countHand(i,cards,crib){
     const {g,eligible}=opts[j],choices=[opt("score","Score "+g.pts+"💎",0)];
     // (display only) which other combos this card would break, so the player can be warned first
     const breaks=c=>S.round>=S.stashBreaksFromRound?pending.filter((x,k)=>k!==j&&x.ids.includes(c)).map(x=>({label:x.label,pts:x.pts})):[];
-    for(const c of eligible)if(canSpend(i,stashCost(c,g)))choices.push(opt(c,"Stash "+name(c)+(stashCost(c,g)?" · −"+stashCost(c,g):" · free"),worth(i,c)-aiThrift(i)*stashCost(c,g),{c,zone:"count",cost:stashCost(c,g),breaks:breaks(c)}));
+    for(const c of eligible)if(canSpend(i,stashCost(c,g)))choices.push(opt(c,"Stash "+name(c)+priceTag(i,stashCost(c,g)),worth(i,c)-aiThrift(i)*stashCost(c,g),{c,zone:"count",cost:stashCost(c,g),breaks:breaks(c)}));
     let help="";
     if(stashable&&!eligible.length)help="Every card here is already reserved.";
     else if(stashable&&!eligible.some(c=>canSpend(i,stashCost(c,g))))help="Too costly to stash.";
@@ -611,7 +673,7 @@ async function countHand(i,cards,crib){
       // a stashed card can't be used again: any other combo it was part of falls apart
       if(S.round>=S.stashBreaksFromRound)for(let k=pending.length-1;k>=0;k--)if(pending[k].ids.includes(act)){say(own(i)+" "+pending[k].label+" broke.");S.toastDone.set(pending[k],"Broken");pending.splice(k,1)}
       await arenaEvent(i,"stash-fly","",{c:act,ids:g.ids});
-      score(i,-stashCost(act,g),"stash of "+name(act),"Stash costs");await settle([act]);continue;
+      payStash(i,stashCost(act,g),"stash of "+name(act));await settle([act]);continue;
     }
     pending.splice(j,1);
   }
@@ -631,7 +693,7 @@ async function announceFairy(){
   // a fairy that reaches a castle during sudden death: just the bonus, the tales left stay as they are
   while(S.lateLandings.length){const side=S.lateLandings.shift();await arenaEvent(side,"shrine-complete","+"+castleAward+"💎",{title:"The fairy reached "+(side?"your rival’s":"your")+" palace!"})}
   if(S.fairyEnd==null||S.fairyAnnounced)return;S.fairyAnnounced=true;
-  await arenaEvent(S.fairyEnd,"shrine-complete",S.castleEndgame?"+"+castleAward+"💎 · "+(suddenTales()===1?"One more tale":"Two more tales"):S.lastTale===S.round+1?"One more tale":"",{title:"The fairy reached "+(S.fairyEnd?"your rival’s":"your")+" palace!"});
+  await arenaEvent(S.fairyEnd,"shrine-complete",S.castleEndgame?(S.landEnshrine?"Free enshrine":"+"+castleAward+"💎")+" · "+(suddenTales()===1?"One more tale":"Two more tales"):S.lastTale===S.round+1?"One more tale":"",{title:"The fairy reached "+(S.fairyEnd?"your rival’s":"your")+" palace!"});
 }
 async function run(){
   try{
@@ -639,6 +701,12 @@ async function run(){
       if(!await deal())break;
       await pegging();if(S.over)break;await announceFairy();
       await countRound();await announceFairy();
+      // (race-to-121 rules) a tale in which someone reaches the goal is the last one
+      if(S.raceTo&&!S.final&&Math.max(S.p[0].score,S.p[1].score)>=S.raceTo){
+        S.final=true;S.raceEnd=S.p[0].score>=S.p[1].score?0:1;
+        say(you(S.raceEnd)+" reached the Dragon’s Hoard at "+S.p[S.raceEnd].score+"💎!");
+        await arenaEvent(S.raceEnd,"shrine-complete","Monomyths and Boons are added next",{title:(S.raceEnd?"Your rival reached ":"You reached ")+S.raceTo+"!"});
+      }
       if(S.lastTale!=null&&S.round>=S.lastTale)S.final=true;
       if(!S.final&&!S.over){
         S.phase="Round end";
@@ -662,7 +730,8 @@ async function run(){
     score(i,n,cardName(c),"Boons");await arenaEvent(i,"board","",{ids:[c]});
   }
   const margin=S.castleEndgame&&S.landing?currentScore(0)-currentScore(1):S.lead;
-  if((S.shrineEnd!=null||S.fairyEnd!=null)&&!fairyWon){
+  if(S.raceTo)say(margin===0?"A tie!":(margin>0?"You win":"Your rival wins")+" by "+Math.abs(margin)+"💎");
+  else if((S.shrineEnd!=null||S.fairyEnd!=null)&&!fairyWon){
     say(margin===0?"A tie!":(margin>0?"You win":"Your rival wins")+" by "+Math.abs(margin)+"💎");
   }else if(S.twoFairies){
     const margin=(S.fairies[0]-S.fairies[1])*1000+S.lead;

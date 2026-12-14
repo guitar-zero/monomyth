@@ -104,7 +104,7 @@ const playSound=(()=>{
   // Villagers keep off the stepping-stone path.
   let zone=null;
   function pathZone(){
-    const board=document.getElementById("minimap")?.getBoundingClientRect(),a=stage.getBoundingClientRect();
+    const board=document.getElementById(S.raceTo?"adventure":"minimap")?.getBoundingClientRect(),a=stage.getBoundingClientRect();
     if(!board?.width||!a.width)return null;
     return {l:(board.left-a.left)/a.width*100-2.5,r:(board.right-a.left)/a.width*100+1.5,t:(board.top-a.top)/a.height*100-2,b:(board.bottom-a.top)/a.height*100+7};
   }
@@ -389,14 +389,15 @@ const playSound=(()=>{
   // Sparks fly from every scoring card to the goblin; then the goblin hops one stone per point.
   async function settleBoard(player,sources){
     // a fairy won this move: the road is shown reaching its end first, then she goes home and a new fairy appears
-    const homecoming=S.fairyQueue.splice(0),goal=homecoming.length?(homecoming[0]===0?WIN:-WIN):S.lead;
-    if(goal===boardShown&&!homecoming.length){paintBoard();return}
-    const delta=goal-boardShown,pts=player===0?delta:-delta;
+    // (race-to-121 rules) no fairy: each hero walks to their own score on the adventure map
+    const race=!!S.raceTo,homecoming=race?[]:S.fairyQueue.splice(0),goal=homecoming.length?(homecoming[0]===0?WIN:-WIN):S.lead;
+    if(race?!Adventure.pending(player):goal===boardShown&&!homecoming.length){paintBoard();return}
+    const delta=goal-boardShown,pts=race?Adventure.pending(player):player===0?delta:-delta;
     const nodes=[...new Set(sources.map(q=>typeof q==="string"?document.querySelector(q):q).filter(Boolean))];
     let rects=nodes.filter(x=>x.matches(".card")).map(x=>x.getBoundingClientRect()).filter(r=>r.width);
     if(!rects.length)rects=nodes.map(x=>x.getBoundingClientRect()).filter(r=>r.width).slice(0,1);
     if(rects.length&&!reduced()&&document.body.animate){
-      const {x:tx,y:ty}=Minimap.target();
+      const {x:tx,y:ty}=Minimap.target(player);
       const at=(x,y,size)=>"translate("+x+"px,"+y+"px) translate(-50%,-50%) scale("+size+")";
       const quick=S.phase==="Toast"; // Toast scoring moves at 0.1s a combo
       await Promise.all(rects.map((from,k)=>{
@@ -581,7 +582,7 @@ const playSound=(()=>{
         pause(1050+250*(labels.length-1))
       ]).then(async()=>{
         // the diamonds shrink and zip over to the fairy on the minimap
-        const r=panel.getBoundingClientRect(),t=Minimap.target();
+        const r=panel.getBoundingClientRect(),t=Minimap.target(player);
         if(!reduced()&&r.width&&t)await panel.animate([{translate:"0 0",scale:1,opacity:1},{translate:(t.x-(r.left+r.width/2))+"px "+(t.y-(r.top+r.height/2))+"px",scale:.08,opacity:.8}],{duration:380,easing:"cubic-bezier(.55,0,.85,.35)"}).finished.catch(()=>{});
         stage.classList.remove("scoring");panel.replaceChildren();
       });
