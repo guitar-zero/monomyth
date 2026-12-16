@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monomyth · Deck Maker</title>
+<style>
+:root{--serif:"Baskerville","Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Avenir Next",Avenir,system-ui,sans-serif;--bg:#1d1526;--panel:#2a1f36;--ink:#f3e6c8;--dim:#cdbb98;--gold:#ffd56b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 var(--sans)}
+/* ── toolbar ── */
+.bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 22px;background:#150f1ccc;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff1a}
+.bar h1{margin:0 8px 0 0;font:700 22px var(--serif);color:var(--gold);letter-spacing:.01em}
+.bar .grow{flex:1}
+.bar button,.bar select,.bar label.btn{font:700 13px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:#3a2c4a;border:1px solid #6a5880;border-radius:8px;padding:8px 12px;cursor:pointer}
+.bar button:hover,.bar label.btn:hover{background:#4a3a5e}
+.bar .primary{background:linear-gradient(180deg,#ffe48a,#e8a42a);color:#3a2206;border-color:#fff1c0;box-shadow:0 0 14px #ffd25a66}
+.bar .primary:hover{background:linear-gradient(180deg,#fff0b0,#f2b43c)}
+.bar .field{display:flex;align-items:center;gap:6px;font:600 13px var(--sans);color:var(--dim)}
+.bar input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px}
+.status{font:600 13px var(--sans);color:var(--dim)}
+.status b{color:var(--gold)}
+.help{max-width:1100px;margin:16px auto 0;padding:0 22px;color:var(--dim);font-size:14px}
+.help kbd{font:600 12px var(--sans);background:#3a2c4a;border:1px solid #6a5880;border-radius:4px;padding:0 5px;color:var(--ink)}
+/* ── the deck, a suit per section ── */
+main{max-width:1400px;margin:0 auto;padding:6px 22px 60px}
+.suit-head{display:flex;align-items:center;gap:10px;margin:28px 0 12px;font:700 20px var(--serif);color:var(--gold)}
+.suit-head svg{width:22px;height:22px}
+.suit-head small{font:600 13px var(--sans);color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.slot{position:relative}
+.slot .tools{display:flex;justify-content:space-between;align-items:center;min-height:24px;margin-top:6px;font:600 12px var(--sans);color:var(--dim)}
+.slot .edited{color:var(--gold)}
+.slot .reset{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--ink);background:none;border:1px solid #6a5880;border-radius:6px;padding:3px 8px;cursor:pointer}
+.slot .reset:hover{background:#3a2c4a}
+/* ── a card (sizes in cqw, so it scales from the screen to 63.5 × 88.9 mm on paper) ── */
+.cardbox{container-type:inline-size;width:100%}
+/* the white border: a white frame around the card's colour, with a thin line of its suit's edge colour inside it */
+.card.s0{--edge:#b04f22}.card.s1{--edge:#9584a5}.card.s2{--edge:#597648}.card.s3{--edge:#ac8032}
+.bordered .card{border:4.2cqw solid #fff!important;border-radius:8cqw;background-clip:padding-box!important;box-shadow:inset 0 0 0 .7cqw var(--edge),0 6px 18px #0008}
+.bordered .card .head{margin:4cqw 5cqw 0}.bordered .card .power{margin:2cqw 5cqw 0}.bordered .card .price{margin-left:5cqw;margin-right:5cqw}.bordered .card .art{width:25cqw;height:25cqw}.bordered .card .price{margin-bottom:4cqw}.bordered .card .corner{right:8cqw;bottom:8cqw}
+.card{position:relative;aspect-ratio:63.5/88.9;width:100%;display:flex;flex-direction:column;border:2px solid #aa653e;border-radius:5cqw;color:#2e2317;overflow:hidden;box-shadow:0 6px 18px #0008;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.card.s0{background:linear-gradient(145deg,#ffe0c2,#f4a467 62%,#ec8b4c);border-color:#b04f22}
+.card.s1{background:linear-gradient(145deg,#d6c8e2,#bca6ce 55%,#ad95c1);color:#382a46;border-color:#9584a5}
+.card.s2{background:linear-gradient(135deg,#edf1d0,#c3d6b5);border-color:#597648}
+.card.s3{background:linear-gradient(125deg,#fff8cc,#ebc469 48%,#ffe4a0);border:3px double #ac8032}
+.card .head{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:3cqw;margin:6cqw 7cqw 0;align-items:center}
+.card .face{display:flex;align-items:center;gap:2cqw;font:600 19cqw/1 var(--serif)}
+.card .face svg{width:.69em;height:.69em}
+.card .family{display:flex;align-items:center;gap:2cqw;font:600 8.5cqw var(--serif);text-transform:uppercase;letter-spacing:.035em;color:#55452f}
+.card.s0 .family,.card.s0 .price{color:#6e2c10}
+.card.s1 :is(.family,.price,svg){color:#382a46}
+.card .trait{display:inline-flex;align-items:center;gap:1cqw;padding:.5cqw 2cqw;border:1px solid #7a4a2a88;border-radius:3cqw;background:#ffffff88;font:700 6.5cqw/1 var(--sans);text-transform:none}
+.card .power .nw{white-space:nowrap}
+.card .power .cardicon{display:inline-block;width:.6em;height:.84em;margin:0 .08em;vertical-align:-.1em;border-radius:.12em;background:repeating-linear-gradient(45deg,#2f5a4a 0 .1em,#3f7a62 .1em .2em);border:.07em solid #1f3a30;box-shadow:0 .04em .08em #0004}
+.card .trait i{display:inline-block;width:3.6cqw;height:5cqw;border-radius:.8cqw;background:repeating-linear-gradient(45deg,#2f5a4a 0 1cqw,#3f7a62 1cqw 2cqw);border:.5cqw solid #1f3a30}
+.card .art{grid-row:1/3;grid-column:2;width:30cqw;height:30cqw;object-fit:contain;image-rendering:auto}
+.card .power{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;margin:2cqw 7cqw 0;padding-top:3cqw;border-top:1px solid #0000002a;font:500 8cqw/1.24 var(--serif);overflow:hidden}
+.card .rule{display:block}
+.card.s3 .power,.card.s2 .power{align-items:center;text-align:center}
+.card .power svg{width:.95em;height:.95em;vertical-align:-.12em;margin:0 .05em}
+.card .power .max{display:block;font-style:italic;font-size:.78em;opacity:.85}
+.card .combo{font:700 15cqw/1.1 var(--serif)}
+.card .pts{font:700 11cqw/1.2 var(--serif)}
+.card .price{margin:2cqw 7cqw 6cqw;font:600 6.6cqw/1.2 var(--sans);color:#66502f}
+.card .corner{position:absolute;right:6cqw;bottom:5cqw;display:flex;align-items:center;gap:1cqw;rotate:180deg;font:600 9cqw/1 var(--serif)}
+.card .corner svg{width:.8em;height:.8em}
+.suit-0{color:#b8401a}.suit-1{color:#382a46}.suit-2{color:#3e5a2e}.suit-3{color:#8a5a14}
+/* editable bits */
+[contenteditable]{outline:none;border-radius:2cqw;cursor:text;transition:background .15s,box-shadow .15s}
+#deck [contenteditable]:hover{background:#ffffff55;box-shadow:0 0 0 1cqw #ffffff55}
+#deck [contenteditable]:focus{background:#fffbe8;box-shadow:0 0 0 1cqw #ffd56b;color:#2e2317}
+.card .rule[contenteditable]:focus{white-space:pre-wrap;font-family:var(--sans);font-size:7.6cqw;justify-content:flex-start;text-align:left;align-items:stretch}
+/* ── printing: real-size cards, 9 to a page, abutting so one cut separates two ── */
+#print{display:none}
+@media print{
+  html,body{background:#fff}
+  .bar,.help,main{display:none!important}
+  #print{display:block}
+  .sheet{display:flex;align-items:center;justify-content:center;break-after:page;page-break-after:always}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+  .sheet .cards{display:grid;grid-template-columns:repeat(3,63.5mm);grid-auto-rows:88.9mm}
+  .sheet .cardbox{width:63.5mm;border-radius:0!important;box-shadow:none!important}
+  .sheet .card{border-radius:0;box-shadow:none}
+  .bordered .sheet .card{border-radius:8cqw;box-shadow:inset 0 0 0 .7cqw var(--edge)}
+  .sheet.cutlines .cards{outline:.2mm solid #999}
+  .sheet .cardbox{position:relative}
+  .sheet.cutlines .cardbox::after{content:"";position:absolute;inset:0;border:.15mm solid #9a9a9a;pointer-events:none;z-index:3}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="symbol-0" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M17 1c3 7-1 9 3 13 1-3 3-4 4-7 1 4 5 8 4 14-1 6-5 9-12 9S4 26 4 20c0-5 4-9 5-13 0 4 1 6 3 7 2-4 0-7 5-13Zm-1 16c1 4-3 5-3 8 0 2 1 3 3 3 3 0 4-2 4-4 0-3-2-4-4-7Z"/></symbol><symbol id="symbol-1" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M2 26 8 12l7-8 8 4 7 18H2Z"/><path d="m8 26 3-12 5-4 5 5 3 11"/></g><path fill="currentColor" d="M13 26v-7l3-4 3 5v6z"/></symbol><symbol id="symbol-2" viewBox="0 0 32 32"><g transform="rotate(32 16 16)"><path fill="currentColor" d="m16 1 4 7-2 12h-4L12 8zM8 19l8 2 8-2v4l-6 1v5l2 1-4 2-4-2 2-1v-5l-6-1z"/><path fill="none" stroke="#fff4da" stroke-width="1.1" d="M16 5v12"/></g></symbol><symbol id="symbol-3" viewBox="0 0 32 32"><g fill="currentColor"><path d="M3 15v-4a7 7 0 0 1 7-7h12a7 7 0 0 1 7 7v4H3ZM3 17h10v4h6v-4h10v10H3z"/><path d="M15 14h2v5h-2z"/></g><g stroke="#fff4da" stroke-width="1.5" fill="none"><path d="M8 14v-3q0-3 2-5M24 14v-3q0-3-2-5M8 19v6m16-6v6"/></g></symbol></defs></svg>
+<div class="bar">
+  <h1>Deck Maker</h1>
+  <button id="back" title="Back to the game">← Game</button>
+  <span class="grow"></span>
+  <span class="status" id="status"></span>
+  <label class="field">Paper <select id="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label>
+  <label class="field"><input type="checkbox" id="border" checked> White border</label>
+  <label class="field"><input type="checkbox" id="cuts" checked> Cut lines</label>
+  <button id="save" title="Download your edited deck as a file">Save deck file</button>
+  <label class="btn" title="Load a deck file you saved">Load deck file<input type="file" id="load" accept=".json,application/json" hidden></label>
+  <button id="resetAll">Reset all</button>
+  <button id="pdf" class="primary">Export PDF</button>
+</div>
+<p class="help">Click any part of a card to edit it: rank, suit name, rules text, Quest ranks and points, or Enshrine cost. Edits save in this browser as you type. Suit names in the rules text turn into suit icons, as in the game. <b>Export PDF</b> lays the deck out at poker size (63.5 × 88.9 mm), 9 cards to a page; in the print window, choose <kbd>Save as PDF</kbd>, and turn on background graphics if your browser asks.</p>
+<main id="deck"></main>
+<div id="print" aria-hidden="true"></div>
+<script>
+"use strict";
+const DEFAULT=[{"rank": "A", "suit": 0, "title": "Hearth", "text": "After the deal, add up to 2 extra cards from the top of the deck to your Tribute. Your rival gets dealt that many extra cards.", "combo": "", "points": "", "price": 1, "extra": true}, {"rank": "2", "suit": 0, "title": "Hearth", "text": "After the prophecy is revealed, you may swap it with a stashed card.", "combo": "", "points": "", "price": 1, "extra": true}, {"rank": "3", "suit": 0, "title": "Hearth", "text": "Once per tale, return a hand card to the bottom of the deck to play the top card of the deck instead.", "combo": "", "points": "", "price": 1, "extra": true}, {"rank": "4", "suit": 0, "title": "Hearth", "text": "You may get dealt two extra cards. If you do, your rival also gets dealt two.", "combo": "", "points": "", "price": 1, "extra": true}, {"rank": "5", "suit": 0, "title": "Hearth", "text": "After the prophecy, you may exchange your hand for up to 5 stashed cards.", "combo": "", "points": "", "price": 1, "extra": true}, {"rank": "6", "suit": 0, "title": "Hearth", "text": "Before the prophecy, reveal a hand card. Suit match: draw one card. Rank match: draw two cards.", "combo": "", "points": "", "price": 1, "extra": true}, {"rank": "7", "suit": 0, "title": "Hearth", "text": "Get dealt two extra cards. Discard each unless you have a color match in your stash.", "combo": "", "points": "", "price": 1, "extra": true}, {"rank": "8", "suit": 0, "title": "Hearth", "text": "Once per tale, change a card’s boasting value by ±1.", "combo": "", "points": "", "price": 1, "extra": true}, {"rank": "9", "suit": 0, "title": "Hearth", "text": "After the prophecy, you may exchange 2 hand cards with your rival.", "combo": "", "points": "", "price": 1, "extra": true}, {"rank": "10", "suit": 0, "title": "Hearth", "text": "Once per tale, change a card’s boasting value by ±2.", "combo": "", "points": "", "price": 1, "extra": true}, {"rank": "J", "suit": 0, "title": "Hearth", "text": "After the prophecy, reveal another prophecy and choose which one to keep.", "combo": "", "points": "", "price": 1, "extra": true}, {"rank": "Q", "suit": 0, "title": "Hearth", "text": "Get dealt an extra card.", "combo": "", "points": "", "price": 1, "extra": true}, {"rank": "K", "suit": 0, "title": "Hearth", "text": "After the deal, name a stashed rank. Take your rival’s hand cards of that rank. They get dealt replacements.", "combo": "", "points": "", "price": 1, "extra": true}, {"rank": "A", "suit": 1, "title": "Abyss", "text": "Whenever you boast a run, you may return an enshrined Hearth to your hand. If you do, enshrine the top Hearth of the deck.", "combo": "", "points": "", "price": 2, "extra": true}, {"rank": "2", "suit": 1, "title": "Abyss", "text": "Whenever you boast a card matching the prophecy’s rank, stash the top card of the deck.", "combo": "", "points": "", "price": 2, "extra": true}, {"rank": "3", "suit": 1, "title": "Abyss", "text": "Whenever you enshrine a card, you may enshrine the prophecy and reveal a new one.", "combo": "", "points": "", "price": 2, "extra": true}, {"rank": "4", "suit": 1, "title": "Abyss", "text": "Whenever you enshrine a Hearth or this card, you may draw three cards.", "combo": "", "points": "", "price": 2, "extra": true}, {"rank": "5", "suit": 1, "title": "Abyss", "text": "Whenever you boast fifteen, you may return an enshrined Boon to your hand. If you do, enshrine the top Boon of the deck.", "combo": "", "points": "", "price": 2, "extra": true}, {"rank": "6", "suit": 1, "title": "Abyss", "text": "Whenever you stash an Abyss, draw a card.", "combo": "", "points": "", "price": 2, "extra": true}, {"rank": "7", "suit": 1, "title": "Abyss", "text": "Once per tale, when you boast a card matching the prophecy’s color, stash the top card of the deck.", "combo": "", "points": "", "price": 2, "extra": true}, {"rank": "8", "suit": 1, "title": "Abyss", "text": "Whenever you enshrine a card, gain 3💎.", "combo": "", "points": "", "price": 2, "extra": true}, {"rank": "9", "suit": 1, "title": "Abyss", "text": "Whenever you boast a pair or larger set, you may return an enshrined Quest to your hand. If you do, enshrine the top Quest of the deck.", "combo": "", "points": "", "price": 2, "extra": true}, {"rank": "10", "suit": 1, "title": "Abyss", "text": "Whenever you stash a Hearth, draw a card.", "combo": "", "points": "", "price": 2, "extra": true}, {"rank": "J", "suit": 1, "title": "Abyss", "text": "Whenever you stash a Boon, draw a card.", "combo": "", "points": "", "price": 2, "extra": true}, {"rank": "Q", "suit": 1, "title": "Abyss", "text": "Whenever you stash a Quest, draw a card.", "combo": "", "points": "", "price": 2, "extra": true}, {"rank": "K", "suit": 1, "title": "Abyss", "text": "Whenever you enshrine a Boon, you may score your next Tribute twice.", "combo": "", "points": "", "price": 2, "extra": true}, {"rank": "A", "suit": 2, "title": "Quest", "text": "", "combo": "2 · 4 · 6", "points": 8, "price": 0, "extra": false}, {"rank": "2", "suit": 2, "title": "Quest", "text": "", "combo": "3 · 5 · 7", "points": 8, "price": 0, "extra": false}, {"rank": "3", "suit": 2, "title": "Quest", "text": "", "combo": "A · Q", "points": 6, "price": 0, "extra": false}, {"rank": "4", "suit": 2, "title": "Quest", "text": "", "combo": "Q · 5", "points": 4, "price": 0, "extra": false}, {"rank": "5", "suit": 2, "title": "Quest", "text": "", "combo": "K · 5", "points": 4, "price": 0, "extra": false}, {"rank": "6", "suit": 2, "title": "Quest", "text": "", "combo": "J · 5", "points": 4, "price": 0, "extra": false}, {"rank": "7", "suit": 2, "title": "Quest", "text": "", "combo": "A · K", "points": 4, "price": 0, "extra": false}, {"rank": "8", "suit": 2, "title": "Quest", "text": "", "combo": "J · Q", "points": 4, "price": 0, "extra": false}, {"rank": "9", "suit": 2, "title": "Quest", "text": "", "combo": "8 · 5", "points": 4, "price": 0, "extra": false}, {"rank": "10", "suit": 2, "title": "Quest", "text": "", "combo": "K · Q", "points": 4, "price": 0, "extra": false}, {"rank": "J", "suit": 2, "title": "Quest", "text": "", "combo": "A · J", "points": 4, "price": 0, "extra": false}, {"rank": "Q", "suit": 2, "title": "Quest", "text": "", "combo": "K · J", "points": 4, "price": 0, "extra": false}, {"rank": "K", "suit": 2, "title": "Quest", "text": "", "combo": "A · 5", "points": 4, "price": 0, "extra": false}, {"rank": "A", "suit": 3, "title": "Boon", "text": "10💎 per enshrined card (max 25💎)", "combo": "", "points": "", "price": 2, "extra": false}, {"rank": "2", "suit": 3, "title": "Boon", "text": "10💎 per stashed card (max 25💎)", "combo": "", "points": "", "price": 2, "extra": false}, {"rank": "3", "suit": 3, "title": "Boon", "text": "10💎 per stashed pair (max 25💎)", "combo": "", "points": "", "price": 2, "extra": false}, {"rank": "4", "suit": 3, "title": "Boon", "text": "10💎 per stashed Hearth (max 25💎)", "combo": "", "points": "", "price": 2, "extra": false}, {"rank": "5", "suit": 3, "title": "Boon", "text": "10💎 per enshrined Quest (max 25💎)", "combo": "", "points": "", "price": 2, "extra": false}, {"rank": "6", "suit": 3, "title": "Boon", "text": "10💎 per stashed Abyss (max 25💎)", "combo": "", "points": "", "price": 2, "extra": false}, {"rank": "7", "suit": 3, "title": "Boon", "text": "10💎 per stashed Quest (max 25💎)", "combo": "", "points": "", "price": 2, "extra": false}, {"rank": "8", "suit": 3, "title": "Boon", "text": "10💎 per stashed Hearth (max 25💎)", "combo": "", "points": "", "price": 2, "extra": false}, {"rank": "9", "suit": 3, "title": "Boon", "text": "10💎 per stashed fifteen (max 25💎)", "combo": "", "points": "", "price": 2, "extra": false}, {"rank": "10", "suit": 3, "title": "Boon", "text": "10💎 per stashed odd number card (A is odd, JQK are not numbers; max 25💎)", "combo": "", "points": "", "price": 2, "extra": false}, {"rank": "J", "suit": 3, "title": "Boon", "text": "10💎 per stashed even number card (A is odd, JQK are not numbers; max 25💎)", "combo": "", "points": "", "price": 2, "extra": false}, {"rank": "Q", "suit": 3, "title": "Boon", "text": "10💎 per stashed run (max 25💎)", "combo": "", "points": "", "price": 2, "extra": false}, {"rank": "K", "suit": 3, "title": "Boon", "text": "10💎 per enshrined Abyss (max 25💎)", "combo": "", "points": "", "price": 2, "extra": false}];
+const ART=["art/hearth.png", "art/abyss.png", "art/quest.png", "art/boon.png"];
+const GAME_URL="index.html";
+const SUITS=["Hearth","Abyss","Quest","Boon"],ORDER=[2,0,1,3];
+const KEY="monomyth-deck-edits-v1";
+let edits=JSON.parse(localStorage.getItem(KEY)||"{}");
+const card=i=>({...DEFAULT[i],...(edits[i]||{})});
+const ns="http://www.w3.org/2000/svg";
+function icon(s){const svg=document.createElementNS(ns,"svg"),use=document.createElementNS(ns,"use");svg.setAttribute("viewBox","0 0 32 32");svg.setAttribute("class","suit-"+s);use.setAttribute("href","#symbol-"+s);svg.append(use);return svg}
+const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x};
+// rules text as on the game's cards: each suit name (with its "a"/"an") becomes its icon; a Boon's "(max …)" gets its own line
+function richText(box,text){
+  box.replaceChildren();let at=0;
+  const back=()=>{const k=el("i","cardicon");k.title="card";return k};
+  const N={a:1,an:1,one:1,two:2,three:3};
+  // suit names → icons; "(… max …)" on its own line; and only cards that are drawn become card backs (dealt cards keep the word)
+  for(const m of text.matchAll(/\b(?:an? )?(Hearth|Abyss|Quest|Boon)s?\b|\s*(\([^)]*\bmax [^)]*\))|\b([Dd]raws?)(?: (an extra|one extra|two extra|that many extra|that many|a|one|two|three))?(?: (cards?|replacements)\b)?((?:[’']s)?[.,;:!?)]*)/g)){
+    // a draw/deal with nothing countable after it ("draw" alone) stays words
+    if(m[3]&&!m[5]&&!(m[4]&&N[m[4]]))continue;
+    box.append(text.slice(at,m.index));at=m.index+m[0].length;
+    if(m[1])box.append(icon(SUITS.indexOf(m[1])));
+    else if(m[2])box.append(el("span","max",m[2]));
+    else{
+      const q=m[4]||"",w=el("span","nw");
+      if(m[5]==="replacements"){box.append(m[3]+" ");w.append(back()," replacements");}
+      else if(q.startsWith("that many")){box.append(m[3]+" "+q+" ");w.append(back())}
+      else{const n=N[q.split(" ")[0]]||1,extra=/extra/.test(q);box.append(m[3]+(extra?(n===1?" an extra ":" "+q.split(" ")[0]+" extra "):" "));for(let k=0;k<n;k++)w.append(back())}
+      w.append(m[6]||"");box.append(w);
+    }
+  }
+  box.append(text.slice(at));
+}
+// an editable piece: shows `show`, edits as plain text, saves to the card's field
+function editable(tag,cls,i,field,show){
+  const x=el(tag,cls);x.contentEditable="plaintext-only";if(x.contentEditable!=="plaintext-only")x.contentEditable="true";
+  x.spellcheck=field==="text";x.dataset.field=field;
+  const paint=()=>{const v=String(card(i)[field]);show?show(x,v):x.textContent=v};
+  x.addEventListener("focus",()=>{x.textContent=String(card(i)[field])});
+  x.addEventListener("input",()=>set(i,field,x.innerText.replace(/\n+$/,"")));
+  x.addEventListener("blur",()=>{paint();refresh(i)});
+  x.addEventListener("keydown",e=>{if(e.key==="Enter"&&(field!=="text"||e.metaKey||e.ctrlKey)){e.preventDefault();x.blur()}if(e.key==="Escape"){x.blur()}});
+  paint();return x;
+}
+function set(i,field,v){
+  const def=String(DEFAULT[i][field]);
+  if(v===def){if(edits[i]){delete edits[i][field];if(!Object.keys(edits[i]).length)delete edits[i]}}
+  else (edits[i]??={})[field]=v;
+  localStorage.setItem(KEY,JSON.stringify(edits));status();
+}
+function build(i,live){
+  const c=card(i),s=c.suit,box=el("article","card s"+s);
+  const head=el("div","head"),face=el("div","face"),fam=el("div","family");
+  if(live){face.append(editable("span","rank",i,"rank"),icon(s));fam.append(editable("span","title",i,"title"))}
+  else{face.append(c.rank,icon(s));fam.append(c.title)}
+  if(c.extra){const t=el("span","trait","+");t.append(el("i"));t.title="While enshrined, you are dealt a card each tale.";fam.append(t)}
+  const art=el("img","art");art.src=ART[s];art.alt="";
+  head.append(face,fam,art);
+  let power;
+  if(s===2){
+    power=el("div","power");
+    if(live){const pts=el("div","pts");pts.append(editable("span","",i,"points"),"💎");power.append(editable("div","combo",i,"combo"),pts)}
+    else power.append(el("div","combo",c.combo),el("div","pts",c.points+"💎"));
+  }else{power=el("div","power");const t=live?editable("div","rule",i,"text",richText):el("div","rule");if(!live)richText(t,c.text);power.append(t)}
+  if(fitSize[i])power.style.fontSize=fitSize[i]+"cqw";
+  const price=el("div","price");price.append("Enshrine · ",live?editable("span","",i,"price"):String(c.price));
+  const corner=el("div","corner");corner.append(c.rank,icon(s));
+  box.append(head,power,price,corner);
+  const wrap=el("div","cardbox");wrap.append(box);return wrap;
+}
+// long rules shrink to fit their card (remembered, so the printed card matches)
+const fitSize={};
+function fit(i,wrap){
+  const p=wrap.querySelector(".power");if(!p)return;p.style.fontSize="";let size=8;
+  while(p.scrollHeight>p.clientHeight+1&&size>4.6){size-=.2;p.style.fontSize=size+"cqw"}
+  fitSize[i]=size<8?+size.toFixed(1):0;
+}
+function slot(i){
+  const wrap=el("div","slot");wrap.dataset.i=i;
+  wrap.append(build(i,true));
+  const tools=el("div","tools"),note=el("span",""),reset=el("button","reset","Reset");
+  reset.onclick=()=>{delete edits[i];localStorage.setItem(KEY,JSON.stringify(edits));wrap.replaceWith(slot(i));status()};
+  tools.append(note,reset);wrap.append(tools);paintTools(wrap,i);requestAnimationFrame(()=>fit(i,wrap));return wrap;
+}
+function paintTools(wrap,i){const on=!!edits[i];const t=wrap.querySelector(".tools");t.firstChild.textContent=on?"● Edited":"";t.firstChild.className=on?"edited":"";t.lastChild.hidden=!on}
+// after an edit, redraw the corner index (it repeats the rank) and the card's tools
+function refresh(i){const wrap=document.querySelector('.slot[data-i="'+i+'"]');if(!wrap)return;fit(i,wrap);const c=card(i),corner=wrap.querySelector(".corner");corner.replaceChildren(c.rank,icon(c.suit));paintTools(wrap,i)}
+function status(){const n=Object.keys(edits).length;document.getElementById("status").innerHTML=n?"<b>"+n+"</b> card"+(n===1?"":"s")+" edited":"All cards as in the game";document.querySelectorAll(".slot").forEach(w=>paintTools(w,+w.dataset.i))}
+function render(){
+  const main=document.getElementById("deck");main.replaceChildren();
+  for(const s of ORDER){
+    const head=el("h2","suit-head");head.append(icon(s),SUITS[s],el("small","","13 cards"));
+    const grid=el("div","grid");for(let r=0;r<13;r++)grid.append(slot(s*13+r));
+    main.append(head,grid);
+  }
+  status();
+}
+// the print layout: pages of 9, in suit order
+function printSheets(){
+  const out=document.getElementById("print");out.replaceChildren();
+  const all=ORDER.flatMap(s=>Array.from({length:13},(_,r)=>s*13+r)),cuts=document.getElementById("cuts").checked;
+  for(let k=0;k<all.length;k+=9){const sheet=el("section","sheet"+(cuts?" cutlines":"")),cards=el("div","cards");all.slice(k,k+9).forEach(i=>cards.append(build(i,false)));sheet.append(cards);out.append(sheet)}
+  const paper=document.getElementById("paper").value,size=paper==="a4"?["210mm","297mm"]:["8.5in","11in"];
+  document.getElementById("pageSize")?.remove();
+  const st=el("style");st.id="pageSize";st.textContent="@page{size:"+(paper==="a4"?"A4":"letter")+";margin:0}@media print{.sheet{width:"+size[0]+";height:"+size[1]+"}}";document.head.append(st);
+}
+document.getElementById("pdf").onclick=()=>{document.activeElement?.blur();printSheets();setTimeout(()=>print(),50)};
+window.addEventListener("beforeprint",printSheets);
+document.getElementById("paper").value=localStorage.getItem(KEY+"-paper")||(/^en-US/.test(navigator.language)?"letter":"a4");
+document.getElementById("paper").onchange=e=>localStorage.setItem(KEY+"-paper",e.target.value);
+document.getElementById("resetAll").onclick=()=>{if(!Object.keys(edits).length||confirm("Undo every edit and restore the deck as it is in the game?")){edits={};localStorage.setItem(KEY,"{}");render()}};
+document.getElementById("save").onclick=()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({monomythDeck:1,cards:DEFAULT.map((_,i)=>card(i))},null,1)],{type:"application/json"}));a.download="monomyth-deck.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+document.getElementById("load").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;e.target.value="";
+  try{const data=JSON.parse(await f.text()),cards=data.cards||data;if(!Array.isArray(cards)||cards.length!==52)throw Error("expected 52 cards");
+    edits={};cards.forEach((c,i)=>{for(const k of ["rank","title","text","combo","points","price"])if(c[k]!=null&&String(c[k])!==String(DEFAULT[i][k]))(edits[i]??={})[k]=String(c[k])});
+    localStorage.setItem(KEY,JSON.stringify(edits));render()}
+  catch(err){alert("That file isn’t a Monomyth deck file ("+err.message+").")}
+};
+// the white border, remembered; on screen and in print (fit is re-measured, since the card face is a little smaller)
+const borderBox=document.getElementById("border");
+function applyBorder(){document.body.classList.toggle("bordered",borderBox.checked);localStorage.setItem(KEY+"-border",borderBox.checked?"1":"0");document.querySelectorAll(".slot").forEach(w=>fit(+w.dataset.i,w))}
+borderBox.checked=localStorage.getItem(KEY+"-border")!=="0";borderBox.onchange=applyBorder;document.body.classList.toggle("bordered",borderBox.checked);
+document.getElementById("back").onclick=()=>{location.href=GAME_URL};
+render();
+</script>
+</body>
+</html>

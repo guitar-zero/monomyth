@@ -17,45 +17,61 @@ const boonRules = ["enshrined card","stashed card","stashed pair","stashed Heart
 const hearthRules = [
 "After the deal, add up to 2 extra cards to the Tribute. Your rival gets dealt that many extra cards.",
 "After the prophecy is revealed, you may swap it with a stashed card.",
-"Once per tale, return a hand card to the bottom of the deck to play the top card instead.",
-"You may get dealt two extra cards. Your rival also gets dealt two.",
+"Once per tale, return a hand card to the bottom of the deck to play the top card of the deck instead.",
+"You may get dealt two extra cards. If you do, your rival also gets dealt two.",
 "After the prophecy, you may exchange your hand for up to 5 stashed cards.",
-"Before the cut, predict with a hand card. Suit match: draw one card. Rank match: draw two cards.",
-"Get dealt one extra card. Keep it only if its suit is in your stash.",
-"Once per tale, change a card’s pegging value by ±1.",
+"Before the prophecy, reveal a hand card. Suit match: draw one card. Rank match: draw two cards.",
+"Get dealt an extra card. Keep it only if its suit is in your stash.",
+"Once per tale, change a card’s boasting value by ±1.",
 "After the prophecy, you may exchange 2 hand cards with your rival.",
-"Once per tale, change a card’s pegging value by ±2.",
-"After the cut, reveal another prophecy and choose which one to keep.",
-"Get dealt one extra card, and contribute one extra card to the Tribute.",
+"Once per tale, change a card’s boasting value by ±2.",
+"After the prophecy, reveal another prophecy and choose which one to keep.",
+"Get dealt an extra card, and contribute a card to the Tribute.",
 "After the deal, name a stashed rank. Take your rival’s hand cards of that rank. They get dealt replacements."
 ];
 const abyssRules = [
-"Peg a run to earn an exchange. On your next 31 this round (including this play), you may discard a hand card to swap an enshrined Hearth for the next Hearth from the top of the deck.",
-"Peg a card matching the prophecy’s rank to reserve the top card for your stash at the Toast.",
+"Boast a run to earn an exchange. On your next 31 this round (including this play), you may discard a hand card to swap an enshrined Hearth for the next Hearth from the top of the deck.",
+"Boast a card matching the prophecy’s rank to reserve the top card of the deck for your stash at the Toast.",
 "Whenever you enshrine a Boon, you may enshrine the prophecy and reveal a new one.",
 "Whenever you enshrine a Hearth, you may draw three cards.",
-"Peg fifteen to earn an exchange. On your next 31 this round, you may discard a hand card to swap an enshrined Boon for the next Boon from the top of the deck.",
+"Boast fifteen to earn an exchange. On your next 31 this round, you may discard a hand card to swap an enshrined Boon for the next Boon from the top of the deck.",
 "Whenever you stash an Abyss, draw a card.",
 "Whenever you enshrine an Abyss, reserve the top 4 cards of the deck for your stash at the Toast.",
-"Whenever you peg 31, you may discard 1 hand card and return an enshrined Abyss to your hand. If you do, enshrine the top Abyss of the deck.",
-"Peg a pair or larger set to earn an exchange. On your next 31 this round (including this play), you may discard a hand card to swap an enshrined Quest for the next Quest from the top of the deck.",
+"Whenever you boast 31, you may discard 1 hand card and return an enshrined Abyss to your hand. If you do, enshrine the top Abyss of the deck.",
+"Boast a pair or larger set to earn an exchange. On your next 31 this round (including this play), you may discard a hand card to swap an enshrined Quest for the next Quest from the top of the deck.",
 "Whenever you stash a Hearth, draw a card.",
-"Whenever you stash a Boon, draw one extra card.",
+"Whenever you stash a Boon, draw a card.",
 "Whenever you stash a Quest, draw a card.",
 "Whenever you enshrine a Quest, you may take your stash into hand, skip your next draw, and reserve the top 3 cards of the deck for the Toast."
 ];
 // fairy-race rules: these Abyss exchanges happen as soon as you peg the combo
 const raceAbyssRules = {
-  0:"Whenever you peg a run, you may discard 1 hand card and return an enshrined Hearth to your hand. If you do, enshrine the top Hearth of the deck.",
-  4:"Whenever you peg fifteen, you may discard 1 hand card and return an enshrined Boon to your hand. If you do, enshrine the top Boon of the deck.",
-  8:"Whenever you peg a pair or larger set, you may discard 1 hand card and return an enshrined Quest to your hand. If you do, enshrine the top Quest of the deck."
+  0:"Whenever you boast a run, you may discard 1 hand card and return an enshrined Hearth to your hand. If you do, enshrine the top Hearth of the deck.",
+  4:"Whenever you boast fifteen, you may discard 1 hand card and return an enshrined Boon to your hand. If you do, enshrine the top Boon of the deck.",
+  8:"Whenever you boast a pair or larger set, you may discard 1 hand card and return an enshrined Quest to your hand. If you do, enshrine the top Quest of the deck."
 };
+// (new games) the Abyss as revised: exchanges cost no discard, the 2 and 7 stash on a boast, the 3 and K trigger on any enshrine
+function abyssV2Rule(i){
+  if(i===1)return "Whenever you boast a card matching the prophecy’s rank, stash the top card of the deck.";
+  if(i===6)return (S.sevenOnce?"Once per tale, when":"Whenever")+" you boast a card matching the prophecy’s color, stash the top card of the deck.";
+  if(i===7)return "Whenever you enshrine a card, gain 3💎.";
+  if(i===12)return "Whenever you enshrine a Boon, you may score your next Tribute twice.";
+  let t=i===3&&S.abyssSelf?"Whenever you enshrine a Hearth or this card, you may draw three cards.":S.fairyRace&&raceAbyssRules[i]||abyssRules[i];
+  if(i===2||i===12)t=t.replace(/enshrine an? (Hearth|Abyss|Quest|Boon)\b/,"enshrine a card");
+  if(i===12)t=t.replace("reserve the top 3 cards of the deck for the Toast","draw three cards");
+  return t.replace("you may discard 1 hand card and return","you may return");
+}
 function rule(c){
   let i=c%13;
   switch(suit(c)){
-    case 0:return i===11&&S.queenDraw?"Get dealt one extra card.":i===0&&S.fairyRace?"After the deal, add up to 2 extra cards from the top of the deck to the Tribute. Your rival gets dealt that many extra cards.":hearthRules[i];case 1:return i===3&&S.abyssSelf?"Whenever you enshrine a Hearth or this card, you may draw three cards.":S.fairyRace&&raceAbyssRules[i]||abyssRules[i];
+    case 0:return i===6&&S.sevenColor?"Get dealt two extra cards. Discard each unless you have a color match in your stash.":i===11&&S.queenDraw?"Get dealt an extra card.":i===0&&S.fairyRace?"After the deal, add up to 2 extra cards from the top of the deck to "+(S.ownTributeAce?"your":"the")+" Tribute. Your rival gets dealt that many extra cards.":hearthRules[i];case 1:if(S.abyssV2)return abyssV2Rule(i);return i===3&&S.abyssSelf?"Whenever you enshrine a Hearth or this card, you may draw three cards.":S.fairyRace&&raceAbyssRules[i]||abyssRules[i];
     case 2:return questPairs[i].map(n=>ranks[n-1]).join(" + ")+" scores "+questAward(c)+"💎 during the tale and Toast.";
-    default:return boonRate+"💎 per "+boonRules[i]+(S.boonCap?" (max "+boonCap+"💎)":""); // (Boons pay at game end)
+    default:{
+      // (new games) the 10 and J of Boon count odd and even number cards in your stash
+      const parity=S.parityBoons&&(i===9||i===10),what=parity?"stashed "+(i===9?"odd":"even")+" number card":boonRules[i];
+      const notes=[parity&&"A is odd, JQK are not numbers",S.boonCap&&"max "+boonCap+"💎"].filter(Boolean);
+      return boonRate+"💎 per "+what+(notes.length?" ("+notes.join("; ")+")":""); // (Boons pay at game end)
+    }
   }
 }
 function groups(cards, prophecy, crib=false, story=[]){
@@ -111,7 +127,9 @@ function boonValue(c,p){
     case 3:return stash.reduce((n,c,i)=>n+stash.slice(i+1).filter(x=>rank(x)===rank(c)).length,0);
     case 4:case 8:return count(stash,0);case 5:return count(story,2);case 6:return count(stash,1);
     case 7:return count(stash,2);case 9:return groups(stash,null).filter(g=>g.label==="Fifteen").length;
-    case 10:return count(stash,3);case 11:return count(story,3);
+    // (new games) 10: stashed odd number cards (A 3 5 7 9); J: stashed even number cards (2 4 6 8 10)
+    case 10:return S.parityBoons?stash.filter(x=>rank(x)<=10&&rank(x)%2===1).length:count(stash,3);
+    case 11:return S.parityBoons?stash.filter(x=>rank(x)<=10&&rank(x)%2===0).length:count(story,3);
     case 12:return groups(stash,null).filter(g=>g.label.startsWith("Run")).length;
     case 13:return count(story,1);
   }

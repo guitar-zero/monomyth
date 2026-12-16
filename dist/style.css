@@ -1615,4 +1615,6 @@ th.winner-lander-col .winner-castle-tag{position:absolute;left:50%;top:auto;righ
   .phone .rotate-hint span{font:600 15px/1.3 var(--sans);color:#e8d6ae}
   @keyframes rotate-hint{0%,25%{rotate:0deg}55%,85%{rotate:-90deg}100%{rotate:0deg}}
 }
+/* in the phone menu the speeds read in full ("Autoplay 3×"), since they sit in a list */
+.phone .game-tools .autoplay-toggle:not(#auto1)::before{content:"Autoplay "}
 /* PHONE-END */
