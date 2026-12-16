@@ -1378,6 +1378,13 @@ body > .winner-fairy::backdrop{background:transparent;pointer-events:none}
 .card .boon-max{font-size:.7em;font-style:italic}
 .card .quest-power .quest-combo{font-size:21cqw!important}
 .card .quest-power>span{justify-self:center;font:400 18cqw/1 var(--serif)}
+/* The Deck Maker's layout: no picture; a big rank and icon at left, the suit name and its +card badge at right, all on one line */
+.card .card-header{grid-template-columns:auto minmax(0,1fr);grid-template-rows:24cqw;column-gap:1.5cqw;align-items:center;align-content:center}
+.card .face{gap:1.9cqw!important;letter-spacing:-.06em}
+.card .face .suit-icon{width:.75em;height:.75em}
+.card .family{grid-column:2;grid-row:1;justify-self:end;display:flex;align-items:center;gap:1.2cqw;white-space:nowrap;letter-spacing:0;font-size:7.8cqw!important}
+.card .suit-trait{flex:none;flex-direction:row;margin-left:0;gap:.5cqw;padding:.6cqw .9cqw;border-radius:2cqw;font-size:6.6cqw}
+.card .power{margin-top:1.5cqw;padding-top:2cqw}
 @keyframes abyss-in{from{opacity:0;translate:0 -12px;scale:.95}}
 @media (prefers-reduced-motion:reduce){.abyss-alert{animation:none}}
 
@@ -1585,6 +1592,38 @@ th.winner-lander-col .winner-castle-tag{position:absolute;left:50%;top:auto;righ
 @keyframes enshrine-pulse{0%,100%{filter:drop-shadow(0 0 2px #ffd25a80) brightness(1)}50%{filter:drop-shadow(0 0 12px #ffd25a) brightness(1.08)}}
 @keyframes enshrine-sheen{0%,20%{background-position:120% 0}70%,100%{background-position:-60% 0}}
 @media (prefers-reduced-motion:reduce){:is(#actions,.arena #actions) .act.enshrine-btn,:is(#actions,.arena #actions) .act.enshrine-btn::before{animation:none}}
+.extra-flight{z-index:46;box-shadow:0 0 12px #ffd56bcc,0 4px 10px #0008}
+/* the How to play dialog */
+dialog:has(.howto){width:min(640px,94vw);border-radius:18px;border:2px solid #d9b46a;background:radial-gradient(ellipse at 50% 0%,#fff7e3,#f6ecd4 70%);box-shadow:0 0 0 5px #f6ecd4,0 0 0 6px #d9b46a88,0 18px 50px #0007}
+.howto{display:grid;gap:12px;color:var(--ink)}
+.howto p{margin:0}
+.howto-lead{font:600 18px/1.35 var(--serif)}
+.howto-twists{list-style:none;counter-reset:twist;display:grid;gap:12px;margin:0;padding:0}
+.howto-twists li{counter-increment:twist;position:relative;padding-left:42px;font:15px/1.45 var(--sans)}
+.howto-twists li::before{content:counter(twist);position:absolute;left:0;top:1px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#634427;color:#fff3c7;font:700 15px/1 var(--cute)}
+.howto-twists strong{font:700 17px/1.3 var(--cute);color:#5a2d18}
+.howto-bonus{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:#e9d3a0;font:600 15px/1.35 var(--sans)}
+.howto-suits{display:flex;gap:6px;flex:none}.howto-suits .suit-icon{width:24px;height:24px}
+.howto-end{font:15px/1.4 var(--sans)}.howto-end b{color:#5a2d18}
+.howto-words{padding-top:10px;border-top:1px dashed #c9a565}
+.howto-words h3{margin:0 0 4px;font:700 15px/1.2 var(--cute);color:#5a2d18}
+.howto-words ul{columns:2;column-gap:28px;margin:0;padding:0 0 0 18px;font:14px/1.5 var(--sans)}
+.howto-words li{break-inside:avoid}.howto-words li::marker{content:"✦  ";color:#c08a2c;font-size:11px}
+.howto-words b{color:#5a2d18}
+/* its title: a night sky over the campfire, the name in gold, and a red ribbon */
+dialog:has(.howto) .dialoghead{position:relative;justify-content:center;margin:0 0 22px;padding:14px 48px 20px;border-radius:12px;border:2px solid #d9b46a;
+  background:radial-gradient(circle at 12% 30%,#ffe9a8 0 1.5px,transparent 2.5px),radial-gradient(circle at 24% 68%,#fff6 0 1px,transparent 2px),radial-gradient(circle at 81% 64%,#ffe9a8 0 1.5px,transparent 2.5px),radial-gradient(circle at 72% 18%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 5% 76%,#fff6 0 1px,transparent 2px),radial-gradient(ellipse 60% 90% at 50% 110%,#c8642a 0,#c8642a00 100%),linear-gradient(#1c2c4a,#2b2a4c)}
+dialog:has(.howto) #modalTitle{margin:0}
+dialog:has(.howto) #closeModal{position:absolute;right:8px;top:8px}
+.howto-sign{display:grid;justify-items:center}
+.howto-name{display:flex;align-items:center;gap:14px}
+.howto-name b{font:800 38px/1.1 var(--cute);letter-spacing:.02em;color:#ffdf85;text-shadow:0 2px 0 #8a4a14,0 4px 0 #4a220a,0 0 22px #ffb34a99}
+.howto-name .suit-icon{width:22px;height:22px;color:#f3d48b;filter:drop-shadow(0 2px 0 #0006)}
+.howto-name .howto-suits:first-child .suit-icon:first-child,.howto-name .howto-suits:last-child .suit-icon:last-child{translate:0 5px;scale:.85}
+.howto-ribbon{position:absolute;bottom:-13px;padding:5px 24px;background:#a8382c;color:#fff1d0;font:700 14px/1.2 var(--cute);letter-spacing:.04em;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%,9px 50%)}
+@media (max-width:520px){.howto-name b{font-size:28px}.howto-name .howto-suits{display:none}dialog:has(.howto) .dialoghead{padding-inline:40px}}
+/* short screens (small laptops, phones held sideways): the twists sit side by side, so nothing scrolls */
+@media (max-height:820px) and (min-width:700px){dialog:has(.howto){width:min(820px,94vw);max-height:94vh;padding:16px 20px}.howto{gap:9px}.howto-twists{grid-template-columns:1fr 1fr;gap:20px}dialog:has(.howto) .dialoghead{margin-bottom:18px;padding-block:8px 16px}}
 /* PHONE-START */
 /* ── Phones (html.phone, set in index.html). Held sideways the page is laid out 560px tall and scaled to fit;
       held upright, a card asks for sideways. ── */

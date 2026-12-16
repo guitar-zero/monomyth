@@ -150,7 +150,8 @@ function payStash(i,price,why){
 // (display) the price on a stash button: past your 💎, the rest is shown going to your rival
 function priceTag(i,price){if(!price)return " · free";const own=S.debtToRival?Math.min(price,Math.max(0,S.p[i].score)):price,debt=price-own;return (own?" · −"+own:"")+(debt?" · "+(i?"you":"rival")+" +"+debt:"")}
 function stashCost(c,g){return S.round>=S.enshrineStashFromRound?inscriptionPrice(c):g.pts}
-function inscriptionPrice(c){return S.round<S.pricesFromRound?1:(S.fairyRace?racePrices:S.round>=S.cheapPricesFromRound?cheapPrices:inscriptionPrices)[suit(c)]}
+// (before the first tale is dealt, cards show the first tale's prices)
+function inscriptionPrice(c){const round=Math.max(1,S.round);return round<S.pricesFromRound?1:(S.fairyRace?racePrices:round>=S.cheapPricesFromRound?cheapPrices:inscriptionPrices)[suit(c)]}
 function canAddToShrine(i,c){
   const s=suit(c);
   // a shrine holds one card of each suit, one Boon included (games saved before keep any number of Boons until this move)
@@ -168,10 +169,12 @@ function enshrineShortfall(i,stash){
   return cardName(cheapest)+" is your cheapest card to enshrine. It costs "+price+" other stash "+(price===1?"card":"cards")+". You need "+missing+" more.";
 }
 function pull(){if(!S.deck.length)S.deck=shuffled(S.discard.splice(0));return S.deck.pop()}
-function draw(i,n){
+// src: the myth card that caused the draw ({who,c}); the cards visit it on their way (see "draw" in arena.js)
+function draw(i,n,src=null){
   const p=S.p[i];if(p.skip){p.skip=false;say(you(i)+" skipped a draw.");return}
   const dest=S.phase==="Toast"?p.carry:p.hand;
-  for(let j=0;j<n;j++){const c=pull();if(c!=null){dest.push(c);arenaEvent(i,"draw","",{c,index:j})}}
+  const cards=[];for(let j=0;j<n;j++){const c=pull();if(c!=null){dest.push(c);cards.push(c)}}
+  if(cards.length)return arenaEvent(i,"draw","",{cards,src,later:dest===p.carry});
 }
 // what all of a player's enshrined Boons would pay at the end, for a given stash and shrine
 function boonPay(i,stash,story){const p={...S.p[i],stash,story},rate=boonPlan()?boonRate:S.boonPayout;return story.filter(x=>suit(x)===3).reduce((n,b)=>n+(boonPlan()?boonAward(b,p):rate*boonValue(b,p)),0)}
@@ -276,7 +279,7 @@ function gainStash(i,c){
   const trigger=[22,18,24,23][suit(c)];
   if(uses(i,trigger)){
     const before=S.p[i].carry.length;
-    draw(i,1);
+    draw(i,1,{who:i,c:trigger});
     if(S.p[i].carry.length>before)say(you(i)+" earned an extra card for the next tale.");
   }
 }
@@ -303,7 +306,7 @@ async function enshrine(i,c,seen=new Set()){
   if(!S.shrineLastTale&&S.shrineEnd!=null){await shown;await arenaEvent(i,"shrine-complete","");throw decided}
   // An individual trigger resolves once within a single chain of enshrinements.
   // (new games) the 4 of Abyss also triggers on its own enshrinement
-  if(c===16&&S.abyssSelf&&!seen.has(16)){seen.add(16);fired(i,16);if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered."))draw(i,3)}
+  if(c===16&&S.abyssSelf&&!seen.has(16)){seen.add(16);fired(i,16);if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered."))await draw(i,3,{who:i,c:16})}
   // (new games) the 3 and K of Abyss trigger on any enshrine; the 7 of Abyss no longer triggers here at all
   // (new games) the 8 of Abyss pays 3💎 for every card you enshrine, itself included
   if(S.abyssV2&&has(i,20)){fired(i,20);score(i,3,"8 of Abyss","Enshrine bonus")}
@@ -311,13 +314,13 @@ async function enshrine(i,c,seen=new Set()){
   for(const trig of trigs){
   if(!has(i,trig)||seen.has(trig))continue;
   seen.add(trig);fired(i,trig);
-  if(trig===16){if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered."))draw(i,3)}
+  if(trig===16){if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered."))await draw(i,3,{who:i,c:16})}
   if(trig===19){if(await yes(i,"Reserve four cards?","Your 7 of Abyss sends them to your stash at the Toast."))reserve(i,4)}
   // (new games) the K of Abyss, on enshrining a Boon: your next Tribute scores twice
   if(trig===25 && S.abyssV2 && await yes(i,"Score your next Tribute twice?","Your K of Abyss doubles your next Tribute.",1)){p.doubleTribute=true;say(you(i)+" will score "+own(i).toLowerCase()+" next Tribute twice.")}
   if(trig===25 && !S.abyssV2 && p.stash.length && await yes(i,"Bring your stash into hand?",S.abyssV2?"Skip your next draw and draw three cards.":"Skip your next draw and reserve three cards for the Toast.",p.stash.length<3?1:-1)){
     // (new games) the K of Abyss draws its three cards now instead of reserving them for the Toast
-    p.hand.push(...p.stash.splice(0));p.skip=true;if(S.abyssV2)draw(i,3);else reserve(i,3);
+    p.hand.push(...p.stash.splice(0));p.skip=true;if(S.abyssV2)await draw(i,3,{who:i,c:25});else reserve(i,3);
   }
   if(trig===15 && S.prophecy!=null && canAddToShrine(i,S.prophecy) && S.deck.length && await yes(i,"Enshrine the prophecy?","Your 3 of Abyss reveals a replacement prophecy.")){
     const old=S.prophecy;S.prophecy=pull();await enshrine(i,old,seen);
@@ -419,27 +422,30 @@ async function deal(){
   for(let j=0;j<6;j++)for(const i of [1-S.dealer,S.dealer])S.p[i].hand.push(pull());
   // (new games) the Hearth is the deal suit: each Hearth in your myth deals you one extra card
   // (newer games) the Abyss does too
-  if(S.hearthDeal)for(const i of [1-S.dealer,S.dealer])for(const c of S.p[i].story)if(suit(c)===0||suit(c)===1&&S.abyssDeal){const x=pull();if(x!=null){S.p[i].hand.push(x);tally(i,c,"dealt")}}
-  await arenaEvent(S.dealer,"deal");
+  const extras=[]; // shown after the six are dealt: each visits the myth card that dealt it
+  if(S.hearthDeal)for(const i of [1-S.dealer,S.dealer])for(const c of S.p[i].story)if(suit(c)===0||suit(c)===1&&S.abyssDeal){const x=pull();if(x!=null){S.p[i].hand.push(x);tally(i,c,"dealt");extras.push({i,c:x,src:c})}}
+  await arenaEvent(S.dealer,"deal","",{extras});
   say("Tale "+S.round+" · "+own(S.dealer).toLowerCase()+" Tribute.");
   const extra=[0,0],predict=[null,null];
   for(const i of [1-S.dealer,S.dealer]){
     const p=S.p[i];
-    if(uses(i,3)&&await yes(i,"Use the 4 of Hearth?","Both storytellers get dealt two extra cards.")){draw(i,2);draw(1-i,2)}
-    // (new games) the 7 of Hearth deals two: keep each whose colour (red Hearth/Boon, black Abyss/Quest) is in your stash, discard the rest
+    if(uses(i,3)&&await yes(i,"Use the 4 of Hearth?","Both storytellers get dealt two extra cards.")){const src={who:i,c:3};await Promise.all([draw(i,2,src),draw(1-i,2,src)])}
+    // (new games) the 7 of Hearth deals two: keep each whose colour (red Hearth/Boon, black Abyss/Quest; the cards just name the suits) is in your stash, discard the rest
     if(S.sevenColor){
-      const red=c=>suit(c)===0||suit(c)===3;
-      if(uses(i,6)&&await yes(i,"Use the 7 of Hearth?","Get dealt two extra cards. Discard each unless you have a color match in your stash.")){
-        for(let k=0;k<2;k++){const c=pull();if(c==null)break;if(p.stash.some(x=>red(x)===red(c)))p.hand.push(c);else S.discard.push(c)}
+      const red=c=>S.suitSevens?suit(c):suit(c)===0||suit(c)===3; // (new games: the suit itself must match)
+      if(uses(i,6)&&await yes(i,"Use the 7 of Hearth?",rule(6))){
+        const cards=[],lost=[];
+        for(let k=0;k<2;k++){const c=pull();if(c==null)break;cards.push(c);if(p.stash.some(x=>red(x)===red(c)))p.hand.push(c);else{S.discard.push(c);lost.push(c)}}
+        if(cards.length)await arenaEvent(i,"draw","",{cards,lost,src:{who:i,c:6}});
       }
     }else if(uses(i,6)&&await yes(i,"Use the 7 of Hearth?","Get dealt an extra card. Keep it only if its suit is in your stash.")){
       let c=pull();if(c!=null){if(p.stash.some(x=>suit(x)===suit(c)))p.hand.push(c);else S.deck.unshift(c)}
     }
-    if(uses(i,11)){draw(i,1);if(!S.queenDraw)extra[i]++} // (new games: the Queen of Hearth just draws; saves keep her extra Tribute card)
+    if(uses(i,11)){await draw(i,1,{who:i,c:11});if(!S.queenDraw)extra[i]++} // (new games: the Queen of Hearth just draws; saves keep her extra Tribute card)
     if(p.stash.length&&uses(i,12)){
       const c=await choose(i,"Name a stashed rank","",p.stash.map(c=>cardOpt(c,0,"stash")));
       const other=S.p[1-i].hand,matching=other.filter(x=>rank(x)===rank(c));
-      for(const x of matching)p.hand.push(remove(other,x));draw(1-i,matching.length);
+      for(const x of matching)p.hand.push(remove(other,x));await draw(1-i,matching.length,{who:i,c:12});
     }
     // (new games) the A of Hearth adds only to your own Tribute: it doesn't fire on your rival's deal
     if(S.ownTributeAce&&S.dealer!==i){}
@@ -448,11 +454,11 @@ async function deal(){
       const n=await choose(i,"Extra Tribute cards?","From the top of the deck. Your rival gets dealt that many extra cards.",[0,1,2].filter(n=>n<=S.deck.length).map(n=>opt(n,String(n),S.dealer===i?n:-n)),{ability:0});
       const added=[];for(let k=0;k<n;k++){const c=pull();if(c!=null){S.crib.push(c);added.push(c)}}
       if(added.length)await arenaEvent(i,"tribute-in","",{ids:added,fromDeck:true});
-      draw(1-i,n);
+      await draw(1-i,n,{who:i,c:0});
     }else if(uses(i,0)){
       let options=[0,1,2].filter(n=>p.hand.length-extra[i]-n>=2);
       extra[i]+=await choose(i,"Extra Tribute cards?","",options.map(n=>opt(n,String(n),S.dealer===i?n:-n)),{ability:0});
-      draw(1-i,extra[i]-Number(has(i,11)&&!S.queenDraw));
+      await draw(1-i,extra[i]-Number(has(i,11)&&!S.queenDraw),{who:i,c:0});
     }
   }
   for(const i of [0,1]){
@@ -472,7 +478,7 @@ async function deal(){
     if(rank(S.prophecy)===11){score(S.dealer,2,"heels","Heels");await arenaEvent(S.dealer,"board","",{ids:[S.prophecy]})}
     for(const i of [1-S.dealer,S.dealer]){
       let p=S.p[i],c=predict[i];
-      if(c!=null)draw(i,Number(suit(c)===suit(S.prophecy))+2*Number(rank(c)===rank(S.prophecy)));
+      if(c!=null)await draw(i,Number(suit(c)===suit(S.prophecy))+2*Number(rank(c)===rank(S.prophecy)),{who:i,c:5});
       if(p.stash.length&&uses(i,1)&&await yes(i,"Swap the prophecy?","Exchange a stashed card for the prophecy.")){
         c=await choose(i,"New prophecy","",p.stash.map(x=>cardOpt(x,0,"stash")));
         remove(p.stash,c);p.stash.push(S.prophecy);S.prophecy=c;
@@ -500,7 +506,7 @@ async function onPeg(i,c,hits){
   const p=S.p[i];
   if(S.abyssV2){
     // (new games) the 2 of Abyss (prophecy's rank) and 7 of Abyss (prophecy's colour) stash the top card of the deck right away
-    const red=x=>suit(x)===0||suit(x)===3;
+    const red=x=>S.suitSevens?suit(x):suit(x)===0||suit(x)===3; // (new games: the suit itself must match)
     if(S.prophecy!=null&&rank(c)===rank(S.prophecy)&&uses(i,14)){const x=pull();if(x!=null){gainStash(i,x);say(you(i)+" stashed the top card of the deck (2 of Abyss).")}}
     // (new games) the 7 of Abyss works once per tale
     if(S.prophecy!=null&&red(c)===red(S.prophecy)&&!(S.sevenOnce&&S.p[i].used.includes(19))&&uses(i,19)){if(S.sevenOnce)S.p[i].used.push(19);const x=pull();if(x!=null){gainStash(i,x);say(you(i)+" stashed the top card of the deck (7 of Abyss).")}}

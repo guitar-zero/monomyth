@@ -50,7 +50,8 @@ S.landEnshrine=saved?.landEnshrine??!historyMoves.length; // new games: a fairy 
 if(S.fairyRace){WIN=S.track;castleAward=S.landEnshrine?0:S.castle25?25:40}
 // new games: race to 121 with no fairy (her code stays for older saves; WIN out of reach means she never lands), one Quest per myth
 S.raceTo=saved?.raceTo??(historyMoves.length?null:121);S.oneQuest=saved?.oneQuest??!historyMoves.length;S.noDebt=saved?.noDebt??false; // (a few saves from the no-debt trial: stashes paid only from 💎 you have)
-S.debtToRival=saved?.debtToRival??!historyMoves.length;S.startQuest=saved?.startQuest??!historyMoves.length;S.parityBoons=saved?.parityBoons??!historyMoves.length;S.ownTributeAce=saved?.ownTributeAce??!historyMoves.length;S.sevenColor=saved?.sevenColor??!historyMoves.length;S.abyssV2=saved?.abyssV2??!historyMoves.length;S.retrim=saved?.retrim??!historyMoves.length;S.sevenOnce=saved?.sevenOnce??!historyMoves.length; // new games: the 7 of Abyss works once per tale
+S.debtToRival=saved?.debtToRival??!historyMoves.length;S.startQuest=saved?.startQuest??!historyMoves.length;S.parityBoons=saved?.parityBoons??!historyMoves.length;S.ownTributeAce=saved?.ownTributeAce??!historyMoves.length;S.sevenColor=saved?.sevenColor??!historyMoves.length;S.abyssV2=saved?.abyssV2??!historyMoves.length;S.retrim=saved?.retrim??!historyMoves.length;S.sevenOnce=saved?.sevenOnce??!historyMoves.length;S.boonsV3=saved?.boonsV3??!historyMoves.length;S.suitSevens=saved?.suitSevens??!historyMoves.length; // new games: the 7 of Abyss works once per tale
+ // new games (boonsV3): the 5 and K of Boon count stashed Boons, and the 2 pays 5 per card
  // new games: a draw during the pre-boast trim means trimming again
  // new games: the revised Abyss
  // new games: the 7 of Hearth deals two, kept on a colour match
@@ -67,7 +68,7 @@ S.shrineSuddenFromMove=saved?.shrineSuddenFromMove??historyMoves.length;
 S.castleEndgame=saved?.castleEndgame??!historyMoves.length;
 S.noCap=saved?.noCap??!historyMoves.length; // the lead is not capped at the palace // a fairy at a palace starts the final tale (older saves: she wins at once) // the AI plans for its Boons (games saved before keep the old AI, so replays match) // a full shrine: +10 and one more tale (older saves keep their rule) // a shrine of every suit ends the game at once (older saves: final tale) // one fairy wins; games saved before this rule still need two // saved games keep the one-fairy rule
 const replaying=()=>replayAt<historyMoves.length;
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({seed:initialSeed,moves:historyMoves,stashCountsFromRound:S.stashCountsFromRound,inscribeOn31FromRound:S.inscribeOn31FromRound,pricesFromRound:S.pricesFromRound,cheapPricesFromRound:S.cheapPricesFromRound,fairiesToWin:S.fairiesToWin,shrineEndsNow:S.shrineEndsNow,shrineLastTale:S.shrineLastTale,boonAI:S.boonAI,suitLimitFromMove:S.suitLimitFromMove,shrinePlanFromMove:S.shrinePlanFromMove,neutralBoonFromMove:S.neutralBoonFromMove,boonPlanFromMove:S.boonPlanFromMove,oneBoonFromMove:S.oneBoonFromMove,boonCap:S.boonCap,castleAward,fairyRace:S.fairyRace,landEnshrine:S.landEnshrine,raceTo:S.raceTo,oneQuest:S.oneQuest,noDebt:S.noDebt,debtToRival:S.debtToRival,startQuest:S.startQuest,parityBoons:S.parityBoons,ownTributeAce:S.ownTributeAce,sevenColor:S.sevenColor,abyssV2:S.abyssV2,retrim:S.retrim,sevenOnce:S.sevenOnce,dealStash:S.dealStash,abyssDeal:S.abyssDeal,hearthDeal:S.hearthDeal,abyssSelf:S.abyssSelf,queenDraw:S.queenDraw,track:S.track,playKeep:S.playKeep,toastKeep:S.toastKeep,toastFourFromMove:S.toastFourFromMove,stashToastFromMove:S.stashToastFromMove,castle25:S.castle25,monoAtEnd:S.monoAtEnd,handCapFromMove:S.handCapFromMove,twoTaleFromMove:S.twoTaleFromMove,monomythScoreFromMove:S.monomythScoreFromMove,freeFairyFromMove:S.freeFairyFromMove,lockedCastleFromMove:S.lockedCastleFromMove,rushAIFromMove:S.rushAIFromMove,fairyLastTale:S.fairyLastTale,castleEndgame:S.castleEndgame,shrineSuddenFromMove:S.shrineSuddenFromMove,firstShrineFromMove:S.firstShrineFromMove,absolutePointsFromMove:S.absolutePointsFromMove,noCap:S.noCap,circleFromRound:S.circleFromRound,doubleQuestFromRound:S.doubleQuestFromRound,tributeStashFromRound:S.tributeStashFromRound,enshrineStashFromRound:S.enshrineStashFromRound,autoNextFromRound:S.autoNextFromRound,stashBreaksFromRound:S.stashBreaksFromRound,twoFairies:S.twoFairies}))}catch{}};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({seed:initialSeed,moves:historyMoves,stashCountsFromRound:S.stashCountsFromRound,inscribeOn31FromRound:S.inscribeOn31FromRound,pricesFromRound:S.pricesFromRound,cheapPricesFromRound:S.cheapPricesFromRound,fairiesToWin:S.fairiesToWin,shrineEndsNow:S.shrineEndsNow,shrineLastTale:S.shrineLastTale,boonAI:S.boonAI,suitLimitFromMove:S.suitLimitFromMove,shrinePlanFromMove:S.shrinePlanFromMove,neutralBoonFromMove:S.neutralBoonFromMove,boonPlanFromMove:S.boonPlanFromMove,oneBoonFromMove:S.oneBoonFromMove,boonCap:S.boonCap,castleAward,fairyRace:S.fairyRace,landEnshrine:S.landEnshrine,raceTo:S.raceTo,oneQuest:S.oneQuest,noDebt:S.noDebt,debtToRival:S.debtToRival,startQuest:S.startQuest,parityBoons:S.parityBoons,ownTributeAce:S.ownTributeAce,sevenColor:S.sevenColor,abyssV2:S.abyssV2,retrim:S.retrim,sevenOnce:S.sevenOnce,boonsV3:S.boonsV3,suitSevens:S.suitSevens,dealStash:S.dealStash,abyssDeal:S.abyssDeal,hearthDeal:S.hearthDeal,abyssSelf:S.abyssSelf,queenDraw:S.queenDraw,track:S.track,playKeep:S.playKeep,toastKeep:S.toastKeep,toastFourFromMove:S.toastFourFromMove,stashToastFromMove:S.stashToastFromMove,castle25:S.castle25,monoAtEnd:S.monoAtEnd,handCapFromMove:S.handCapFromMove,twoTaleFromMove:S.twoTaleFromMove,monomythScoreFromMove:S.monomythScoreFromMove,freeFairyFromMove:S.freeFairyFromMove,lockedCastleFromMove:S.lockedCastleFromMove,rushAIFromMove:S.rushAIFromMove,fairyLastTale:S.fairyLastTale,castleEndgame:S.castleEndgame,shrineSuddenFromMove:S.shrineSuddenFromMove,firstShrineFromMove:S.firstShrineFromMove,absolutePointsFromMove:S.absolutePointsFromMove,noCap:S.noCap,circleFromRound:S.circleFromRound,doubleQuestFromRound:S.doubleQuestFromRound,tributeStashFromRound:S.tributeStashFromRound,enshrineStashFromRound:S.enshrineStashFromRound,autoNextFromRound:S.autoNextFromRound,stashBreaksFromRound:S.stashBreaksFromRound,twoFairies:S.twoFairies}))}catch{}};
 // Gameplay waits and finite animations follow the selected autoplay speed.
 const pause=ms=>new Promise(r=>setTimeout(r,ms/speed()));
 (function quicken(){
@@ -112,6 +113,8 @@ function ruleNodes(text){
   out.push(text.slice(at));
   // an icon keeps any punctuation right after it on its own line (no stray comma at the start of a line)
   const parts=out.filter(x=>x!=="");
+  // a pair of suits ("Hearth/Boon") stays together on one line
+  for(let k=1;k<parts.length-1;k++)if(parts[k]==="/"&&typeof parts[k-1]!=="string"&&typeof parts[k+1]!=="string"){const pair=node("span","icon-keep");pair.append(parts[k-1],"/",parts[k+1]);parts.splice(k-1,3,pair)}
   for(let k=0;k<parts.length-1;k++){
     const next=parts[k+1];
     if(typeof parts[k]!=="string"&&typeof next==="string"&&/^[,.;:]/.test(next)){const keep=node("span","icon-keep");keep.append(parts[k],next[0]);parts.splice(k,2,keep,next.slice(1))}
@@ -136,7 +139,7 @@ const suitDetail=[
   "Powers that bend the start of a tale: drawing extra cards, adding to the Tribute, trading with your rival or the prophecy, and nudging a card’s boasting value.",
   "Powers that fire when you stash or enshrine a card, or boast a fifteen, pair, run, 31 or the prophecy’s rank: draw cards, reserve cards from the top of the deck for your stash, and swap enshrined cards.",
   "Each Quest names a set of ranks, like 3 · 5 · 7. Gather them to score the 💎 shown on the card."+(S.fairyRace?" A Quest is free to stash and enshrine"+(S.oneQuest?".":", and a myth holds up to three."):""),
-  "At game end, each Boon scores "+boonRate+"💎 per match"+(S.boonCap?", up to "+boonCap+"💎.":".")];
+  "At game end, each Boon scores "+boonRate+"💎 per match"+(S.boonsV3?" (the 2 scores 5💎)":"")+(S.boonCap?", up to "+boonCap+"💎.":".")];
 const suitLore=["Hearth shapes the deal, prophecy, and tale.","Abyss triggers powers when you stash, enshrine, or boast.","Quest adds scoring combos during tales and the Toast.","Boon awards 💎 when the story ends."];
 const sortedCards=cards=>[...cards].sort((a,b)=>suitOrder.indexOf(suit(a))-suitOrder.indexOf(suit(b))||rank(a)-rank(b));
 // the suits that deal an extra card while enshrined (Hearth; and Abyss in newer games)
@@ -148,7 +151,6 @@ function face(c,o,displayOnly){
   const b=node("button","card"+([0,3].includes(suit(c))?" red":"")+(!playable&&!displayOnly?" ineligible":""));
   b.dataset.card=c;b.dataset.suit=suit(c);
   const f=node("span","face",ranks[c%13]);f.append(suitIcon(suit(c)));
-  const image=node("img");image.src="art/"+suits[suit(c)].toLowerCase()+".png";image.alt="";
   const power=node("span","power");power.append(...ruleNodes(rule(c)));
   // a Boon's text in one block, so it can sit in the middle of the card
   if(suit(c)===3){const text=node("span","boon-text");text.append(...power.childNodes);power.append(text);power.classList.add("boon-power")}
@@ -162,7 +164,7 @@ function face(c,o,displayOnly){
   const family=node("span","family",suits[suit(c)]);
   // the Hearth suit's own trait, as reminder text beside the suit name: enshrined, it deals you one extra card each tale
   if(dealsExtra(c)){const trait=node("span","suit-trait","+");trait.append(cardBackIcon());trait.title=suits[suit(c)]+": while enshrined, you are dealt a card each tale.";family.append(trait)}
-  header.append(f,family,image);
+  header.append(f,family);
   const corner=node("span","corner-index",ranks[c%13]);corner.append(suitIcon(suit(c)));corner.setAttribute("aria-hidden","true");
   b.append(header,power,node("span","price","Enshrine · "+inscriptionPrice(c)),corner);
   b.setAttribute("aria-description",rule(c).replace(/([^.])$/,"$1.")+(dealsExtra(c)?" While enshrined, you are dealt a card each tale.":"")+" Cost to enshrine "+inscriptionPrice(c)+"."+(!playable&&!displayOnly?" Unavailable for this play.":""));
@@ -1313,7 +1315,7 @@ function breakdownTip(label,keys=[label]){
     "Debt":"💎 your rival couldn’t pay for their stashes, paid to you instead.",
     "Monomyth":S.fairyRace?shrineAward(0)+"💎 for a monomyth: a myth holding all four suits. "+(S.monoAtEnd?"Added at the end of the game"+(S.raceTo?".":"; it never moves the fairy.")+"":"Before the Faerie Finale it moves the fairy."):"The bonus for a monomyth: a myth holding one card of each suit."+(lockedCastle()?" It doesn’t move the fairy.":""),
     "Enshrine bonus":"3💎 from the 8 of Abyss for each card enshrined while it was in the myth.",
-    "Boons":"Each enshrined Boon: "+boonRate+"💎 per match"+(S.boonCap?", up to "+boonCap+"💎":"")+"."
+    "Boons":"Each enshrined Boon: "+boonRate+"💎 per match"+(S.boonsV3?" (the 2: 5💎)":"")+(S.boonCap?", up to "+boonCap+"💎":"")+"."
   }[keys.length>1&&keys.includes("Heels")?"Boasting":label]||"";
   const lines=[about+(sudden&&!["Fairy track","Castle landing","Castle overshoot","Boons"].includes(label)?" Counted from the start of the Faerie Finale.":"")];
   for(const i of [0,1]){
@@ -1447,7 +1449,7 @@ el("rulesBtn").onclick=()=>{
       ["Heels: the prophecy is a Jack","2","Deal (to the dealer)"]]],
     ["Cards",[
       ["Quest: its ranks played in a row or gathered",S.fairyRace?"4–8 (on the card)":"4–12 (on the card)","Boasting, Toast, Tribute"],
-      ["Boon: each match","10"+(S.boonCap?", up to "+boonCap+" per Boon":""),"Game end"],
+      ["Boon: each match",(S.boonsV3?"10 (5 for the 2)":"10")+(S.boonCap?", up to "+boonCap+" per Boon":""),"Game end"],
       ["Stashing a card",S.fairyRace?"0, −1 or −2 (its Enshrine price)":"−1 or −2 (its Enshrine price)","Toast"]]],
     [S.raceTo?"Myth and the road":"Myth and fairy",[
       ...(S.raceTo?[
@@ -1470,6 +1472,40 @@ el("rulesBtn").onclick=()=>{
   const wrap=node("div","reference");wrap.append(iconText("p",S.fairyRace&&!S.oneQuest?"Each myth can hold up to three Quests and one each of Hearth, Abyss, and Boon.":replayAt<S.oneBoonFromMove?"Each myth can hold one Hearth, one Abyss, one Quest, and any number of Boons.":"Each myth can hold one card of each suit: one Hearth, one Abyss, one Quest, and one Boon."),(S.fairyRace&&replayAt>=S.handCapFromMove?node("p","","Drawing: a card you draw goes into your hand, and a card drawn during the Toast waits for the next tale. "+(S.hearthDeal?"Each "+(S.abyssDeal?"Hearth and Abyss":"Hearth")+" in your myth deals you a card every tale. ":"")+"Extra cards are a choice, not a bigger hand: "+(S.dealStash===true?"before boasting, keep "+(S.playKeep??4)+": stash each extra card for its Enshrine price"+(S.noDebt?" (paid from 💎 you already have)":S.debtToRival?" (what you can’t pay goes to your rival)":"")+", as in the Toast, or discard it.":(S.playKeep??4)>=5?"before boasting, discard down to "+S.playKeep+".":"before you pick your Tribute discards, discard down to 6 (plus any you owe the Tribute), and before play, down to 4.")+" A Tribute with more than 4 cards is trimmed to 4 by its owner."+(replayAt>=S.toastFourFromMove?" Your Toast counts "+S.toastKeep+" cards: if you played more (stash plays included), choose the "+S.toastKeep+" to keep and discard the rest.":replayAt>=S.stashToastFromMove?" A card played from your stash scores while boasting, but it isn’t counted in your Toast.":"")):node("p","","Drawing: a card you draw during the Toast goes into your hand for the next tale, on top of the normal 6-card deal. A card drawn at the deal or while boasting joins the hand you’re playing now.")),sources,guide,cards);
   modal("Card reference",wrap);
 };
+// ── How to play: the quick rules, shown on a first visit (before the cards are dealt) and from the toolbar
+const SEEN_RULES="monomyth.rules-seen";
+function howToPlay(onClose=null){
+  const box=node("div","howto"),list=node("ol","howto-twists");
+  const twist=(title,text)=>{const li=node("li","");li.append(node("strong","",title),node("p","",text));list.append(li)};
+  twist("Stash cards for later","When you count your hand, you can stash cards from it to use in later hands.");
+  twist("Build cards for powerful effects","Hit exactly 31 while pegging and you can build a stashed card. Its power is yours while it stays built.");
+  const bonus=node("div","howto-bonus"),icons=node("span","howto-suits");
+  for(const s of suitOrder)icons.append(suitIcon(s));
+  bonus.append(icons,node("p","","Build a card of each suit for a "+shrineAward(0)+"💎 monomyth bonus"+(S.monoAtEnd?", added at the end of the game.":".")));
+  const words=node("section","howto-words"),terms=node("ul","");
+  for(const [term,meaning] of [["💎","points"],["Boast","to peg"],["Toast","counting hands"],["Tribute","the crib"],["Prophecy","the starter card"],["Enshrine","to build a card"],["Myth","your built cards"],["Tale","one full hand"]]){
+    const li=node("li","");li.append(node("b","",term),document.createTextNode(" – "+meaning));terms.append(li)}
+  words.append(node("h3","","Glossary"),terms);
+  const row=node("div","newgame-actions");
+  row.append(act(onClose?"Start playing":"Back to the game",()=>el("modal").close(),"primary"),act("See all the cards",()=>{el("modalTitle").removeAttribute("aria-label");el("rulesBtn").onclick();el("modal").onDismiss=onClose}));
+  box.append(node("p","howto-lead","It’s just cribbage, with two twists:"),list,bonus);
+  if(S.raceTo){const end=node("p","howto-end");end.append(node("b","","The game ends at "+S.raceTo+"💎. "),document.createTextNode("Finish that tale, add the monomyth and Boon bonuses, and the higher total wins."));box.append(end)}
+  box.append(words,row);
+  modal("Monomyth · Cribbage of Heroes",box,onClose);
+  // the title as a storybook sign: the name in gold between the suits, with a ribbon under it
+  const sign=node("span","howto-sign"),name=node("span","howto-name"),side=ss=>{const x=node("span","howto-suits");for(const s of ss)x.append(suitIcon(s));return x};
+  sign.setAttribute("aria-hidden","true");
+  name.append(side([2,0]),node("b","","Monomyth"),side([1,3]));sign.append(name,node("span","howto-ribbon","Cribbage of Heroes"));
+  el("modalTitle").replaceChildren(sign);el("modalTitle").setAttribute("aria-label","Monomyth · Cribbage of Heroes");
+  el("modal").addEventListener("close",()=>el("modalTitle").removeAttribute("aria-label"),{once:true});
+}
+el("howBtn").onclick=()=>howToPlay();
+// resolves once the welcome is closed (at once for anyone who has seen it, and when the AIs are playing)
+function welcome(){
+  let seen=false;try{seen=!!localStorage.getItem(SEEN_RULES)}catch{}
+  if(seen||autoPlay||watchBots)return Promise.resolve();
+  return new Promise(done=>howToPlay(()=>{try{localStorage.setItem(SEEN_RULES,"1")}catch{}done()}));
+}
 // ── Turn firefly: a little glowing firefly that hovers by whoever's turn it is, and flies across when the turn passes
 const Turnfly=(()=>{
   const fly=document.createElement("div");fly.className="turnfly";fly.setAttribute("aria-hidden","true");
@@ -1557,6 +1593,6 @@ const Turnfly=(()=>{
   }
   return {update,carry,ready};
 })();
-function render(){renderTable();Turnfly.update()}
-persist();run().catch(err=>{console.error(err);el("prompt").textContent="Game interrupted";el("help").textContent="Start a new game to deal again.";el("actions").replaceChildren(act("New game",restart))});
+function render(){renderTable();window.hideArrivals?.();Turnfly.update()}
+persist();welcome().then(run).catch(err=>{console.error(err);el("prompt").textContent="Game interrupted";el("help").textContent="Start a new game to deal again.";el("actions").replaceChildren(act("New game",restart))});
 

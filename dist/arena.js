@@ -385,6 +385,39 @@ const playSound=(()=>{
     return card.animate([{transform:position(a)},{transform:position(b)}],
       {duration:320,delay,easing:"ease-in-out"}).finished.finally(()=>card.remove());
   }
+  // Extra cards: each flies from the deck to the myth card that caused it, which wiggles, and only then into the hand.
+  // Until it lands its place in the hand stays hidden (a render in the meantime keeps it so: see hideArrivals in ui.js).
+  const arriving=new Set();
+  const handSlot=(i,c)=>i?document.querySelectorAll("#backs .back")[S.p[1].hand.indexOf(c)]:document.querySelector('#hand [data-card="'+c+'"]');
+  window.hideArrivals=()=>{for(const c of arriving)for(const i of [0,1])if(S.p[i].hand.includes(c)){const slot=handSlot(i,c);if(slot)slot.style.visibility="hidden"}};
+  const mythCard=src=>{const cell=src&&[...document.querySelectorAll(".shrine.shrine-"+suit(src.c))].find(x=>!!x.closest(".rival-shrine")===(src.who===1));return cell?.querySelector('.card[data-card="'+src.c+'"]')||cell};
+  function wiggleSource(card){
+    card.getAnimations().filter(a=>a.id==="source-wiggle").forEach(a=>a.cancel());
+    playSound("pick");
+    return card.animate([0,-9,8,-7,5,-3,0].map((d,k)=>({rotate:d+"deg",scale:k&&k<6?1.35:1,filter:k&&k<6?"brightness(1.2) drop-shadow(0 0 8px #ffd56b)":"none"})),{id:"source-wiggle",duration:560,easing:"ease-in-out"});
+  }
+  async function extraFlight(i,c,src,{delay=0,lost=false,later=false}={}){
+    const flyer=document.createElement("i");
+    try{
+      await pause(delay);
+      const at=(e,lift=0,size=1)=>{const r=e.getBoundingClientRect();return "translate("+(r.left+r.width/2)+"px,"+(r.top+r.height/2-lift)+"px) translate(-50%,-50%) scale("+size+")"};
+      const go=(from,to,duration)=>flyer.animate([{transform:from},{transform:to}],{duration,easing:"ease-in-out",fill:"forwards"}).finished;
+      flyer.className="back stock-flight extra-flight";flyer.ariaHidden="true";document.body.append(flyer);
+      let here=at(document.getElementById("stock"));
+      const source=mythCard(src);
+      if(source?.getBoundingClientRect().width){
+        const there=at(source,0,.8);playSound("slide");
+        await go(here,there,420);here=there;
+        await wiggleSource(source).finished.catch(()=>{});
+      }
+      if(lost){await flyer.animate([{transform:here,opacity:1},{transform:here+" translateY(40px) rotate(20deg)",opacity:0}],{duration:360,easing:"ease-in",fill:"forwards"}).finished;return}
+      const slot=later?null:handSlot(i,c),to=slot?.getBoundingClientRect().width?slot:tellers[i];
+      playSound("deal");await go(here,at(to),420);
+    }catch{}finally{
+      flyer.remove();arriving.delete(c);
+      const slot=later||lost?null:handSlot(i,c);if(slot)slot.style.visibility="";
+    }
+  }
   // Points fly from the cards that earned them to the peg on the board.
   // Sparks fly from every scoring card to the goblin; then the goblin hops one stone per point.
   async function settleBoard(player,sources){
@@ -559,21 +592,32 @@ const playSound=(()=>{
       return Promise.all([...stage.querySelectorAll("#pile .card,#tributePot .back,#cutCard .card")].map((c,i)=>stockFlight(c,stock,i*28)));
     }
     if(kind==="deal"){
+      const extras=play?.extras||[],moving=!reduced()&&!!stock.animate;
+      if(moving)extras.forEach(x=>arriving.add(x.c));
       render();
-      if(reduced()||!stock.animate)return;
+      if(!moving)return;
       return (async()=>{
         await stock.animate([{transform:"translateX(0)"},{transform:"translateX(12px)"},{transform:"translateX(0)"}],{duration:180,iterations:2}).finished;
         const flights=[];
         for(let j=0;j<6;j++)for(const i of [1-player,player]){
-          const c=S.p[i].hand[S.p[i].hand.length-6+j];
-          const target=i?document.querySelectorAll("#backs .back")[j]:document.querySelector('#hand [data-card="'+c+'"]');
+          const c=S.p[i].hand[S.p[i].hand.length-extras.filter(x=>x.i===i).length-6+j]; // (the extras sit after the six)
+          const target=handSlot(i,c);
           if(target)target.style.visibility="hidden";
           flights.push(Promise.resolve(stockFlight(stock,target,flights.length*52)).finally(()=>{if(target)target.style.visibility=""}));
         }
         await Promise.all(flights);
+        await Promise.all(extras.map((x,k)=>extraFlight(x.i,x.c,{who:x.i,c:x.src},{delay:k*380})));
       })();
     }
-    if(kind==="draw")return stockFlight(stock,stage.querySelector(player?".performer-rival":".performer-you"),play.index*65);
+    if(kind==="draw"){
+      const {cards,src,lost=[],later=false}=play;
+      if(reduced()||!stock.animate){if(!later)render();return}
+      if(!later){for(const c of cards)if(!lost.includes(c))arriving.add(c);render()}
+      // the card that caused it may still be flying its lap around the table: wait until it's home
+      for(let k=0;src&&celebrating.has(src.c)&&k<40;k++)await pause(75);
+      await Promise.all(cards.map((c,k)=>extraFlight(player,c,src,{delay:k*380,lost:lost.includes(c),later})));
+      return;
+    }
     if(kind==="empty-toast"){render();return pause(850)}
     if(kind==="toast"){
       render();

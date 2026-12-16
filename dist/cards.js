@@ -12,7 +12,7 @@ const cardName = c => ranks[c%13]+" of "+suits[suit(c)];
 const questPairs = [[2,4,6],[3,5,7],[1,12],[12,5],[13,5],[11,5],[1,13],[11,12],[8,5],[13,12],[1,11],[13,11],[1,5]];
 const questPoints = [12,12,6,4,4,4,4,4,4,4,4,4,4];
 const raceQuestPoints = [8,8,6,4,4,4,4,4,4,4,4,4,4]; // fairy-race rules: the two 12s are worth 8
-function questAward(c){return (S.fairyRace?raceQuestPoints:questPoints)[c%13]/(S.round<S.doubleQuestFromRound?2:1)}
+function questAward(c){return (S.fairyRace?raceQuestPoints:questPoints)[c%13]/(Math.max(1,S.round)<S.doubleQuestFromRound?2:1)}
 const boonRules = ["enshrined card","stashed card","stashed pair","stashed Hearth","enshrined Quest","stashed Abyss","stashed Quest","stashed Hearth","stashed fifteen","stashed Boon","enshrined Boon","stashed run","enshrined Abyss"];
 const hearthRules = [
 "After the deal, add up to 2 extra cards to the Tribute. Your rival gets dealt that many extra cards.",
@@ -53,7 +53,8 @@ const raceAbyssRules = {
 // (new games) the Abyss as revised: exchanges cost no discard, the 2 and 7 stash on a boast, the 3 and K trigger on any enshrine
 function abyssV2Rule(i){
   if(i===1)return "Whenever you boast a card matching the prophecy’s rank, stash the top card of the deck.";
-  if(i===6)return (S.sevenOnce?"Once per tale, when":"Whenever")+" you boast a card matching the prophecy’s color, stash the top card of the deck.";
+  if(i===6&&S.suitSevens)return "Once per tale, when you boast a card matching the prophecy’s suit, stash the top card of the deck."; // (new games) by suit; saves from before match by colour
+  if(i===6)return (S.sevenOnce?"Once per tale, when":"Whenever")+" your boast and the prophecy are both Hearth/Boon or both Abyss/Quest, stash the top card of the deck.";
   if(i===7)return "Whenever you enshrine a card, gain 3💎.";
   if(i===12)return "Whenever you enshrine a Boon, you may score your next Tribute twice.";
   let t=i===3&&S.abyssSelf?"Whenever you enshrine a Hearth or this card, you may draw three cards.":S.fairyRace&&raceAbyssRules[i]||abyssRules[i];
@@ -64,13 +65,13 @@ function abyssV2Rule(i){
 function rule(c){
   let i=c%13;
   switch(suit(c)){
-    case 0:return i===6&&S.sevenColor?"Get dealt two extra cards. Discard each unless you have a color match in your stash.":i===11&&S.queenDraw?"Get dealt an extra card.":i===0&&S.fairyRace?"After the deal, add up to 2 extra cards from the top of the deck to "+(S.ownTributeAce?"your":"the")+" Tribute. Your rival gets dealt that many extra cards.":hearthRules[i];case 1:if(S.abyssV2)return abyssV2Rule(i);return i===3&&S.abyssSelf?"Whenever you enshrine a Hearth or this card, you may draw three cards.":S.fairyRace&&raceAbyssRules[i]||abyssRules[i];
+    case 0:return i===6&&S.sevenColor?(S.suitSevens?"Get dealt two extra cards. Discard each unless its suit is in your stash.":"Get dealt two extra cards. Discard any Hearth/Boon unless you have a Hearth/Boon stashed, and any Abyss/Quest unless you have an Abyss/Quest stashed."):i===11&&S.queenDraw?"Get dealt an extra card.":i===0&&S.fairyRace?"After the deal, add up to 2 extra cards from the top of the deck to "+(S.ownTributeAce?"your":"the")+" Tribute. Your rival gets dealt that many extra cards.":hearthRules[i];case 1:if(S.abyssV2)return abyssV2Rule(i);return i===3&&S.abyssSelf?"Whenever you enshrine a Hearth or this card, you may draw three cards.":S.fairyRace&&raceAbyssRules[i]||abyssRules[i];
     case 2:return questPairs[i].map(n=>ranks[n-1]).join(" + ")+" scores "+questAward(c)+"💎 during the tale and Toast.";
     default:{
       // (new games) the 10 and J of Boon count odd and even number cards in your stash
-      const parity=S.parityBoons&&(i===9||i===10),what=parity?"stashed "+(i===9?"odd":"even")+" number card":boonRules[i];
+      const parity=S.parityBoons&&(i===9||i===10),what=parity?"stashed "+(i===9?"odd":"even")+" number card":S.boonsV3&&(i===4||i===12)?"stashed Boon":boonRules[i]; // (new games) the 5 and K of Boon count stashed Boons
       const notes=[parity&&"A is odd, JQK are not numbers",S.boonCap&&"max "+boonCap+"💎"].filter(Boolean);
-      return boonRate+"💎 per "+what+(notes.length?" ("+notes.join("; ")+")":""); // (Boons pay at game end)
+      return boonRateOf(c)+"💎 per "+what+(notes.length?" ("+notes.join("; ")+")":""); // (Boons pay at game end)
     }
   }
 }
@@ -117,20 +118,22 @@ function pegScore(seq,c,v=value(c)){
   return hits;
 }
 const boonRate=10;
+// (new games) the 2 of Boon, which counts any stashed card, pays 5 per match
+const boonRateOf=c=>S.boonsV3&&rank(c)===2?5:boonRate;
 // each Boon pays at most boonCap (games saved before the cap stay uncapped)
 const boonCap=25;
-function boonAward(c,p){const n=boonRate*boonValue(c,p);return S.boonCap?Math.min(boonCap,n):n}
+function boonAward(c,p){const n=boonRateOf(c)*boonValue(c,p);return S.boonCap?Math.min(boonCap,n):n}
 function boonValue(c,p){
   const stash=p.stash,story=p.story, count=(a,s)=>a.filter(x=>suit(x)===s).length;
   switch(rank(c)){
     case 1:return story.length;case 2:return stash.length;
     case 3:return stash.reduce((n,c,i)=>n+stash.slice(i+1).filter(x=>rank(x)===rank(c)).length,0);
-    case 4:case 8:return count(stash,0);case 5:return count(story,2);case 6:return count(stash,1);
+    case 4:case 8:return count(stash,0);case 5:return S.boonsV3?count(stash,3):count(story,2);case 6:return count(stash,1);
     case 7:return count(stash,2);case 9:return groups(stash,null).filter(g=>g.label==="Fifteen").length;
     // (new games) 10: stashed odd number cards (A 3 5 7 9); J: stashed even number cards (2 4 6 8 10)
     case 10:return S.parityBoons?stash.filter(x=>rank(x)<=10&&rank(x)%2===1).length:count(stash,3);
     case 11:return S.parityBoons?stash.filter(x=>rank(x)<=10&&rank(x)%2===0).length:count(story,3);
     case 12:return groups(stash,null).filter(g=>g.label.startsWith("Run")).length;
-    case 13:return count(story,1);
+    case 13:return S.boonsV3?count(stash,3):count(story,1);
   }
 }
