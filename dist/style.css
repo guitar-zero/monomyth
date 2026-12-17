@@ -177,13 +177,12 @@ main{max-width:1800px;padding:10px 12px 14px}
 .arena #hand .hand-slot+.hand-slot{margin-left:clamp(-27px,-2.5cqw,-12px)}
 .arena #hand .card.selected{transform:translateY(-3px)}
 .arena #hand .hand-slot:hover .card,.arena #hand .card:focus-visible{z-index:8;transform:translateY(min(-18px,calc(120px - 100%)))}
-.arena #hand.long-hand{justify-content:safe center;overflow-x:auto;bottom:0;align-items:stretch}.arena #hand.long-hand .card{height:100%;min-height:0;overflow:auto;transform:none}
 .arena .flying-card{position:absolute;left:0;top:0;z-index:12;width:120px;min-height:150px;pointer-events:none;box-shadow:0 0 12px #efd18b;transform-origin:center}
 @media(max-width:850px){.layout{display:block}.arena{height:calc(100svh - 78px);min-height:540px}aside{margin-top:12px}.arena .hoard{width:46px;height:34px}}
-@media(max-width:520px){main{padding:4px}.arena{min-height:520px}.arena #hand .card{min-width:0;padding:6px}.arena #hand .hand-slot+.hand-slot{margin-left:-6.8%}.arena #hand.long-hand .hand-slot{flex-basis:90px}.arena #hand.long-hand .hand-slot+.hand-slot{margin-left:-8px}.arena .card .power{font-size:12px}.arena .treasure{bottom:39%}.arena .actionbox{max-width:94%;width:94%}.arena .roundtag{font-size:10px}.arena .rival .tablelabel{font-size:10px}}
+@media(max-width:520px){main{padding:4px}.arena{min-height:520px}.arena #hand .card{min-width:0;padding:6px}.arena #hand .hand-slot+.hand-slot{margin-left:-6.8%}.arena .card .power{font-size:12px}.arena .treasure{bottom:39%}.arena .actionbox{max-width:94%;width:94%}.arena .roundtag{font-size:10px}.arena .rival .tablelabel{font-size:10px}}
 .arena .clearing,.arena #listeners{object-fit:cover}
 .arena .performer{width:9%;left:45.5%}
-@media(max-width:520px){.arena #hand .hand-slot{flex-basis:20%}.arena #hand.long-hand .hand-slot{flex-basis:90px}.arena .performer{width:13%;left:43.5%}}
+@media(max-width:520px){.arena #hand .hand-slot{flex-basis:20%}.arena .performer{width:13%;left:43.5%}}
 
 .arena{container-type:size;--person-size:clamp(22px,min(5.6cqw,8cqh),66px)}
 #crowd{position:absolute;inset:0;pointer-events:none}
@@ -518,7 +517,6 @@ dialog:has(.reference-deck){width:min(960px,95vw)}
 /* Hand cards: as wide as the dock allows while staying fully on screen. */
 .arena #hand .hand-slot{flex-basis:min(17%,calc((clamp(138px,22cqh,205px) - 15px) / 1.4))!important}
 .arena #hand .card{transform:none}
-.arena #hand.long-hand .hand-slot{flex-basis:90px!important}
 .arena{--deck-h:calc(190px * var(--fire-card-scale,.5))}
 .card .power{font-size:9cqw!important;line-height:1.24!important}
 .card .family{font-size:8.5cqw!important}
@@ -527,6 +525,12 @@ dialog:has(.reference-deck){width:min(960px,95vw)}
 /* A taller hand dock, so hand cards can be wide enough to read at the fixed card shape. */
 .hand-dock{height:clamp(150px,25cqh,235px)}
 .arena #hand .hand-slot{flex-basis:min(17%,calc((clamp(150px,25cqh,235px) - 15px) / 1.4))!important}
+/* Eight cards keep the normal spacing; from the ninth on they overlap more, so the hand stays as wide as eight (--n is the hand's size, set in ui.js).
+   --tuck is the normal overlap: more when your stash is on the table. (margin percentages, like the width's, are of the hand) */
+.arena #hand.long-hand{--w:min(17%,calc((clamp(150px,25cqh,235px) - 15px) / 1.4));--tuck:clamp(12px,2.5cqw,27px)}
+.arena:has(#stash .card) #hand.long-hand,.arena.tribute-choice-phase:has(#stash .card) #hand.long-hand{--tuck:62px}
+.arena:has(#stash .card) #hand.long-hand:has(.hand-slot:nth-child(8)){translate:-74px 0}
+.arena #hand.long-hand .hand-slot+.hand-slot:not(.first-aside){margin-left:calc(max(var(--w) - var(--tuck),var(--w) * .35) * 7 / (var(--n) - 1) - var(--w))!important}
 .arena .actionbox{bottom:calc(clamp(150px,25cqh,235px) + 4px)}
 
 /* ── The cart, seen from above: a plank wagon 15% larger than the deck, wheels at its sides, handle toward the seer. ── */
@@ -1155,7 +1159,7 @@ i.back.tribute-flight{display:block;border-radius:3px;box-shadow:0 3px 8px #0008
 .arena.active-toast .actionbox,.arena.active-toast .actionbox.idle{visibility:visible!important}
 .arena.active-toast .actionbox #prompt,.arena.active-toast .actionbox.idle #prompt{display:block!important;visibility:visible!important}
 /* a shrine card whose ability fires pops forward and glows for a moment */
-.shrine .card.spotlit,.shrine .shrine-name.spotlit{position:relative;z-index:30;animation:spotlit 1.4s cubic-bezier(.2,1.2,.4,1) both}
+.shrine .card.spotlit,.shrine .shrine-name.spotlit{position:relative;z-index:30;animation:spotlit .5s cubic-bezier(.2,1.2,.4,1) both}
 @keyframes spotlit{0%{scale:1;filter:none}15%{scale:1.9;filter:brightness(1.25) drop-shadow(0 0 12px #ffd56b)}70%{scale:1.7;filter:brightness(1.15) drop-shadow(0 0 10px #ffd56b)}100%{scale:1;filter:none}}
 @media (prefers-reduced-motion:reduce){.shrine .card.spotlit,.shrine .shrine-name.spotlit{animation:none;outline:3px solid #ffd56b}}
 /* handled Toast combos stay put, stamped */
@@ -1546,6 +1550,25 @@ th.winner-lander-col .winner-castle-tag{position:absolute;left:50%;top:auto;righ
 .offering-panel .table-cards .card{position:relative}
 .offering-panel .offer-note{position:absolute;left:6px;right:6px;bottom:6px;z-index:2;padding:3px 4px;border-radius:7px;background:#2a1c10ee;color:#ffe9a8;font:800 13px/1.1 var(--sans);text-align:center;letter-spacing:.02em;pointer-events:none}
 .offering-panel .offer-note.off{background:#3a3030ee;color:#d8c8b8;font-weight:700}
+/* An ability's question: the card that asks at the left, its question and choices beside it. No veil, so your hand and stash stay in view below. */
+.arena.ability-ask .actionbox{display:none!important}
+.arena.ability-ask #cardStage{z-index:31!important;top:calc((100% - clamp(150px,25cqh,235px)) / 2 + 12px)!important;left:50%!important;right:auto!important;bottom:auto!important;translate:-50% -50%;
+  width:max-content;max-width:min(92%,1000px);max-height:none!important;overflow:visible!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.ability-panel{flex-direction:row;align-items:center;gap:26px;padding:18px 26px 20px}
+.ability-source{flex:none;display:grid;justify-items:center;gap:10px}
+.ability-source .altar-cost{margin:0}
+.ability-main{display:grid;justify-items:center;align-content:center;gap:12px;min-width:300px}
+.ability-main .offering-help{margin:0;max-width:440px}
+.ability-main .table-cards{align-items:center;gap:10px}
+.ability-arrow{color:#ffe08a;font:700 26px/1 var(--sans)}
+.ability-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.arena.ability-ask #cardStage .card{zoom:.95}
+.arena.ability-ask #cardStage .table-cards.many .card{zoom:.72}
+.arena.ability-ask #cardStage .ability-source .card{zoom:1.2;box-shadow:0 0 0 3px #ffd56b,0 0 26px 6px #ffcf4a99,0 10px 20px #000a!important}
+.arena.ability-ask #cardStage .table-cards .card:enabled{cursor:pointer}
+.arena.ability-ask #cardStage .table-cards .card:enabled:hover{box-shadow:0 0 0 3px #ffd56b,0 8px 16px #000a!important}
+@media(max-height:520px){.ability-panel{gap:16px;padding:10px 16px 12px}.ability-main{gap:7px;min-width:220px}.ability-main .offering-title{font-size:19px!important}.ability-main .offering-help{font-size:12px;max-width:330px}
+  .arena.ability-ask #cardStage .card{zoom:.6}.arena.ability-ask #cardStage .table-cards.many .card{zoom:.42}.arena.ability-ask #cardStage .ability-source .card{zoom:.9}}
 /* the winner screen's points-per-tale chart */
 .tale-chart{width:min(100%,560px);margin:16px auto 6px;color:#e8d6b0}
 .tale-chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}

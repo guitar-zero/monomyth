@@ -232,6 +232,7 @@ function worth(i,c){
   return base+(s===3?Math.min(5,boonValue(c,p)):0);
 }
 const best=(opts)=>opts.reduce((a,b)=>b.weight>a.weight?b:a);
+// (display) cfg.why: the myth card whose ability is asking, shown large beside the question; cfg.show: other cards to show with it, [{c,tag}]
 async function choose(i,title,help,options,cfg={}){
   const n=cfg.n||1;
   // (display only) who is choosing, for the adventure map's highlight
@@ -267,10 +268,10 @@ async function choose(i,title,help,options,cfg={}){
 async function yes(i,title,help,weight=1,cfg={}){
   return (await choose(i,title,help,[opt(true,"Use ability",weight),opt(false,"Pass",0)],cfg))===true;
 }
-async function takeCards(i,title,help,list,n,zone="hand",bot){
+async function takeCards(i,title,help,list,n,zone="hand",bot,cfg={}){
   if(n<=0)return [];
   if(list.length<=n)return [...list];
-  const res=await choose(i,title,help,list.map(c=>cardOpt(c,0,zone)),{n,bot});
+  const res=await choose(i,title,help,list.map(c=>cardOpt(c,0,zone)),{n,bot,...cfg});
   return n===1?[res]:res;
 }
 function reserve(i,n){for(let k=0;k<n;k++){let c=pull();if(c!=null)S.p[i].reserved.push(c)}}
@@ -306,7 +307,7 @@ async function enshrine(i,c,seen=new Set()){
   if(!S.shrineLastTale&&S.shrineEnd!=null){await shown;await arenaEvent(i,"shrine-complete","");throw decided}
   // An individual trigger resolves once within a single chain of enshrinements.
   // (new games) the 4 of Abyss also triggers on its own enshrinement
-  if(c===16&&S.abyssSelf&&!seen.has(16)){seen.add(16);fired(i,16);if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered."))await draw(i,3,{who:i,c:16})}
+  if(c===16&&S.abyssSelf&&!seen.has(16)){seen.add(16);fired(i,16);if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered.",1,{why:16}))await draw(i,3,{who:i,c:16})}
   // (new games) the 3 and K of Abyss trigger on any enshrine; the 7 of Abyss no longer triggers here at all
   // (new games) the 8 of Abyss pays 3💎 for every card you enshrine, itself included
   if(S.abyssV2&&has(i,20)){fired(i,20);score(i,3,"8 of Abyss","Enshrine bonus")}
@@ -314,15 +315,15 @@ async function enshrine(i,c,seen=new Set()){
   for(const trig of trigs){
   if(!has(i,trig)||seen.has(trig))continue;
   seen.add(trig);fired(i,trig);
-  if(trig===16){if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered."))await draw(i,3,{who:i,c:16})}
-  if(trig===19){if(await yes(i,"Reserve four cards?","Your 7 of Abyss sends them to your stash at the Toast."))reserve(i,4)}
+  if(trig===16){if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered.",1,{why:16}))await draw(i,3,{who:i,c:16})}
+  if(trig===19){if(await yes(i,"Reserve four cards?","Your 7 of Abyss sends them to your stash at the Toast.",1,{why:19}))reserve(i,4)}
   // (new games) the K of Abyss, on enshrining a Boon: your next Tribute scores twice
-  if(trig===25 && S.abyssV2 && await yes(i,"Score your next Tribute twice?","Your K of Abyss doubles your next Tribute.",1)){p.doubleTribute=true;say(you(i)+" will score "+own(i).toLowerCase()+" next Tribute twice.")}
-  if(trig===25 && !S.abyssV2 && p.stash.length && await yes(i,"Bring your stash into hand?",S.abyssV2?"Skip your next draw and draw three cards.":"Skip your next draw and reserve three cards for the Toast.",p.stash.length<3?1:-1)){
+  if(trig===25 && S.abyssV2 && await yes(i,"Score your next Tribute twice?","Your K of Abyss doubles your next Tribute.",1,{why:25})){p.doubleTribute=true;say(you(i)+" will score "+own(i).toLowerCase()+" next Tribute twice.")}
+  if(trig===25 && !S.abyssV2 && p.stash.length && await yes(i,"Bring your stash into hand?",S.abyssV2?"Skip your next draw and draw three cards.":"Skip your next draw and reserve three cards for the Toast.",p.stash.length<3?1:-1,{why:25})){
     // (new games) the K of Abyss draws its three cards now instead of reserving them for the Toast
     p.hand.push(...p.stash.splice(0));p.skip=true;if(S.abyssV2)await draw(i,3,{who:i,c:25});else reserve(i,3);
   }
-  if(trig===15 && S.prophecy!=null && canAddToShrine(i,S.prophecy) && S.deck.length && await yes(i,"Enshrine the prophecy?","Your 3 of Abyss reveals a replacement prophecy.")){
+  if(trig===15 && S.prophecy!=null && canAddToShrine(i,S.prophecy) && S.deck.length && await yes(i,"Enshrine the prophecy?","The prophecy joins your myth for free, and the seer reveals a new one from the deck.",1,{why:15,show:[{c:S.prophecy,tag:"Prophecy"}]})){
     const old=S.prophecy;S.prophecy=pull();await enshrine(i,old,seen);
   }
   }
@@ -373,12 +374,23 @@ function trimPlan(cards,over,value){
 }
 async function trimHand(i,keep,title,stashable=false){
   const p=S.p[i],over=p.hand.length-keep;if(over<=0)return;
-  const gone=await takeCards(i,title,"You hold "+p.hand.length+" cards. Choose "+over+(stashable==="free"?" to stash.":" to discard.")+(stashable&&stashable!=="free"?" You may stash them instead, for their Enshrine price.":""),p.hand,over,"hand",trimPlan(p.hand,over,stashable
+  // (experiment, S.stashOne) only one of the cards trimmed before boasting may be stashed each tale; the rest are discarded
+  const one=stashable===true&&S.stashOne,left=one&&S.trimStashed[i]!==S.round;
+  const stashValue=c=>canSpend(i,inscriptionPrice(c))?Math.max(0,worth(i,c)-aiThrift(i)*inscriptionPrice(c)):0;
+  const gone=await takeCards(i,title,"You hold "+p.hand.length+" cards. Choose "+over+(stashable==="free"?" to stash.":" to discard.")+(one?left?over===1?" You may stash it instead, for its Enshrine price.":" You may stash one of them, for its Enshrine price.":" You already stashed a card before boasting this tale.":stashable&&stashable!=="free"?" You may stash them instead, for their Enshrine price.":""),p.hand,over,"hand",trimPlan(p.hand,over,stashable
     // (free stash) keep the 5 that would count best in the Toast, plus what the trimmed cards are worth in the stash
-    ?kept=>groups(kept,S.prophecy,false,p.story).reduce((n,g)=>n+g.pts,0)+p.hand.filter(c=>!kept.includes(c)).reduce((n,c)=>n+(stashable==="free"?worth(i,c):canSpend(i,inscriptionPrice(c))?Math.max(0,worth(i,c)-aiThrift(i)*inscriptionPrice(c)):0),0)/aiThrift(i)
+    ?one?kept=>groups(kept,S.prophecy,false,p.story).reduce((n,g)=>n+g.pts,0)+(left?Math.max(0,...p.hand.filter(c=>!kept.includes(c)).map(stashValue)):0)/aiThrift(i)
+    :kept=>groups(kept,S.prophecy,false,p.story).reduce((n,g)=>n+g.pts,0)+p.hand.filter(c=>!kept.includes(c)).reduce((n,c)=>n+(stashable==="free"?worth(i,c):canSpend(i,inscriptionPrice(c))?Math.max(0,worth(i,c)-aiThrift(i)*inscriptionPrice(c)):0),0)/aiThrift(i)
     :cards=>keepValue(cards,S.dealer===i)));
   let stashed=0;
-  for(const c of gone){
+  if(one){
+    for(const c of gone)remove(p.hand,c);
+    const can=left?gone.filter(c=>canSpend(i,inscriptionPrice(c))):[],room=p.stash.length<5;
+    const pickd=can.length?await choose(i,gone.length===1?"Stash or discard "+cardName(gone[0])+"?":"Stash one card?","Stashing costs its Enshrine price."+(gone.length>1?" The rest are discarded.":""),
+      [...can.map(c=>opt(c,"Stash "+(gone.length===1?name(c):cardName(c))+priceTag(i,inscriptionPrice(c)),room&&stashValue(c)>0?stashValue(c):-1,{c,zone:"hand"})),opt("discard",gone.length===1?"Discard":"Discard all",0)]):"discard";
+    for(const c of gone)if(c!==pickd)S.discard.push(c);
+    if(pickd!=="discard"){const c=pickd;S.trimStashed[i]=S.round;payStash(i,inscriptionPrice(c),"stash of "+name(c));gainStash(i,c);stashed++;await arenaEvent(i,"stash-fly","",{c,ids:[c]})}
+  }else for(const c of gone){
     remove(p.hand,c);
     // (experiment, S.dealStash) a card trimmed before pegging may go to the stash instead, for its Enshrine price in 💎, as in the Toast
     // (experiment, S.dealStash==="free") every trimmed card is stashed, free
@@ -429,21 +441,21 @@ async function deal(){
   const extra=[0,0],predict=[null,null];
   for(const i of [1-S.dealer,S.dealer]){
     const p=S.p[i];
-    if(uses(i,3)&&await yes(i,"Use the 4 of Hearth?","Both storytellers get dealt two extra cards.")){const src={who:i,c:3};await Promise.all([draw(i,2,src),draw(1-i,2,src)])}
+    if(uses(i,3)&&await yes(i,"Use the 4 of Hearth?","Both storytellers get dealt two extra cards.",1,{why:3})){const src={who:i,c:3};await Promise.all([draw(i,2,src),draw(1-i,2,src)])}
     // (new games) the 7 of Hearth deals two: keep each whose colour (red Hearth/Boon, black Abyss/Quest; the cards just name the suits) is in your stash, discard the rest
     if(S.sevenColor){
       const red=c=>S.suitSevens?suit(c):suit(c)===0||suit(c)===3; // (new games: the suit itself must match)
-      if(uses(i,6)&&await yes(i,"Use the 7 of Hearth?",rule(6))){
+      if(uses(i,6)&&await yes(i,"Use the 7 of Hearth?",rule(6),1,{why:6})){
         const cards=[],lost=[];
         for(let k=0;k<2;k++){const c=pull();if(c==null)break;cards.push(c);if(p.stash.some(x=>red(x)===red(c)))p.hand.push(c);else{S.discard.push(c);lost.push(c)}}
         if(cards.length)await arenaEvent(i,"draw","",{cards,lost,src:{who:i,c:6}});
       }
-    }else if(uses(i,6)&&await yes(i,"Use the 7 of Hearth?","Get dealt an extra card. Keep it only if its suit is in your stash.")){
+    }else if(uses(i,6)&&await yes(i,"Use the 7 of Hearth?","Get dealt an extra card. Keep it only if its suit is in your stash.",1,{why:6})){
       let c=pull();if(c!=null){if(p.stash.some(x=>suit(x)===suit(c)))p.hand.push(c);else S.deck.unshift(c)}
     }
     if(uses(i,11)){await draw(i,1,{who:i,c:11});if(!S.queenDraw)extra[i]++} // (new games: the Queen of Hearth just draws; saves keep her extra Tribute card)
     if(p.stash.length&&uses(i,12)){
-      const c=await choose(i,"Name a stashed rank","",p.stash.map(c=>cardOpt(c,0,"stash")));
+      const c=await choose(i,"Name a stashed rank","Choose a stashed card. You take every card of that rank from your rival’s hand, and they get dealt replacements.",p.stash.map(c=>cardOpt(c,0,"stash")),{why:12});
       const other=S.p[1-i].hand,matching=other.filter(x=>rank(x)===rank(c));
       for(const x of matching)p.hand.push(remove(other,x));await draw(1-i,matching.length,{who:i,c:12});
     }
@@ -451,13 +463,13 @@ async function deal(){
     if(S.ownTributeAce&&S.dealer!==i){}
     else if(uses(i,0)&&S.fairyRace){
       // fairy-race rules: the extra Tribute cards come from the top of the deck, not your hand; your rival still draws that many
-      const n=await choose(i,"Extra Tribute cards?","From the top of the deck. Your rival gets dealt that many extra cards.",[0,1,2].filter(n=>n<=S.deck.length).map(n=>opt(n,String(n),S.dealer===i?n:-n)),{ability:0});
+      const n=await choose(i,"Extra Tribute cards?","From the top of the deck. Your rival gets dealt that many extra cards.",[0,1,2].filter(n=>n<=S.deck.length).map(n=>opt(n,String(n),S.dealer===i?n:-n)),{ability:0,why:0});
       const added=[];for(let k=0;k<n;k++){const c=pull();if(c!=null){S.crib.push(c);added.push(c)}}
       if(added.length)await arenaEvent(i,"tribute-in","",{ids:added,fromDeck:true});
       await draw(1-i,n,{who:i,c:0});
     }else if(uses(i,0)){
       let options=[0,1,2].filter(n=>p.hand.length-extra[i]-n>=2);
-      extra[i]+=await choose(i,"Extra Tribute cards?","",options.map(n=>opt(n,String(n),S.dealer===i?n:-n)),{ability:0});
+      extra[i]+=await choose(i,"Extra Tribute cards?","",options.map(n=>opt(n,String(n),S.dealer===i?n:-n)),{ability:0,why:0});
       await draw(1-i,extra[i]-Number(has(i,11)&&!S.queenDraw),{who:i,c:0});
     }
   }
@@ -470,8 +482,8 @@ async function deal(){
     for(const c of tossed)S.crib.push(remove(p.hand,c));
     await arenaEvent(i,"tribute-in","",{ids:tossed}); // the cards fly into the Tribute grail
   }
-  for(const i of [1-S.dealer,S.dealer])if(S.p[i].hand.length&&uses(i,5))predict[i]=await choose(i,"Reveal a hand card","If the prophecy matches its suit, draw a card; its rank, draw two.",S.p[i].hand.map(c=>cardOpt(c)));
-  S.prophecy=pull()??null;
+  for(const i of [1-S.dealer,S.dealer])if(S.p[i].hand.length&&uses(i,5))predict[i]=await choose(i,"Reveal a hand card","Tap a card in your hand to reveal it. If the prophecy matches its suit, draw a card; its rank, draw two.",S.p[i].hand.map(c=>cardOpt(c)),{why:5});
+  S.prophecy=pull()??null;S.trimStashed??=[0,0];
   if(S.prophecy!=null){
     say("The prophecy is "+cardName(S.prophecy)+".");
     await arenaEvent(S.dealer,"prophecy","The seer reveals "+cardName(S.prophecy)+".");
@@ -479,23 +491,23 @@ async function deal(){
     for(const i of [1-S.dealer,S.dealer]){
       let p=S.p[i],c=predict[i];
       if(c!=null)await draw(i,Number(suit(c)===suit(S.prophecy))+2*Number(rank(c)===rank(S.prophecy)),{who:i,c:5});
-      if(p.stash.length&&uses(i,1)&&await yes(i,"Swap the prophecy?","Exchange a stashed card for the prophecy.")){
-        c=await choose(i,"New prophecy","",p.stash.map(x=>cardOpt(x,0,"stash")));
+      if(p.stash.length&&uses(i,1)&&await yes(i,"Swap the prophecy?","Put one of your stashed cards in the prophecy’s place. The prophecy goes to your stash.",1,{why:1,show:[{c:S.prophecy,tag:"Prophecy"}]})){
+        c=await choose(i,"New prophecy","Choose a stashed card to become the new prophecy. The old one goes to your stash.",p.stash.map(x=>cardOpt(x,0,"stash")),{why:1,show:[{c:S.prophecy,tag:"Prophecy"}]});
         remove(p.stash,c);p.stash.push(S.prophecy);S.prophecy=c;
       }
-      if(p.stash.length&&uses(i,4)&&await yes(i,"Exchange your hand?","Take one to five cards from your stash.",-1)){
-        let max=Math.min(5,p.stash.length),n=await choose(i,"How many cards?","",Array.from({length:max},(_,j)=>opt(j+1,String(j+1),j)),{ability:4});
-        let picked=await takeCards(i,"Choose your new hand","",p.stash,n,"stash");
+      if(p.stash.length&&uses(i,4)&&await yes(i,"Exchange your hand?","Take one to five cards from your stash as your new hand. Your current hand goes to your stash.",-1,{why:4})){
+        let max=Math.min(5,p.stash.length),n=await choose(i,"How many cards?","How many stashed cards will be your new hand?",Array.from({length:max},(_,j)=>opt(j+1,String(j+1),j)),{ability:4,why:4});
+        let picked=await takeCards(i,"Choose your new hand","Choose the stashed cards that become your new hand.",p.stash,n,"stash",undefined,{why:4});
         picked.forEach(x=>remove(p.stash,x));p.stash.push(...p.hand);p.hand=picked;
       }
-      if(p.hand.length>=2&&S.p[1-i].hand.length>=2&&uses(i,8)&&await yes(i,"Exchange two cards?","Offer two hand cards for two random cards from your rival.")){
-        const offer=await takeCards(i,"Offer two cards","",p.hand,2);
+      if(p.hand.length>=2&&S.p[1-i].hand.length>=2&&uses(i,8)&&await yes(i,"Exchange two cards?","Offer two hand cards for two random cards from your rival.",1,{why:8})){
+        const offer=await takeCards(i,"Offer two cards","Tap two cards in your hand to give your rival. You get two random cards from theirs.",p.hand,2,"hand",undefined,{why:8});
         let other=S.p[1-i].hand,received=shuffled([...other]).slice(0,2);
         for(const x of received)p.hand.push(remove(other,x));for(const x of offer)other.push(remove(p.hand,x));
       }
-      if(S.deck.length&&uses(i,10)&&await yes(i,"Reveal a second prophecy?","Choose one card to keep as the prophecy.")){
+      if(S.deck.length&&uses(i,10)&&await yes(i,"Reveal a second prophecy?","See the next card of the deck, then keep either one as the prophecy.",1,{why:10,show:[{c:S.prophecy,tag:"Prophecy"}]})){
         const next=pull(),old=S.prophecy;
-        S.prophecy=await choose(i,"Prophecy","",[old,next].map(x=>cardOpt(x,0,"table")));
+        S.prophecy=await choose(i,"Prophecy","Choose which card to keep as the prophecy. The other goes to the bottom of the deck.",[old,next].map(x=>({...cardOpt(x,0,"table"),tag:x===old?"Prophecy":"New card"})),{why:10});
         S.deck.unshift(S.prophecy===old?next:old);
       }
     }
@@ -510,7 +522,7 @@ async function onPeg(i,c,hits){
     if(S.prophecy!=null&&rank(c)===rank(S.prophecy)&&uses(i,14)){const x=pull();if(x!=null){gainStash(i,x);say(you(i)+" stashed the top card of the deck (2 of Abyss).")}}
     // (new games) the 7 of Abyss works once per tale
     if(S.prophecy!=null&&red(c)===red(S.prophecy)&&!(S.sevenOnce&&S.p[i].used.includes(19))&&uses(i,19)){if(S.sevenOnce)S.p[i].used.push(19);const x=pull();if(x!=null){gainStash(i,x);say(you(i)+" stashed the top card of the deck (7 of Abyss).")}}
-  }else if(S.prophecy!=null&&rank(c)===rank(S.prophecy)&&uses(i,14)&&await yes(i,"Reserve the top card of the deck?","Your 2 of Abyss adds it to your stash at the Toast."))reserve(i,1);
+  }else if(S.prophecy!=null&&rank(c)===rank(S.prophecy)&&uses(i,14)&&await yes(i,"Reserve the top card of the deck?","Your 2 of Abyss adds it to your stash at the Toast.",1,{why:14,show:[{c:S.prophecy,tag:"Prophecy"}]}))reserve(i,1);
   // (fairy-race rules: the A, 5 and 9 of Abyss exchange right away, not on your next 31)
   const onlyOn31=!S.fairyRace&&S.round>=S.inscribeOn31FromRound;
   for(const [kind,ability,targetSuit] of [["run",13,0],["fifteen",17,3],["31",20,1],["set",21,2]]){
@@ -526,9 +538,9 @@ async function onPeg(i,c,hits){
     // (new games) no hand card is discarded to pay for the exchange
     if(!has(i,ability)||!possible.length||(!S.abyssV2&&!p.hand.length)||!S.deck.some(x=>suit(x)===targetSuit))continue;
     fired(i,ability);
-    if(!await yes(i,"Exchange an enshrined card?",(S.abyssV2?"":"Discard a hand card. ")+"Return a built "+suits[targetSuit]+" to hand and enshrine the next one from the top of the deck.",-1))continue;
-    if(!S.abyssV2){let cost=await choose(i,"Abyss · discard","",p.hand.map(x=>cardOpt(x)));S.discard.push(remove(p.hand,cost))}
-    let target=await choose(i,"Return an enshrined card","",possible.map(x=>cardOpt(x,0,"story")));
+    if(!await yes(i,"Exchange an enshrined card?",(S.abyssV2?"":"Discard a hand card. ")+"Return a built "+suits[targetSuit]+" to hand and enshrine the next one from the top of the deck.",-1,{why:ability,show:possible.map(x=>({c:x,tag:"In your myth"}))}))continue;
+    if(!S.abyssV2){let cost=await choose(i,"Abyss · discard","Tap a card in your hand to discard.",p.hand.map(x=>cardOpt(x)),{why:ability});S.discard.push(remove(p.hand,cost))}
+    let target=await choose(i,"Return an enshrined card","Choose the "+suits[targetSuit]+" that returns to your hand. The top "+suits[targetSuit]+" of the deck takes its place.",possible.map(x=>cardOpt(x,0,"story")),{why:ability});
     p.hand.push(remove(p.story,target));
     const idx=S.deck.map(suit).lastIndexOf(targetSuit);await enshrine(i,S.deck.splice(idx,1)[0]);
   }
@@ -606,11 +618,11 @@ async function pegTurn(i){
     if(picked==="blind")fired(i,2);
     if(a.adjust!=null){
       const choices=[-a.amount,a.amount].flatMap(d=>pegOptions(i,"hand",d)).map(o=>({...o,zone:"table",label:name(o.c)+" as "+o.v}));
-      const which=await choose(i,"Adjust a boasting value","",choices);
+      const which=await choose(i,"Adjust a boasting value","Choose the card to boast, and its changed value.",choices,{why:a.adjust});
       action=choices.find(o=>o.id===which);p.used.push(a.adjust);
     }
     if(picked==="blind"){
-      const old=await choose(i,"Return a hand card","",p.hand.map(c=>cardOpt(c)));
+      const old=await choose(i,"Return a hand card","Tap a card in your hand to put on the bottom of the deck. You boast the top card of the deck instead.",p.hand.map(c=>cardOpt(c)),{why:2});
       const c=pull();S.deck.unshift(remove(p.hand,old));p.hand.push(c);p.used.push(2);action={source:"hand",v:value(c),c};
     }
     await playPeg(i,action.c,action.v,action.source);played=true;

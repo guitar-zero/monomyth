@@ -210,10 +210,10 @@ const playSound=(()=>{
     if(autoPlay||replaying())return;
     const shrine=[...document.querySelectorAll(".shrine.shrine-"+suit(c))].find(x=>!!x.closest(".rival-shrine")===(player===1));
     const card=shrine?.querySelector('.card[data-card="'+c+'"]');
-    for(const e of [card,shrine?.querySelector(".shrine-name")].filter(Boolean)){e.classList.remove("spotlit");void e.offsetWidth;e.classList.add("spotlit");setTimeout(()=>e.classList.remove("spotlit"),1500/speed())}
+    for(const e of [card,shrine?.querySelector(".shrine-name")].filter(Boolean)){e.classList.remove("spotlit");void e.offsetWidth;e.classList.add("spotlit");setTimeout(()=>e.classList.remove("spotlit"),600/speed())}
     playSound("pick");
   };
-  // whenever a shrine card fires, it leaps out of its shrine, loops all around the screen for 2 seconds trailing gold, and flies home
+  // whenever a shrine card fires, it leaps out of its shrine, loops once around the screen (0.7 seconds) trailing gold, and flies home
   const celebrating=new Set();
   window.celebrate=(player,c)=>{
     if(autoPlay||replaying()||reduced()||!document.body.animate||celebrating.has(c))return;
@@ -232,11 +232,11 @@ const playSound=(()=>{
     for(let k=1;k<steps;k++){const a=a0+dir*2*Math.PI*k/steps,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
       frames.push({transform:"translate("+(x-sx)+"px,"+(y-sy)+"px) scale("+(1+.15*Math.sin(k*1.7))+") rotate("+dir*k*36+"deg)",offset:.06+.84*(k-1)/(steps-2)})}
     frames.push({transform:"translate(0,0) scale("+small+") rotate("+dir*360+"deg)",offset:1});
-    const T=2000/speed(),fly=ghost.animate(frames,{duration:T,easing:"ease-in-out",fill:"forwards"});
+    const T=700/speed(),fly=ghost.animate(frames,{duration:T,easing:"ease-in-out",fill:"forwards"});
     const trail=setInterval(()=>{const r=ghost.getBoundingClientRect(),m=node("i","enshrine-mote");
       Object.assign(m.style,{left:r.left+r.width*Math.random()+"px",top:r.top+r.height*Math.random()+"px"});document.body.append(m);
-      m.animate([{opacity:1,transform:"translate(-50%,-50%) scale(1.2)"},{opacity:0,transform:"translate(-50%,calc(-50% + 24px)) scale(.2)"}],{duration:700,easing:"ease-out"}).finished.then(()=>m.remove(),()=>m.remove());
-    },40);
+      m.animate([{opacity:1,transform:"translate(-50%,-50%) scale(1.2)"},{opacity:0,transform:"translate(-50%,calc(-50% + 24px)) scale(.2)"}],{duration:400,easing:"ease-out"}).finished.then(()=>m.remove(),()=>m.remove());
+    },20);
     fly.finished.catch(()=>{}).then(()=>{clearInterval(trail);ghost.remove();if(card)card.style.visibility="";celebrating.delete(c)});
   };
   // an Abyss power firing gets a purple notice at the top of the table
@@ -394,7 +394,7 @@ const playSound=(()=>{
   function wiggleSource(card){
     card.getAnimations().filter(a=>a.id==="source-wiggle").forEach(a=>a.cancel());
     playSound("pick");
-    return card.animate([0,-9,8,-7,5,-3,0].map((d,k)=>({rotate:d+"deg",scale:k&&k<6?1.35:1,filter:k&&k<6?"brightness(1.2) drop-shadow(0 0 8px #ffd56b)":"none"})),{id:"source-wiggle",duration:560,easing:"ease-in-out"});
+    return card.animate([0,-9,8,-7,5,-3,0].map((d,k)=>({rotate:d+"deg",scale:k&&k<6?1.35:1,filter:k&&k<6?"brightness(1.2) drop-shadow(0 0 8px #ffd56b)":"none"})),{id:"source-wiggle",duration:200,easing:"ease-in-out"});
   }
   async function extraFlight(i,c,src,{delay=0,lost=false,later=false}={}){
     const flyer=document.createElement("i");
@@ -407,12 +407,12 @@ const playSound=(()=>{
       const source=mythCard(src);
       if(source?.getBoundingClientRect().width){
         const there=at(source,0,.8);playSound("slide");
-        await go(here,there,420);here=there;
+        await go(here,there,200);here=there;
         await wiggleSource(source).finished.catch(()=>{});
       }
-      if(lost){await flyer.animate([{transform:here,opacity:1},{transform:here+" translateY(40px) rotate(20deg)",opacity:0}],{duration:360,easing:"ease-in",fill:"forwards"}).finished;return}
+      if(lost){await flyer.animate([{transform:here,opacity:1},{transform:here+" translateY(40px) rotate(20deg)",opacity:0}],{duration:200,easing:"ease-in",fill:"forwards"}).finished;return}
       const slot=later?null:handSlot(i,c),to=slot?.getBoundingClientRect().width?slot:tellers[i];
-      playSound("deal");await go(here,at(to),420);
+      playSound("deal");await go(here,at(to),240);
     }catch{}finally{
       flyer.remove();arriving.delete(c);
       const slot=later||lost?null:handSlot(i,c);if(slot)slot.style.visibility="";
@@ -606,7 +606,7 @@ const playSound=(()=>{
           flights.push(Promise.resolve(stockFlight(stock,target,flights.length*52)).finally(()=>{if(target)target.style.visibility=""}));
         }
         await Promise.all(flights);
-        await Promise.all(extras.map((x,k)=>extraFlight(x.i,x.c,{who:x.i,c:x.src},{delay:k*380})));
+        await Promise.all(extras.map((x,k)=>extraFlight(x.i,x.c,{who:x.i,c:x.src},{delay:k*150})));
       })();
     }
     if(kind==="draw"){
@@ -614,8 +614,8 @@ const playSound=(()=>{
       if(reduced()||!stock.animate){if(!later)render();return}
       if(!later){for(const c of cards)if(!lost.includes(c))arriving.add(c);render()}
       // the card that caused it may still be flying its lap around the table: wait until it's home
-      for(let k=0;src&&celebrating.has(src.c)&&k<40;k++)await pause(75);
-      await Promise.all(cards.map((c,k)=>extraFlight(player,c,src,{delay:k*380,lost:lost.includes(c),later})));
+      for(let k=0;src&&celebrating.has(src.c)&&k<40;k++)await pause(25);
+      await Promise.all(cards.map((c,k)=>extraFlight(player,c,src,{delay:k*150,lost:lost.includes(c),later})));
       return;
     }
     if(kind==="empty-toast"){render();return pause(850)}

@@ -8,7 +8,8 @@
     root.classList.toggle("phone",phone);root.classList.toggle("phone-side",phone&&side);
     meta.setAttribute("content",phone&&side?"width="+Math.round(560*long/short):"width=device-width, initial-scale=1")};
   fit();addEventListener("orientationchange",()=>setTimeout(fit,60));matchMedia("(orientation:landscape)").addEventListener("change",fit)})();
-</script><meta name="theme-color" content="#182e29"><title>Monomyth · Cribbage of Heroes</title><style>:root{--ink:#25362e;--dim:#5a665c;--paper:#f6f3e9;--line:#d4cbb6;--gold:#ba995e;--green:#24453a;--cute:"Superclarendon","Cooper Black","Cooper Std","Bookman Old Style","American Typewriter",Georgia,serif;--serif:"Baskerville","Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Avenir Next",Avenir,system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:var(--ink);font:16px/1.45 var(--sans)}button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}.mast{background:#192f29;color:#f7f1de;display:flex;align-items:center;justify-content:space-between;padding:12px max(4vw,calc((100vw - 1410px)/2));border-bottom:3px double #a78a58;gap:12px}.brand{display:flex;align-items:center;gap:12px;font:small-caps bold 28px var(--serif);letter-spacing:1px}.brandmark{border:1px solid #a38959;display:grid;place-items:center;color:#e0bf83;width:34px;height:34px;font:27px var(--serif);border-radius:6px}.mast nav{display:flex;gap:9px}.mast button{border:1px solid #627165;border-radius:5px;background:transparent;color:#f2efdf;padding:7px 13px;font-size:14px}.mast button:hover{background:#3b5044}main{max-width:1480px;margin:auto;padding:27px 4vw 40px}.titlebar,.panelhead,.handrow,.stashhead,.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:10px}.titlebar{margin-bottom:21px}.kicker,.tablelabel,.roundtag{font-weight:700;text-transform:uppercase;letter-spacing:.13em;font-size:12px}.kicker{color:#796239}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:500}h1{font-size:clamp(34px,4vw,59px);line-height:1.12;letter-spacing:-.04em}.roundtag{border:1px solid #c5b99d;border-radius:20px;padding:7px 15px;color:#665737;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,28%);align-items:start;gap:22px}.game,.panel{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fcfaf2;box-shadow:0 4px 12px #343b2810}.felt{position:relative;isolation:isolate;padding:20px 25px 25px;color:#faf4df;background:radial-gradient(ellipse at 45% 55%,#34594a 0,#24473b 50%,#1a372e 100%);border:5px solid #203c31;box-shadow:inset 0 0 0 1px #9b8758,inset 0 0 0 5px #ffffff06}.felt:after{content:"";pointer-events:none;position:absolute;inset:8px;border:1px solid #a98f5840;border-radius:3px;z-index:-1}.rival{display:flex;align-items:center;gap:10px;min-height:55px}.rival strong{font:600 19px var(--serif)}.rival small{display:block;color:#c3d0bd;font-size:13px}.seat-icon{border:1px solid #9f976c;background:#1b3329;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font:24px var(--serif);color:#d0b783}#backs{margin-left:auto;display:flex;padding-right:4px}.back{position:relative;width:28px;height:42px;margin-left:-10px;border:2px solid #dccea8;border-radius:4px;box-shadow:0 1px 4px #10251e;background:repeating-linear-gradient(45deg,transparent 0 4px,#c9b27350 4px 5px),repeating-linear-gradient(-45deg,#24483a 0 4px,#c9b27370 4px 5px)}.midtable{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:8px;align-items:start;text-align:center;margin:18px 0 21px;padding:18px 0 20px;border-top:1px solid #d4ce9c40;border-bottom:1px solid #d4ce9c40}.tablelabel{color:#d6cfad;display:block;font-size:12px}.tablegroup{display:grid;justify-items:center;gap:10px}.counter,.slot,.mini{height:58px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}.counter{gap:5px}.counter b{font:40px var(--serif)}.counter span{color:#d5d3b9;font-size:14px}.slot{width:42px;border:1px dashed #a8b19688;border-radius:5px;color:#c4bf97;font:24px var(--serif)}#pile{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px}.mini{background:#f3e9cd;color:#243a2e;border:1px solid #d0b68b;box-shadow:0 2px 4px #071a1640;border-radius:4px;font:600 21px var(--serif)}.red{color:#a04432}.handrow{margin-bottom:10px}.handrow .tablelabel{color:#eee7c9}#handmeta{color:#d2d5c1;font-size:13px}
+</script><meta name="theme-color" content="#182e29"><title>Monomyth · Cribbage of Heroes</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTUiIGZpbGw9IiMyNjMwNWMiLz48cGF0aCBkPSJNMTMgMTJsMS4zIDMuMiAzLjIgMS4zLTMuMiAxLjNMMTMgMjFsLTEuMy0zLjItMy4yLTEuMyAzLjItMS4zek01MiAxOGwxIDIuNSAyLjUgMS0yLjUgMS0xIDIuNS0xLTIuNS0yLjUtMSAyLjUtMXoiIGZpbGw9IiNmZmU5YTgiLz48cGF0aCBkPSJNMzMgNWMyIDEwIDE3IDE3IDE3IDMzIDAgMTItOCAyMC0xOCAyMHMtMTgtOC0xOC0xOWMwLTggNS0xMiA3LTE5IDMgMiA1IDUgNSA4IDUtNiA4LTEzIDctMjN6IiBmaWxsPSIjZjQ3NDJiIi8+PHBhdGggZD0iTTMzIDI1YzIgNiAxMCAxMCAxMCAxOSAwIDctNSAxMS0xMSAxMXMtMTEtNC0xMS0xMWMwLTUgMy04IDUtMTEgMSAxIDIgMiAyIDQgMy0zIDUtNyA1LTEyeiIgZmlsbD0iI2ZmZDE1YyIvPjxnIGZpbGw9IiM0YTIyMGEiPjxjaXJjbGUgY3g9IjI3IiBjeT0iNDMiIHI9IjIuNiIvPjxjaXJjbGUgY3g9IjM3IiBjeT0iNDMiIHI9IjIuNiIvPjwvZz48cGF0aCBkPSJNMjkgNDcuNTAwcTMgMy41MDAgNiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0YTIyMGEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGcgZmlsbD0iI2Y0NzQyYiIgb3BhY2l0eT0iLjU1Ij48Y2lyY2xlIGN4PSIyMy41MDAiIGN5PSI0NyIgcj0iMiIvPjxjaXJjbGUgY3g9IjQwLjUwMCIgY3k9IjQ3IiByPSIyIi8+PC9nPjwvc3ZnPg=="><style>:root{--ink:#25362e;--dim:#5a665c;--paper:#f6f3e9;--line:#d4cbb6;--gold:#ba995e;--green:#24453a;--cute:"Superclarendon","Cooper Black","Cooper Std","Bookman Old Style","American Typewriter",Georgia,serif;--serif:"Baskerville","Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Avenir Next",Avenir,system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:var(--ink);font:16px/1.45 var(--sans)}button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}.mast{background:#192f29;color:#f7f1de;display:flex;align-items:center;justify-content:space-between;padding:12px max(4vw,calc((100vw - 1410px)/2));border-bottom:3px double #a78a58;gap:12px}.brand{display:flex;align-items:center;gap:12px;font:small-caps bold 28px var(--serif);letter-spacing:1px}.brandmark{border:1px solid #a38959;display:grid;place-items:center;color:#e0bf83;width:34px;height:34px;font:27px var(--serif);border-radius:6px}.mast nav{display:flex;gap:9px}.mast button{border:1px solid #627165;border-radius:5px;background:transparent;color:#f2efdf;padding:7px 13px;font-size:14px}.mast button:hover{background:#3b5044}main{max-width:1480px;margin:auto;padding:27px 4vw 40px}.titlebar,.panelhead,.handrow,.stashhead,.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:10px}.titlebar{margin-bottom:21px}.kicker,.tablelabel,.roundtag{font-weight:700;text-transform:uppercase;letter-spacing:.13em;font-size:12px}.kicker{color:#796239}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:500}h1{font-size:clamp(34px,4vw,59px);line-height:1.12;letter-spacing:-.04em}.roundtag{border:1px solid #c5b99d;border-radius:20px;padding:7px 15px;color:#665737;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,28%);align-items:start;gap:22px}.game,.panel{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fcfaf2;box-shadow:0 4px 12px #343b2810}.felt{position:relative;isolation:isolate;padding:20px 25px 25px;color:#faf4df;background:radial-gradient(ellipse at 45% 55%,#34594a 0,#24473b 50%,#1a372e 100%);border:5px solid #203c31;box-shadow:inset 0 0 0 1px #9b8758,inset 0 0 0 5px #ffffff06}.felt:after{content:"";pointer-events:none;position:absolute;inset:8px;border:1px solid #a98f5840;border-radius:3px;z-index:-1}.rival{display:flex;align-items:center;gap:10px;min-height:55px}.rival strong{font:600 19px var(--serif)}.rival small{display:block;color:#c3d0bd;font-size:13px}.seat-icon{border:1px solid #9f976c;background:#1b3329;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font:24px var(--serif);color:#d0b783}#backs{margin-left:auto;display:flex;padding-right:4px}.back{position:relative;width:28px;height:42px;margin-left:-10px;border:2px solid #dccea8;border-radius:4px;box-shadow:0 1px 4px #10251e;background:repeating-linear-gradient(45deg,transparent 0 4px,#c9b27350 4px 5px),repeating-linear-gradient(-45deg,#24483a 0 4px,#c9b27370 4px 5px)}.midtable{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:8px;align-items:start;text-align:center;margin:18px 0 21px;padding:18px 0 20px;border-top:1px solid #d4ce9c40;border-bottom:1px solid #d4ce9c40}.tablelabel{color:#d6cfad;display:block;font-size:12px}.tablegroup{display:grid;justify-items:center;gap:10px}.counter,.slot,.mini{height:58px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}.counter{gap:5px}.counter b{font:40px var(--serif)}.counter span{color:#d5d3b9;font-size:14px}.slot{width:42px;border:1px dashed #a8b19688;border-radius:5px;color:#c4bf97;font:24px var(--serif)}#pile{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px}.mini{background:#f3e9cd;color:#243a2e;border:1px solid #d0b68b;box-shadow:0 2px 4px #071a1640;border-radius:4px;font:600 21px var(--serif)}.red{color:#a04432}.handrow{margin-bottom:10px}.handrow .tablelabel{color:#eee7c9}#handmeta{color:#d2d5c1;font-size:13px}
 #hand {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.25rem, (100% - 35px) / 6)), 1fr));
@@ -187,13 +188,12 @@ main{max-width:1800px;padding:10px 12px 14px}
 .arena #hand .hand-slot+.hand-slot{margin-left:clamp(-27px,-2.5cqw,-12px)}
 .arena #hand .card.selected{transform:translateY(-3px)}
 .arena #hand .hand-slot:hover .card,.arena #hand .card:focus-visible{z-index:8;transform:translateY(min(-18px,calc(120px - 100%)))}
-.arena #hand.long-hand{justify-content:safe center;overflow-x:auto;bottom:0;align-items:stretch}.arena #hand.long-hand .card{height:100%;min-height:0;overflow:auto;transform:none}
 .arena .flying-card{position:absolute;left:0;top:0;z-index:12;width:120px;min-height:150px;pointer-events:none;box-shadow:0 0 12px #efd18b;transform-origin:center}
 @media(max-width:850px){.layout{display:block}.arena{height:calc(100svh - 78px);min-height:540px}aside{margin-top:12px}.arena .hoard{width:46px;height:34px}}
-@media(max-width:520px){main{padding:4px}.arena{min-height:520px}.arena #hand .card{min-width:0;padding:6px}.arena #hand .hand-slot+.hand-slot{margin-left:-6.8%}.arena #hand.long-hand .hand-slot{flex-basis:90px}.arena #hand.long-hand .hand-slot+.hand-slot{margin-left:-8px}.arena .card .power{font-size:12px}.arena .treasure{bottom:39%}.arena .actionbox{max-width:94%;width:94%}.arena .roundtag{font-size:10px}.arena .rival .tablelabel{font-size:10px}}
+@media(max-width:520px){main{padding:4px}.arena{min-height:520px}.arena #hand .card{min-width:0;padding:6px}.arena #hand .hand-slot+.hand-slot{margin-left:-6.8%}.arena .card .power{font-size:12px}.arena .treasure{bottom:39%}.arena .actionbox{max-width:94%;width:94%}.arena .roundtag{font-size:10px}.arena .rival .tablelabel{font-size:10px}}
 .arena .clearing,.arena #listeners{object-fit:cover}
 .arena .performer{width:9%;left:45.5%}
-@media(max-width:520px){.arena #hand .hand-slot{flex-basis:20%}.arena #hand.long-hand .hand-slot{flex-basis:90px}.arena .performer{width:13%;left:43.5%}}
+@media(max-width:520px){.arena #hand .hand-slot{flex-basis:20%}.arena .performer{width:13%;left:43.5%}}
 
 .arena{container-type:size;--person-size:clamp(22px,min(5.6cqw,8cqh),66px)}
 #crowd{position:absolute;inset:0;pointer-events:none}
@@ -528,7 +528,6 @@ dialog:has(.reference-deck){width:min(960px,95vw)}
 /* Hand cards: as wide as the dock allows while staying fully on screen. */
 .arena #hand .hand-slot{flex-basis:min(17%,calc((clamp(138px,22cqh,205px) - 15px) / 1.4))!important}
 .arena #hand .card{transform:none}
-.arena #hand.long-hand .hand-slot{flex-basis:90px!important}
 .arena{--deck-h:calc(190px * var(--fire-card-scale,.5))}
 .card .power{font-size:9cqw!important;line-height:1.24!important}
 .card .family{font-size:8.5cqw!important}
@@ -537,6 +536,12 @@ dialog:has(.reference-deck){width:min(960px,95vw)}
 /* A taller hand dock, so hand cards can be wide enough to read at the fixed card shape. */
 .hand-dock{height:clamp(150px,25cqh,235px)}
 .arena #hand .hand-slot{flex-basis:min(17%,calc((clamp(150px,25cqh,235px) - 15px) / 1.4))!important}
+/* Eight cards keep the normal spacing; from the ninth on they overlap more, so the hand stays as wide as eight (--n is the hand's size, set in ui.js).
+   --tuck is the normal overlap: more when your stash is on the table. (margin percentages, like the width's, are of the hand) */
+.arena #hand.long-hand{--w:min(17%,calc((clamp(150px,25cqh,235px) - 15px) / 1.4));--tuck:clamp(12px,2.5cqw,27px)}
+.arena:has(#stash .card) #hand.long-hand,.arena.tribute-choice-phase:has(#stash .card) #hand.long-hand{--tuck:62px}
+.arena:has(#stash .card) #hand.long-hand:has(.hand-slot:nth-child(8)){translate:-74px 0}
+.arena #hand.long-hand .hand-slot+.hand-slot:not(.first-aside){margin-left:calc(max(var(--w) - var(--tuck),var(--w) * .35) * 7 / (var(--n) - 1) - var(--w))!important}
 .arena .actionbox{bottom:calc(clamp(150px,25cqh,235px) + 4px)}
 
 /* ── The cart, seen from above: a plank wagon 15% larger than the deck, wheels at its sides, handle toward the seer. ── */
@@ -1165,7 +1170,7 @@ i.back.tribute-flight{display:block;border-radius:3px;box-shadow:0 3px 8px #0008
 .arena.active-toast .actionbox,.arena.active-toast .actionbox.idle{visibility:visible!important}
 .arena.active-toast .actionbox #prompt,.arena.active-toast .actionbox.idle #prompt{display:block!important;visibility:visible!important}
 /* a shrine card whose ability fires pops forward and glows for a moment */
-.shrine .card.spotlit,.shrine .shrine-name.spotlit{position:relative;z-index:30;animation:spotlit 1.4s cubic-bezier(.2,1.2,.4,1) both}
+.shrine .card.spotlit,.shrine .shrine-name.spotlit{position:relative;z-index:30;animation:spotlit .5s cubic-bezier(.2,1.2,.4,1) both}
 @keyframes spotlit{0%{scale:1;filter:none}15%{scale:1.9;filter:brightness(1.25) drop-shadow(0 0 12px #ffd56b)}70%{scale:1.7;filter:brightness(1.15) drop-shadow(0 0 10px #ffd56b)}100%{scale:1;filter:none}}
 @media (prefers-reduced-motion:reduce){.shrine .card.spotlit,.shrine .shrine-name.spotlit{animation:none;outline:3px solid #ffd56b}}
 /* handled Toast combos stay put, stamped */
@@ -1555,6 +1560,25 @@ th.winner-lander-col .winner-castle-tag{position:absolute;left:50%;top:auto;righ
 .offering-panel .table-cards .card{position:relative}
 .offering-panel .offer-note{position:absolute;left:6px;right:6px;bottom:6px;z-index:2;padding:3px 4px;border-radius:7px;background:#2a1c10ee;color:#ffe9a8;font:800 13px/1.1 var(--sans);text-align:center;letter-spacing:.02em;pointer-events:none}
 .offering-panel .offer-note.off{background:#3a3030ee;color:#d8c8b8;font-weight:700}
+/* An ability's question: the card that asks at the left, its question and choices beside it. No veil, so your hand and stash stay in view below. */
+.arena.ability-ask .actionbox{display:none!important}
+.arena.ability-ask #cardStage{z-index:31!important;top:calc((100% - clamp(150px,25cqh,235px)) / 2 + 12px)!important;left:50%!important;right:auto!important;bottom:auto!important;translate:-50% -50%;
+  width:max-content;max-width:min(92%,1000px);max-height:none!important;overflow:visible!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.ability-panel{flex-direction:row;align-items:center;gap:26px;padding:18px 26px 20px}
+.ability-source{flex:none;display:grid;justify-items:center;gap:10px}
+.ability-source .altar-cost{margin:0}
+.ability-main{display:grid;justify-items:center;align-content:center;gap:12px;min-width:300px}
+.ability-main .offering-help{margin:0;max-width:440px}
+.ability-main .table-cards{align-items:center;gap:10px}
+.ability-arrow{color:#ffe08a;font:700 26px/1 var(--sans)}
+.ability-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.arena.ability-ask #cardStage .card{zoom:.95}
+.arena.ability-ask #cardStage .table-cards.many .card{zoom:.72}
+.arena.ability-ask #cardStage .ability-source .card{zoom:1.2;box-shadow:0 0 0 3px #ffd56b,0 0 26px 6px #ffcf4a99,0 10px 20px #000a!important}
+.arena.ability-ask #cardStage .table-cards .card:enabled{cursor:pointer}
+.arena.ability-ask #cardStage .table-cards .card:enabled:hover{box-shadow:0 0 0 3px #ffd56b,0 8px 16px #000a!important}
+@media(max-height:520px){.ability-panel{gap:16px;padding:10px 16px 12px}.ability-main{gap:7px;min-width:220px}.ability-main .offering-title{font-size:19px!important}.ability-main .offering-help{font-size:12px;max-width:330px}
+  .arena.ability-ask #cardStage .card{zoom:.6}.arena.ability-ask #cardStage .table-cards.many .card{zoom:.42}.arena.ability-ask #cardStage .ability-source .card{zoom:.9}}
 /* the winner screen's points-per-tale chart */
 .tale-chart{width:min(100%,560px);margin:16px auto 6px;color:#e8d6b0}
 .tale-chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
@@ -2079,6 +2103,7 @@ function worth(i,c){
   return base+(s===3?Math.min(5,boonValue(c,p)):0);
 }
 const best=(opts)=>opts.reduce((a,b)=>b.weight>a.weight?b:a);
+// (display) cfg.why: the myth card whose ability is asking, shown large beside the question; cfg.show: other cards to show with it, [{c,tag}]
 async function choose(i,title,help,options,cfg={}){
   const n=cfg.n||1;
   // (display only) who is choosing, for the adventure map's highlight
@@ -2114,10 +2139,10 @@ async function choose(i,title,help,options,cfg={}){
 async function yes(i,title,help,weight=1,cfg={}){
   return (await choose(i,title,help,[opt(true,"Use ability",weight),opt(false,"Pass",0)],cfg))===true;
 }
-async function takeCards(i,title,help,list,n,zone="hand",bot){
+async function takeCards(i,title,help,list,n,zone="hand",bot,cfg={}){
   if(n<=0)return [];
   if(list.length<=n)return [...list];
-  const res=await choose(i,title,help,list.map(c=>cardOpt(c,0,zone)),{n,bot});
+  const res=await choose(i,title,help,list.map(c=>cardOpt(c,0,zone)),{n,bot,...cfg});
   return n===1?[res]:res;
 }
 function reserve(i,n){for(let k=0;k<n;k++){let c=pull();if(c!=null)S.p[i].reserved.push(c)}}
@@ -2153,7 +2178,7 @@ async function enshrine(i,c,seen=new Set()){
   if(!S.shrineLastTale&&S.shrineEnd!=null){await shown;await arenaEvent(i,"shrine-complete","");throw decided}
   // An individual trigger resolves once within a single chain of enshrinements.
   // (new games) the 4 of Abyss also triggers on its own enshrinement
-  if(c===16&&S.abyssSelf&&!seen.has(16)){seen.add(16);fired(i,16);if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered."))await draw(i,3,{who:i,c:16})}
+  if(c===16&&S.abyssSelf&&!seen.has(16)){seen.add(16);fired(i,16);if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered.",1,{why:16}))await draw(i,3,{who:i,c:16})}
   // (new games) the 3 and K of Abyss trigger on any enshrine; the 7 of Abyss no longer triggers here at all
   // (new games) the 8 of Abyss pays 3💎 for every card you enshrine, itself included
   if(S.abyssV2&&has(i,20)){fired(i,20);score(i,3,"8 of Abyss","Enshrine bonus")}
@@ -2161,15 +2186,15 @@ async function enshrine(i,c,seen=new Set()){
   for(const trig of trigs){
   if(!has(i,trig)||seen.has(trig))continue;
   seen.add(trig);fired(i,trig);
-  if(trig===16){if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered."))await draw(i,3,{who:i,c:16})}
-  if(trig===19){if(await yes(i,"Reserve four cards?","Your 7 of Abyss sends them to your stash at the Toast."))reserve(i,4)}
+  if(trig===16){if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered.",1,{why:16}))await draw(i,3,{who:i,c:16})}
+  if(trig===19){if(await yes(i,"Reserve four cards?","Your 7 of Abyss sends them to your stash at the Toast.",1,{why:19}))reserve(i,4)}
   // (new games) the K of Abyss, on enshrining a Boon: your next Tribute scores twice
-  if(trig===25 && S.abyssV2 && await yes(i,"Score your next Tribute twice?","Your K of Abyss doubles your next Tribute.",1)){p.doubleTribute=true;say(you(i)+" will score "+own(i).toLowerCase()+" next Tribute twice.")}
-  if(trig===25 && !S.abyssV2 && p.stash.length && await yes(i,"Bring your stash into hand?",S.abyssV2?"Skip your next draw and draw three cards.":"Skip your next draw and reserve three cards for the Toast.",p.stash.length<3?1:-1)){
+  if(trig===25 && S.abyssV2 && await yes(i,"Score your next Tribute twice?","Your K of Abyss doubles your next Tribute.",1,{why:25})){p.doubleTribute=true;say(you(i)+" will score "+own(i).toLowerCase()+" next Tribute twice.")}
+  if(trig===25 && !S.abyssV2 && p.stash.length && await yes(i,"Bring your stash into hand?",S.abyssV2?"Skip your next draw and draw three cards.":"Skip your next draw and reserve three cards for the Toast.",p.stash.length<3?1:-1,{why:25})){
     // (new games) the K of Abyss draws its three cards now instead of reserving them for the Toast
     p.hand.push(...p.stash.splice(0));p.skip=true;if(S.abyssV2)await draw(i,3,{who:i,c:25});else reserve(i,3);
   }
-  if(trig===15 && S.prophecy!=null && canAddToShrine(i,S.prophecy) && S.deck.length && await yes(i,"Enshrine the prophecy?","Your 3 of Abyss reveals a replacement prophecy.")){
+  if(trig===15 && S.prophecy!=null && canAddToShrine(i,S.prophecy) && S.deck.length && await yes(i,"Enshrine the prophecy?","The prophecy joins your myth for free, and the seer reveals a new one from the deck.",1,{why:15,show:[{c:S.prophecy,tag:"Prophecy"}]})){
     const old=S.prophecy;S.prophecy=pull();await enshrine(i,old,seen);
   }
   }
@@ -2220,12 +2245,23 @@ function trimPlan(cards,over,value){
 }
 async function trimHand(i,keep,title,stashable=false){
   const p=S.p[i],over=p.hand.length-keep;if(over<=0)return;
-  const gone=await takeCards(i,title,"You hold "+p.hand.length+" cards. Choose "+over+(stashable==="free"?" to stash.":" to discard.")+(stashable&&stashable!=="free"?" You may stash them instead, for their Enshrine price.":""),p.hand,over,"hand",trimPlan(p.hand,over,stashable
+  // (experiment, S.stashOne) only one of the cards trimmed before boasting may be stashed each tale; the rest are discarded
+  const one=stashable===true&&S.stashOne,left=one&&S.trimStashed[i]!==S.round;
+  const stashValue=c=>canSpend(i,inscriptionPrice(c))?Math.max(0,worth(i,c)-aiThrift(i)*inscriptionPrice(c)):0;
+  const gone=await takeCards(i,title,"You hold "+p.hand.length+" cards. Choose "+over+(stashable==="free"?" to stash.":" to discard.")+(one?left?over===1?" You may stash it instead, for its Enshrine price.":" You may stash one of them, for its Enshrine price.":" You already stashed a card before boasting this tale.":stashable&&stashable!=="free"?" You may stash them instead, for their Enshrine price.":""),p.hand,over,"hand",trimPlan(p.hand,over,stashable
     // (free stash) keep the 5 that would count best in the Toast, plus what the trimmed cards are worth in the stash
-    ?kept=>groups(kept,S.prophecy,false,p.story).reduce((n,g)=>n+g.pts,0)+p.hand.filter(c=>!kept.includes(c)).reduce((n,c)=>n+(stashable==="free"?worth(i,c):canSpend(i,inscriptionPrice(c))?Math.max(0,worth(i,c)-aiThrift(i)*inscriptionPrice(c)):0),0)/aiThrift(i)
+    ?one?kept=>groups(kept,S.prophecy,false,p.story).reduce((n,g)=>n+g.pts,0)+(left?Math.max(0,...p.hand.filter(c=>!kept.includes(c)).map(stashValue)):0)/aiThrift(i)
+    :kept=>groups(kept,S.prophecy,false,p.story).reduce((n,g)=>n+g.pts,0)+p.hand.filter(c=>!kept.includes(c)).reduce((n,c)=>n+(stashable==="free"?worth(i,c):canSpend(i,inscriptionPrice(c))?Math.max(0,worth(i,c)-aiThrift(i)*inscriptionPrice(c)):0),0)/aiThrift(i)
     :cards=>keepValue(cards,S.dealer===i)));
   let stashed=0;
-  for(const c of gone){
+  if(one){
+    for(const c of gone)remove(p.hand,c);
+    const can=left?gone.filter(c=>canSpend(i,inscriptionPrice(c))):[],room=p.stash.length<5;
+    const pickd=can.length?await choose(i,gone.length===1?"Stash or discard "+cardName(gone[0])+"?":"Stash one card?","Stashing costs its Enshrine price."+(gone.length>1?" The rest are discarded.":""),
+      [...can.map(c=>opt(c,"Stash "+(gone.length===1?name(c):cardName(c))+priceTag(i,inscriptionPrice(c)),room&&stashValue(c)>0?stashValue(c):-1,{c,zone:"hand"})),opt("discard",gone.length===1?"Discard":"Discard all",0)]):"discard";
+    for(const c of gone)if(c!==pickd)S.discard.push(c);
+    if(pickd!=="discard"){const c=pickd;S.trimStashed[i]=S.round;payStash(i,inscriptionPrice(c),"stash of "+name(c));gainStash(i,c);stashed++;await arenaEvent(i,"stash-fly","",{c,ids:[c]})}
+  }else for(const c of gone){
     remove(p.hand,c);
     // (experiment, S.dealStash) a card trimmed before pegging may go to the stash instead, for its Enshrine price in 💎, as in the Toast
     // (experiment, S.dealStash==="free") every trimmed card is stashed, free
@@ -2276,21 +2312,21 @@ async function deal(){
   const extra=[0,0],predict=[null,null];
   for(const i of [1-S.dealer,S.dealer]){
     const p=S.p[i];
-    if(uses(i,3)&&await yes(i,"Use the 4 of Hearth?","Both storytellers get dealt two extra cards.")){const src={who:i,c:3};await Promise.all([draw(i,2,src),draw(1-i,2,src)])}
+    if(uses(i,3)&&await yes(i,"Use the 4 of Hearth?","Both storytellers get dealt two extra cards.",1,{why:3})){const src={who:i,c:3};await Promise.all([draw(i,2,src),draw(1-i,2,src)])}
     // (new games) the 7 of Hearth deals two: keep each whose colour (red Hearth/Boon, black Abyss/Quest; the cards just name the suits) is in your stash, discard the rest
     if(S.sevenColor){
       const red=c=>S.suitSevens?suit(c):suit(c)===0||suit(c)===3; // (new games: the suit itself must match)
-      if(uses(i,6)&&await yes(i,"Use the 7 of Hearth?",rule(6))){
+      if(uses(i,6)&&await yes(i,"Use the 7 of Hearth?",rule(6),1,{why:6})){
         const cards=[],lost=[];
         for(let k=0;k<2;k++){const c=pull();if(c==null)break;cards.push(c);if(p.stash.some(x=>red(x)===red(c)))p.hand.push(c);else{S.discard.push(c);lost.push(c)}}
         if(cards.length)await arenaEvent(i,"draw","",{cards,lost,src:{who:i,c:6}});
       }
-    }else if(uses(i,6)&&await yes(i,"Use the 7 of Hearth?","Get dealt an extra card. Keep it only if its suit is in your stash.")){
+    }else if(uses(i,6)&&await yes(i,"Use the 7 of Hearth?","Get dealt an extra card. Keep it only if its suit is in your stash.",1,{why:6})){
       let c=pull();if(c!=null){if(p.stash.some(x=>suit(x)===suit(c)))p.hand.push(c);else S.deck.unshift(c)}
     }
     if(uses(i,11)){await draw(i,1,{who:i,c:11});if(!S.queenDraw)extra[i]++} // (new games: the Queen of Hearth just draws; saves keep her extra Tribute card)
     if(p.stash.length&&uses(i,12)){
-      const c=await choose(i,"Name a stashed rank","",p.stash.map(c=>cardOpt(c,0,"stash")));
+      const c=await choose(i,"Name a stashed rank","Choose a stashed card. You take every card of that rank from your rival’s hand, and they get dealt replacements.",p.stash.map(c=>cardOpt(c,0,"stash")),{why:12});
       const other=S.p[1-i].hand,matching=other.filter(x=>rank(x)===rank(c));
       for(const x of matching)p.hand.push(remove(other,x));await draw(1-i,matching.length,{who:i,c:12});
     }
@@ -2298,13 +2334,13 @@ async function deal(){
     if(S.ownTributeAce&&S.dealer!==i){}
     else if(uses(i,0)&&S.fairyRace){
       // fairy-race rules: the extra Tribute cards come from the top of the deck, not your hand; your rival still draws that many
-      const n=await choose(i,"Extra Tribute cards?","From the top of the deck. Your rival gets dealt that many extra cards.",[0,1,2].filter(n=>n<=S.deck.length).map(n=>opt(n,String(n),S.dealer===i?n:-n)),{ability:0});
+      const n=await choose(i,"Extra Tribute cards?","From the top of the deck. Your rival gets dealt that many extra cards.",[0,1,2].filter(n=>n<=S.deck.length).map(n=>opt(n,String(n),S.dealer===i?n:-n)),{ability:0,why:0});
       const added=[];for(let k=0;k<n;k++){const c=pull();if(c!=null){S.crib.push(c);added.push(c)}}
       if(added.length)await arenaEvent(i,"tribute-in","",{ids:added,fromDeck:true});
       await draw(1-i,n,{who:i,c:0});
     }else if(uses(i,0)){
       let options=[0,1,2].filter(n=>p.hand.length-extra[i]-n>=2);
-      extra[i]+=await choose(i,"Extra Tribute cards?","",options.map(n=>opt(n,String(n),S.dealer===i?n:-n)),{ability:0});
+      extra[i]+=await choose(i,"Extra Tribute cards?","",options.map(n=>opt(n,String(n),S.dealer===i?n:-n)),{ability:0,why:0});
       await draw(1-i,extra[i]-Number(has(i,11)&&!S.queenDraw),{who:i,c:0});
     }
   }
@@ -2317,8 +2353,8 @@ async function deal(){
     for(const c of tossed)S.crib.push(remove(p.hand,c));
     await arenaEvent(i,"tribute-in","",{ids:tossed}); // the cards fly into the Tribute grail
   }
-  for(const i of [1-S.dealer,S.dealer])if(S.p[i].hand.length&&uses(i,5))predict[i]=await choose(i,"Reveal a hand card","If the prophecy matches its suit, draw a card; its rank, draw two.",S.p[i].hand.map(c=>cardOpt(c)));
-  S.prophecy=pull()??null;
+  for(const i of [1-S.dealer,S.dealer])if(S.p[i].hand.length&&uses(i,5))predict[i]=await choose(i,"Reveal a hand card","Tap a card in your hand to reveal it. If the prophecy matches its suit, draw a card; its rank, draw two.",S.p[i].hand.map(c=>cardOpt(c)),{why:5});
+  S.prophecy=pull()??null;S.trimStashed??=[0,0];
   if(S.prophecy!=null){
     say("The prophecy is "+cardName(S.prophecy)+".");
     await arenaEvent(S.dealer,"prophecy","The seer reveals "+cardName(S.prophecy)+".");
@@ -2326,23 +2362,23 @@ async function deal(){
     for(const i of [1-S.dealer,S.dealer]){
       let p=S.p[i],c=predict[i];
       if(c!=null)await draw(i,Number(suit(c)===suit(S.prophecy))+2*Number(rank(c)===rank(S.prophecy)),{who:i,c:5});
-      if(p.stash.length&&uses(i,1)&&await yes(i,"Swap the prophecy?","Exchange a stashed card for the prophecy.")){
-        c=await choose(i,"New prophecy","",p.stash.map(x=>cardOpt(x,0,"stash")));
+      if(p.stash.length&&uses(i,1)&&await yes(i,"Swap the prophecy?","Put one of your stashed cards in the prophecy’s place. The prophecy goes to your stash.",1,{why:1,show:[{c:S.prophecy,tag:"Prophecy"}]})){
+        c=await choose(i,"New prophecy","Choose a stashed card to become the new prophecy. The old one goes to your stash.",p.stash.map(x=>cardOpt(x,0,"stash")),{why:1,show:[{c:S.prophecy,tag:"Prophecy"}]});
         remove(p.stash,c);p.stash.push(S.prophecy);S.prophecy=c;
       }
-      if(p.stash.length&&uses(i,4)&&await yes(i,"Exchange your hand?","Take one to five cards from your stash.",-1)){
-        let max=Math.min(5,p.stash.length),n=await choose(i,"How many cards?","",Array.from({length:max},(_,j)=>opt(j+1,String(j+1),j)),{ability:4});
-        let picked=await takeCards(i,"Choose your new hand","",p.stash,n,"stash");
+      if(p.stash.length&&uses(i,4)&&await yes(i,"Exchange your hand?","Take one to five cards from your stash as your new hand. Your current hand goes to your stash.",-1,{why:4})){
+        let max=Math.min(5,p.stash.length),n=await choose(i,"How many cards?","How many stashed cards will be your new hand?",Array.from({length:max},(_,j)=>opt(j+1,String(j+1),j)),{ability:4,why:4});
+        let picked=await takeCards(i,"Choose your new hand","Choose the stashed cards that become your new hand.",p.stash,n,"stash",undefined,{why:4});
         picked.forEach(x=>remove(p.stash,x));p.stash.push(...p.hand);p.hand=picked;
       }
-      if(p.hand.length>=2&&S.p[1-i].hand.length>=2&&uses(i,8)&&await yes(i,"Exchange two cards?","Offer two hand cards for two random cards from your rival.")){
-        const offer=await takeCards(i,"Offer two cards","",p.hand,2);
+      if(p.hand.length>=2&&S.p[1-i].hand.length>=2&&uses(i,8)&&await yes(i,"Exchange two cards?","Offer two hand cards for two random cards from your rival.",1,{why:8})){
+        const offer=await takeCards(i,"Offer two cards","Tap two cards in your hand to give your rival. You get two random cards from theirs.",p.hand,2,"hand",undefined,{why:8});
         let other=S.p[1-i].hand,received=shuffled([...other]).slice(0,2);
         for(const x of received)p.hand.push(remove(other,x));for(const x of offer)other.push(remove(p.hand,x));
       }
-      if(S.deck.length&&uses(i,10)&&await yes(i,"Reveal a second prophecy?","Choose one card to keep as the prophecy.")){
+      if(S.deck.length&&uses(i,10)&&await yes(i,"Reveal a second prophecy?","See the next card of the deck, then keep either one as the prophecy.",1,{why:10,show:[{c:S.prophecy,tag:"Prophecy"}]})){
         const next=pull(),old=S.prophecy;
-        S.prophecy=await choose(i,"Prophecy","",[old,next].map(x=>cardOpt(x,0,"table")));
+        S.prophecy=await choose(i,"Prophecy","Choose which card to keep as the prophecy. The other goes to the bottom of the deck.",[old,next].map(x=>({...cardOpt(x,0,"table"),tag:x===old?"Prophecy":"New card"})),{why:10});
         S.deck.unshift(S.prophecy===old?next:old);
       }
     }
@@ -2357,7 +2393,7 @@ async function onPeg(i,c,hits){
     if(S.prophecy!=null&&rank(c)===rank(S.prophecy)&&uses(i,14)){const x=pull();if(x!=null){gainStash(i,x);say(you(i)+" stashed the top card of the deck (2 of Abyss).")}}
     // (new games) the 7 of Abyss works once per tale
     if(S.prophecy!=null&&red(c)===red(S.prophecy)&&!(S.sevenOnce&&S.p[i].used.includes(19))&&uses(i,19)){if(S.sevenOnce)S.p[i].used.push(19);const x=pull();if(x!=null){gainStash(i,x);say(you(i)+" stashed the top card of the deck (7 of Abyss).")}}
-  }else if(S.prophecy!=null&&rank(c)===rank(S.prophecy)&&uses(i,14)&&await yes(i,"Reserve the top card of the deck?","Your 2 of Abyss adds it to your stash at the Toast."))reserve(i,1);
+  }else if(S.prophecy!=null&&rank(c)===rank(S.prophecy)&&uses(i,14)&&await yes(i,"Reserve the top card of the deck?","Your 2 of Abyss adds it to your stash at the Toast.",1,{why:14,show:[{c:S.prophecy,tag:"Prophecy"}]}))reserve(i,1);
   // (fairy-race rules: the A, 5 and 9 of Abyss exchange right away, not on your next 31)
   const onlyOn31=!S.fairyRace&&S.round>=S.inscribeOn31FromRound;
   for(const [kind,ability,targetSuit] of [["run",13,0],["fifteen",17,3],["31",20,1],["set",21,2]]){
@@ -2373,9 +2409,9 @@ async function onPeg(i,c,hits){
     // (new games) no hand card is discarded to pay for the exchange
     if(!has(i,ability)||!possible.length||(!S.abyssV2&&!p.hand.length)||!S.deck.some(x=>suit(x)===targetSuit))continue;
     fired(i,ability);
-    if(!await yes(i,"Exchange an enshrined card?",(S.abyssV2?"":"Discard a hand card. ")+"Return a built "+suits[targetSuit]+" to hand and enshrine the next one from the top of the deck.",-1))continue;
-    if(!S.abyssV2){let cost=await choose(i,"Abyss · discard","",p.hand.map(x=>cardOpt(x)));S.discard.push(remove(p.hand,cost))}
-    let target=await choose(i,"Return an enshrined card","",possible.map(x=>cardOpt(x,0,"story")));
+    if(!await yes(i,"Exchange an enshrined card?",(S.abyssV2?"":"Discard a hand card. ")+"Return a built "+suits[targetSuit]+" to hand and enshrine the next one from the top of the deck.",-1,{why:ability,show:possible.map(x=>({c:x,tag:"In your myth"}))}))continue;
+    if(!S.abyssV2){let cost=await choose(i,"Abyss · discard","Tap a card in your hand to discard.",p.hand.map(x=>cardOpt(x)),{why:ability});S.discard.push(remove(p.hand,cost))}
+    let target=await choose(i,"Return an enshrined card","Choose the "+suits[targetSuit]+" that returns to your hand. The top "+suits[targetSuit]+" of the deck takes its place.",possible.map(x=>cardOpt(x,0,"story")),{why:ability});
     p.hand.push(remove(p.story,target));
     const idx=S.deck.map(suit).lastIndexOf(targetSuit);await enshrine(i,S.deck.splice(idx,1)[0]);
   }
@@ -2453,11 +2489,11 @@ async function pegTurn(i){
     if(picked==="blind")fired(i,2);
     if(a.adjust!=null){
       const choices=[-a.amount,a.amount].flatMap(d=>pegOptions(i,"hand",d)).map(o=>({...o,zone:"table",label:name(o.c)+" as "+o.v}));
-      const which=await choose(i,"Adjust a boasting value","",choices);
+      const which=await choose(i,"Adjust a boasting value","Choose the card to boast, and its changed value.",choices,{why:a.adjust});
       action=choices.find(o=>o.id===which);p.used.push(a.adjust);
     }
     if(picked==="blind"){
-      const old=await choose(i,"Return a hand card","",p.hand.map(c=>cardOpt(c)));
+      const old=await choose(i,"Return a hand card","Tap a card in your hand to put on the bottom of the deck. You boast the top card of the deck instead.",p.hand.map(c=>cardOpt(c)),{why:2});
       const c=pull();S.deck.unshift(remove(p.hand,old));p.hand.push(c);p.used.push(2);action={source:"hand",v:value(c),c};
     }
     await playPeg(i,action.c,action.v,action.source);played=true;
@@ -2842,10 +2878,10 @@ const playSound=(()=>{
     if(autoPlay||replaying())return;
     const shrine=[...document.querySelectorAll(".shrine.shrine-"+suit(c))].find(x=>!!x.closest(".rival-shrine")===(player===1));
     const card=shrine?.querySelector('.card[data-card="'+c+'"]');
-    for(const e of [card,shrine?.querySelector(".shrine-name")].filter(Boolean)){e.classList.remove("spotlit");void e.offsetWidth;e.classList.add("spotlit");setTimeout(()=>e.classList.remove("spotlit"),1500/speed())}
+    for(const e of [card,shrine?.querySelector(".shrine-name")].filter(Boolean)){e.classList.remove("spotlit");void e.offsetWidth;e.classList.add("spotlit");setTimeout(()=>e.classList.remove("spotlit"),600/speed())}
     playSound("pick");
   };
-  // whenever a shrine card fires, it leaps out of its shrine, loops all around the screen for 2 seconds trailing gold, and flies home
+  // whenever a shrine card fires, it leaps out of its shrine, loops once around the screen (0.7 seconds) trailing gold, and flies home
   const celebrating=new Set();
   window.celebrate=(player,c)=>{
     if(autoPlay||replaying()||reduced()||!document.body.animate||celebrating.has(c))return;
@@ -2864,11 +2900,11 @@ const playSound=(()=>{
     for(let k=1;k<steps;k++){const a=a0+dir*2*Math.PI*k/steps,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
       frames.push({transform:"translate("+(x-sx)+"px,"+(y-sy)+"px) scale("+(1+.15*Math.sin(k*1.7))+") rotate("+dir*k*36+"deg)",offset:.06+.84*(k-1)/(steps-2)})}
     frames.push({transform:"translate(0,0) scale("+small+") rotate("+dir*360+"deg)",offset:1});
-    const T=2000/speed(),fly=ghost.animate(frames,{duration:T,easing:"ease-in-out",fill:"forwards"});
+    const T=700/speed(),fly=ghost.animate(frames,{duration:T,easing:"ease-in-out",fill:"forwards"});
     const trail=setInterval(()=>{const r=ghost.getBoundingClientRect(),m=node("i","enshrine-mote");
       Object.assign(m.style,{left:r.left+r.width*Math.random()+"px",top:r.top+r.height*Math.random()+"px"});document.body.append(m);
-      m.animate([{opacity:1,transform:"translate(-50%,-50%) scale(1.2)"},{opacity:0,transform:"translate(-50%,calc(-50% + 24px)) scale(.2)"}],{duration:700,easing:"ease-out"}).finished.then(()=>m.remove(),()=>m.remove());
-    },40);
+      m.animate([{opacity:1,transform:"translate(-50%,-50%) scale(1.2)"},{opacity:0,transform:"translate(-50%,calc(-50% + 24px)) scale(.2)"}],{duration:400,easing:"ease-out"}).finished.then(()=>m.remove(),()=>m.remove());
+    },20);
     fly.finished.catch(()=>{}).then(()=>{clearInterval(trail);ghost.remove();if(card)card.style.visibility="";celebrating.delete(c)});
   };
   // an Abyss power firing gets a purple notice at the top of the table
@@ -3026,7 +3062,7 @@ const playSound=(()=>{
   function wiggleSource(card){
     card.getAnimations().filter(a=>a.id==="source-wiggle").forEach(a=>a.cancel());
     playSound("pick");
-    return card.animate([0,-9,8,-7,5,-3,0].map((d,k)=>({rotate:d+"deg",scale:k&&k<6?1.35:1,filter:k&&k<6?"brightness(1.2) drop-shadow(0 0 8px #ffd56b)":"none"})),{id:"source-wiggle",duration:560,easing:"ease-in-out"});
+    return card.animate([0,-9,8,-7,5,-3,0].map((d,k)=>({rotate:d+"deg",scale:k&&k<6?1.35:1,filter:k&&k<6?"brightness(1.2) drop-shadow(0 0 8px #ffd56b)":"none"})),{id:"source-wiggle",duration:200,easing:"ease-in-out"});
   }
   async function extraFlight(i,c,src,{delay=0,lost=false,later=false}={}){
     const flyer=document.createElement("i");
@@ -3039,12 +3075,12 @@ const playSound=(()=>{
       const source=mythCard(src);
       if(source?.getBoundingClientRect().width){
         const there=at(source,0,.8);playSound("slide");
-        await go(here,there,420);here=there;
+        await go(here,there,200);here=there;
         await wiggleSource(source).finished.catch(()=>{});
       }
-      if(lost){await flyer.animate([{transform:here,opacity:1},{transform:here+" translateY(40px) rotate(20deg)",opacity:0}],{duration:360,easing:"ease-in",fill:"forwards"}).finished;return}
+      if(lost){await flyer.animate([{transform:here,opacity:1},{transform:here+" translateY(40px) rotate(20deg)",opacity:0}],{duration:200,easing:"ease-in",fill:"forwards"}).finished;return}
       const slot=later?null:handSlot(i,c),to=slot?.getBoundingClientRect().width?slot:tellers[i];
-      playSound("deal");await go(here,at(to),420);
+      playSound("deal");await go(here,at(to),240);
     }catch{}finally{
       flyer.remove();arriving.delete(c);
       const slot=later||lost?null:handSlot(i,c);if(slot)slot.style.visibility="";
@@ -3238,7 +3274,7 @@ const playSound=(()=>{
           flights.push(Promise.resolve(stockFlight(stock,target,flights.length*52)).finally(()=>{if(target)target.style.visibility=""}));
         }
         await Promise.all(flights);
-        await Promise.all(extras.map((x,k)=>extraFlight(x.i,x.c,{who:x.i,c:x.src},{delay:k*380})));
+        await Promise.all(extras.map((x,k)=>extraFlight(x.i,x.c,{who:x.i,c:x.src},{delay:k*150})));
       })();
     }
     if(kind==="draw"){
@@ -3246,8 +3282,8 @@ const playSound=(()=>{
       if(reduced()||!stock.animate){if(!later)render();return}
       if(!later){for(const c of cards)if(!lost.includes(c))arriving.add(c);render()}
       // the card that caused it may still be flying its lap around the table: wait until it's home
-      for(let k=0;src&&celebrating.has(src.c)&&k<40;k++)await pause(75);
-      await Promise.all(cards.map((c,k)=>extraFlight(player,c,src,{delay:k*380,lost:lost.includes(c),later})));
+      for(let k=0;src&&celebrating.has(src.c)&&k<40;k++)await pause(25);
+      await Promise.all(cards.map((c,k)=>extraFlight(player,c,src,{delay:k*150,lost:lost.includes(c),later})));
       return;
     }
     if(kind==="empty-toast"){render();return pause(850)}
@@ -3734,7 +3770,7 @@ S.landEnshrine=saved?.landEnshrine??!historyMoves.length; // new games: a fairy 
 if(S.fairyRace){WIN=S.track;castleAward=S.landEnshrine?0:S.castle25?25:40}
 // new games: race to 121 with no fairy (her code stays for older saves; WIN out of reach means she never lands), one Quest per myth
 S.raceTo=saved?.raceTo??(historyMoves.length?null:121);S.oneQuest=saved?.oneQuest??!historyMoves.length;S.noDebt=saved?.noDebt??false; // (a few saves from the no-debt trial: stashes paid only from 💎 you have)
-S.debtToRival=saved?.debtToRival??!historyMoves.length;S.startQuest=saved?.startQuest??!historyMoves.length;S.parityBoons=saved?.parityBoons??!historyMoves.length;S.ownTributeAce=saved?.ownTributeAce??!historyMoves.length;S.sevenColor=saved?.sevenColor??!historyMoves.length;S.abyssV2=saved?.abyssV2??!historyMoves.length;S.retrim=saved?.retrim??!historyMoves.length;S.sevenOnce=saved?.sevenOnce??!historyMoves.length;S.boonsV3=saved?.boonsV3??!historyMoves.length;S.suitSevens=saved?.suitSevens??!historyMoves.length; // new games: the 7 of Abyss works once per tale
+S.debtToRival=saved?.debtToRival??!historyMoves.length;S.startQuest=saved?.startQuest??!historyMoves.length;S.parityBoons=saved?.parityBoons??!historyMoves.length;S.ownTributeAce=saved?.ownTributeAce??!historyMoves.length;S.sevenColor=saved?.sevenColor??!historyMoves.length;S.abyssV2=saved?.abyssV2??!historyMoves.length;S.retrim=saved?.retrim??!historyMoves.length;S.sevenOnce=saved?.sevenOnce??!historyMoves.length;S.boonsV3=saved?.boonsV3??!historyMoves.length;S.suitSevens=saved?.suitSevens??!historyMoves.length;S.stashOne=saved?.stashOne??!historyMoves.length; // new games: the 7 of Abyss works once per tale
  // new games (boonsV3): the 5 and K of Boon count stashed Boons, and the 2 pays 5 per card
  // new games: a draw during the pre-boast trim means trimming again
  // new games: the revised Abyss
@@ -3752,7 +3788,7 @@ S.shrineSuddenFromMove=saved?.shrineSuddenFromMove??historyMoves.length;
 S.castleEndgame=saved?.castleEndgame??!historyMoves.length;
 S.noCap=saved?.noCap??!historyMoves.length; // the lead is not capped at the palace // a fairy at a palace starts the final tale (older saves: she wins at once) // the AI plans for its Boons (games saved before keep the old AI, so replays match) // a full shrine: +10 and one more tale (older saves keep their rule) // a shrine of every suit ends the game at once (older saves: final tale) // one fairy wins; games saved before this rule still need two // saved games keep the one-fairy rule
 const replaying=()=>replayAt<historyMoves.length;
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({seed:initialSeed,moves:historyMoves,stashCountsFromRound:S.stashCountsFromRound,inscribeOn31FromRound:S.inscribeOn31FromRound,pricesFromRound:S.pricesFromRound,cheapPricesFromRound:S.cheapPricesFromRound,fairiesToWin:S.fairiesToWin,shrineEndsNow:S.shrineEndsNow,shrineLastTale:S.shrineLastTale,boonAI:S.boonAI,suitLimitFromMove:S.suitLimitFromMove,shrinePlanFromMove:S.shrinePlanFromMove,neutralBoonFromMove:S.neutralBoonFromMove,boonPlanFromMove:S.boonPlanFromMove,oneBoonFromMove:S.oneBoonFromMove,boonCap:S.boonCap,castleAward,fairyRace:S.fairyRace,landEnshrine:S.landEnshrine,raceTo:S.raceTo,oneQuest:S.oneQuest,noDebt:S.noDebt,debtToRival:S.debtToRival,startQuest:S.startQuest,parityBoons:S.parityBoons,ownTributeAce:S.ownTributeAce,sevenColor:S.sevenColor,abyssV2:S.abyssV2,retrim:S.retrim,sevenOnce:S.sevenOnce,boonsV3:S.boonsV3,suitSevens:S.suitSevens,dealStash:S.dealStash,abyssDeal:S.abyssDeal,hearthDeal:S.hearthDeal,abyssSelf:S.abyssSelf,queenDraw:S.queenDraw,track:S.track,playKeep:S.playKeep,toastKeep:S.toastKeep,toastFourFromMove:S.toastFourFromMove,stashToastFromMove:S.stashToastFromMove,castle25:S.castle25,monoAtEnd:S.monoAtEnd,handCapFromMove:S.handCapFromMove,twoTaleFromMove:S.twoTaleFromMove,monomythScoreFromMove:S.monomythScoreFromMove,freeFairyFromMove:S.freeFairyFromMove,lockedCastleFromMove:S.lockedCastleFromMove,rushAIFromMove:S.rushAIFromMove,fairyLastTale:S.fairyLastTale,castleEndgame:S.castleEndgame,shrineSuddenFromMove:S.shrineSuddenFromMove,firstShrineFromMove:S.firstShrineFromMove,absolutePointsFromMove:S.absolutePointsFromMove,noCap:S.noCap,circleFromRound:S.circleFromRound,doubleQuestFromRound:S.doubleQuestFromRound,tributeStashFromRound:S.tributeStashFromRound,enshrineStashFromRound:S.enshrineStashFromRound,autoNextFromRound:S.autoNextFromRound,stashBreaksFromRound:S.stashBreaksFromRound,twoFairies:S.twoFairies}))}catch{}};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({seed:initialSeed,moves:historyMoves,stashCountsFromRound:S.stashCountsFromRound,inscribeOn31FromRound:S.inscribeOn31FromRound,pricesFromRound:S.pricesFromRound,cheapPricesFromRound:S.cheapPricesFromRound,fairiesToWin:S.fairiesToWin,shrineEndsNow:S.shrineEndsNow,shrineLastTale:S.shrineLastTale,boonAI:S.boonAI,suitLimitFromMove:S.suitLimitFromMove,shrinePlanFromMove:S.shrinePlanFromMove,neutralBoonFromMove:S.neutralBoonFromMove,boonPlanFromMove:S.boonPlanFromMove,oneBoonFromMove:S.oneBoonFromMove,boonCap:S.boonCap,castleAward,fairyRace:S.fairyRace,landEnshrine:S.landEnshrine,raceTo:S.raceTo,oneQuest:S.oneQuest,noDebt:S.noDebt,debtToRival:S.debtToRival,startQuest:S.startQuest,parityBoons:S.parityBoons,ownTributeAce:S.ownTributeAce,sevenColor:S.sevenColor,abyssV2:S.abyssV2,retrim:S.retrim,sevenOnce:S.sevenOnce,boonsV3:S.boonsV3,suitSevens:S.suitSevens,stashOne:S.stashOne,dealStash:S.dealStash,abyssDeal:S.abyssDeal,hearthDeal:S.hearthDeal,abyssSelf:S.abyssSelf,queenDraw:S.queenDraw,track:S.track,playKeep:S.playKeep,toastKeep:S.toastKeep,toastFourFromMove:S.toastFourFromMove,stashToastFromMove:S.stashToastFromMove,castle25:S.castle25,monoAtEnd:S.monoAtEnd,handCapFromMove:S.handCapFromMove,twoTaleFromMove:S.twoTaleFromMove,monomythScoreFromMove:S.monomythScoreFromMove,freeFairyFromMove:S.freeFairyFromMove,lockedCastleFromMove:S.lockedCastleFromMove,rushAIFromMove:S.rushAIFromMove,fairyLastTale:S.fairyLastTale,castleEndgame:S.castleEndgame,shrineSuddenFromMove:S.shrineSuddenFromMove,firstShrineFromMove:S.firstShrineFromMove,absolutePointsFromMove:S.absolutePointsFromMove,noCap:S.noCap,circleFromRound:S.circleFromRound,doubleQuestFromRound:S.doubleQuestFromRound,tributeStashFromRound:S.tributeStashFromRound,enshrineStashFromRound:S.enshrineStashFromRound,autoNextFromRound:S.autoNextFromRound,stashBreaksFromRound:S.stashBreaksFromRound,twoFairies:S.twoFairies}))}catch{}};
 // Gameplay waits and finite animations follow the selected autoplay speed.
 const pause=ms=>new Promise(r=>setTimeout(r,ms/speed()));
 (function quicken(){
@@ -4535,6 +4571,7 @@ function renderTable(){
   el("handlabel").textContent=showing&&(S.countCrib||S.countOwner===1)?handTitle:"";
   el("handmeta").textContent=hand.length+" "+(hand.length===1?"card":"cards");
   const handEl=el("hand");
+  handEl.classList.toggle("long-hand",hand.length>7);handEl.style.setProperty("--n",hand.length); // (before the cards are measured below)
   // Remember where each card sat, so cards set aside for the Tribute glide to their new place (FLIP).
   const before=new Map([...handEl.children].map(s=>[s.dataset.card,s.getBoundingClientRect().left]));
   let firstAside=true;
@@ -4553,7 +4590,6 @@ function renderTable(){
     const dx=was-slot.getBoundingClientRect().left;
     if(Math.abs(dx)>1)slot.animate([{translate:dx+"px 0"},{translate:"0 0"}],{duration:280,easing:"cubic-bezier(.3,.7,.3,1)"});
   }
-  handEl.classList.toggle("long-hand",hand.length>7);
   paintBoard();
   updateAside();
   renderCenter(options);
@@ -4611,6 +4647,7 @@ function renderCenter(options){
   const decision=held?{options,count:true,watch:true,title:""}:liveDecision();
   const stage=el("cardStage"),groups=options.filter(o=>o.g);
   const onTable=decision?.shrine||decision?.count||decision?.combo;
+  const asking=decision?.why!=null&&!decision.watch;
   const owner=decision?.watch?1:0;
   const source=decision?.shrine?(owner?"#rivalStash":"#stash"):"#hand";
   const origins=new Map(Array.from(document.querySelectorAll(source+" .card"),b=>[Number(b.dataset.card),b.getBoundingClientRect()]));
@@ -4715,6 +4752,24 @@ function renderCenter(options){
     body.append(row);panel.append(body);
     if(target!=null&&need>1&&!decision.watch){const b=act(left>0?"Pay "+left+" more card"+(left===1?"":"s"):"Pay for myth",()=>submit(selected),"primary shrine-confirm");b.disabled=selected.length!==need;panel.append(b)}
     stage.append(panel);
+  }else if(asking){
+    // an ability's question: the card that asks stands large at the left; its question, the cards and the buttons are beside it
+    const key=decision.why+decision.title,n=decision.n||1,picks=options.filter(o=>o.c!=null),shown=picks.filter(o=>o.zone!=="hand"||!S.p[0].hand.includes(o.c));
+    const panel=node("div","offering-panel ability-panel"+(stage.dataset.ability===key?" steady":""));stage.dataset.ability=key;
+    const title=picks.length?"Select "+(n>1?n+" cards":"a card")+(shown.length?"":" from your hand"):decision.title;
+    panel.setAttribute("role","group");panel.setAttribute("aria-label",cardName(decision.why)+": "+title);
+    const source=node("div","ability-source");source.append(node("span","altar-cost","Your "+cardName(decision.why)),face(decision.why,null,true));
+    const main=node("div","ability-main"),row=node("div","table-cards"+(shown.length+(decision.show?.length||0)>4?" many":""));
+    main.append(node("h3","offering-title",title));if(decision.help)main.append(node("p","offering-help",decision.help));
+    for(const s of decision.show||[]){const card=face(s.c,null,true);card.classList.add("ability-shown");card.append(node("strong","card-tag",s.tag));row.append(card)}
+    if(decision.show?.length&&shown.length)row.append(node("span","ability-arrow","⇄"));
+    for(const o of shown){const card=face(o.c,o,true),tag=o.v!=null?"Play as "+o.v:o.tag;if(tag)card.append(node("strong","card-tag",tag));row.append(card)}
+    if(row.childElementCount)main.append(row);
+    const buttons=node("div","ability-actions");
+    for(const o of options.filter(o=>o.c==null))buttons.append(act(o.label,()=>pick(o),o.id===false?"":"primary"));
+    if(n>1){const b=act("Confirm cards · "+selected.length+"/"+n,()=>submit(selected),"primary");b.disabled=selected.length!==n;buttons.append(b)}
+    if(buttons.childElementCount)main.append(buttons);
+    panel.append(source,main);stage.append(panel);
   }else if(decision?.combo){
     const row=node("div","table-cards");
     cardsFor(row,decision.combo?.ids||sortedCards(S.p[owner].stash),c=>options.find(o=>o.c===c));stage.append(row);
@@ -4729,6 +4784,7 @@ function renderCenter(options){
   el("cutCard").classList.toggle("in-combo",S.phase==="Toast"&&S.prophecy!=null&&!!stage.querySelector('.card[data-card="'+S.prophecy+'"]'));
   el("arena").classList.toggle("central-choice",stage.childElementCount>0);
   el("arena").classList.toggle("offering",Boolean(decision?.shrine));
+  el("arena").classList.toggle("ability-ask",asking);if(!asking)delete stage.dataset.ability;
   if(decision?.shrine)stage.dataset.offering="1";else delete stage.dataset.offering;
   el("arena").classList.toggle("tribute-glow",S.phase==="Toast"&&S.countOwner!=null&&!!S.countCrib);
   let veil=document.querySelector(".offering-veil");
@@ -5153,7 +5209,7 @@ el("rulesBtn").onclick=()=>{
     for(const [what,pts,when] of rows){const r=node("tr","");r.append(iconText("td",what),node("td","points-value",pts),node("td","",when));table.tBodies[0].append(r)}
   }
   sources.append(table);
-  const wrap=node("div","reference");wrap.append(iconText("p",S.fairyRace&&!S.oneQuest?"Each myth can hold up to three Quests and one each of Hearth, Abyss, and Boon.":replayAt<S.oneBoonFromMove?"Each myth can hold one Hearth, one Abyss, one Quest, and any number of Boons.":"Each myth can hold one card of each suit: one Hearth, one Abyss, one Quest, and one Boon."),(S.fairyRace&&replayAt>=S.handCapFromMove?node("p","","Drawing: a card you draw goes into your hand, and a card drawn during the Toast waits for the next tale. "+(S.hearthDeal?"Each "+(S.abyssDeal?"Hearth and Abyss":"Hearth")+" in your myth deals you a card every tale. ":"")+"Extra cards are a choice, not a bigger hand: "+(S.dealStash===true?"before boasting, keep "+(S.playKeep??4)+": stash each extra card for its Enshrine price"+(S.noDebt?" (paid from 💎 you already have)":S.debtToRival?" (what you can’t pay goes to your rival)":"")+", as in the Toast, or discard it.":(S.playKeep??4)>=5?"before boasting, discard down to "+S.playKeep+".":"before you pick your Tribute discards, discard down to 6 (plus any you owe the Tribute), and before play, down to 4.")+" A Tribute with more than 4 cards is trimmed to 4 by its owner."+(replayAt>=S.toastFourFromMove?" Your Toast counts "+S.toastKeep+" cards: if you played more (stash plays included), choose the "+S.toastKeep+" to keep and discard the rest.":replayAt>=S.stashToastFromMove?" A card played from your stash scores while boasting, but it isn’t counted in your Toast.":"")):node("p","","Drawing: a card you draw during the Toast goes into your hand for the next tale, on top of the normal 6-card deal. A card drawn at the deal or while boasting joins the hand you’re playing now.")),sources,guide,cards);
+  const wrap=node("div","reference");wrap.append(iconText("p",S.fairyRace&&!S.oneQuest?"Each myth can hold up to three Quests and one each of Hearth, Abyss, and Boon.":replayAt<S.oneBoonFromMove?"Each myth can hold one Hearth, one Abyss, one Quest, and any number of Boons.":"Each myth can hold one card of each suit: one Hearth, one Abyss, one Quest, and one Boon."),(S.fairyRace&&replayAt>=S.handCapFromMove?node("p","","Drawing: a card you draw goes into your hand, and a card drawn during the Toast waits for the next tale. "+(S.hearthDeal?"Each "+(S.abyssDeal?"Hearth and Abyss":"Hearth")+" in your myth deals you a card every tale. ":"")+"Extra cards are a choice, not a bigger hand: "+(S.dealStash===true?"before boasting, keep "+(S.playKeep??4)+(S.stashOne?": you may stash one extra card for its Enshrine price":": stash each extra card for its Enshrine price")+(S.noDebt?" (paid from 💎 you already have)":S.debtToRival?" (what you can’t pay goes to your rival)":"")+(S.stashOne?" and discard the rest.":", as in the Toast, or discard it."):(S.playKeep??4)>=5?"before boasting, discard down to "+S.playKeep+".":"before you pick your Tribute discards, discard down to 6 (plus any you owe the Tribute), and before play, down to 4.")+" A Tribute with more than 4 cards is trimmed to 4 by its owner."+(replayAt>=S.toastFourFromMove?" Your Toast counts "+S.toastKeep+" cards: if you played more (stash plays included), choose the "+S.toastKeep+" to keep and discard the rest.":replayAt>=S.stashToastFromMove?" A card played from your stash scores while boasting, but it isn’t counted in your Toast.":"")):node("p","","Drawing: a card you draw during the Toast goes into your hand for the next tale, on top of the normal 6-card deal. A card drawn at the deal or while boasting joins the hand you’re playing now.")),sources,guide,cards);
   modal("Card reference",wrap);
 };
 // ── How to play: the quick rules, shown on a first visit (before the cards are dealt) and from the toolbar
