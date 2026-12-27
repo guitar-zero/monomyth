@@ -53,6 +53,8 @@ const raceAbyssRules = {
 // (new games) the Abyss as revised: exchanges cost no discard, the 2 and 7 stash on a boast, the 3 and K trigger on any enshrine
 function abyssV2Rule(i){
   if(i===1)return "Whenever you boast a card matching the prophecy’s rank, stash the top card of the deck.";
+  if(i===2&&S.threeInstead)return "Whenever you enshrine a card, you may instead enshrine the prophecy and reveal a new one."; // (newer games) in place of the card, not as well as it
+  if(i===6&&S.sevenMay)return "Once per tale, if you boast a card whose suit matches the prophecy, you may stash the top card of the deck."; // (newer games) a choice, not automatic
   if(i===6&&S.suitSevens)return "Once per tale, when you boast a card matching the prophecy’s suit, stash the top card of the deck."; // (new games) by suit; saves from before match by colour
   if(i===6)return (S.sevenOnce?"Once per tale, when":"Whenever")+" your boast and the prophecy are both Hearth/Boon or both Abyss/Quest, stash the top card of the deck.";
   if(i===7)return "Whenever you enshrine a card, gain 3💎.";

@@ -300,8 +300,17 @@ function checkFinal(i){
   if(S.shrineEndsNow&&!S.over&&new Set(st.map(suit)).size===4){S.over=true;S.shrineEnd=i;say("Monomyth!");return}
   if(!S.final&&(st.length>=6||new Set(st.map(suit)).size===4)){S.final=true;say(you(i)+" completed a story. This is the final tale.")}
 }
-async function enshrine(i,c,seen=new Set()){
-  const p=S.p[i];p.story.push(c);say(you(i)+" enshrined "+cardName(c)+".");checkFinal(i);
+// `back` puts the card back where it came from, if the 3 of Abyss enshrines the prophecy in its place
+async function enshrine(i,c,seen=new Set(),back=x=>S.p[i].stash.push(x)){
+  const p=S.p[i];
+  // (newer games) the 3 of Abyss: the prophecy instead of this card, which goes back where it was. What was paid stays paid.
+  if(S.threeInstead&&has(i,15)&&!seen.has(15)&&S.prophecy!=null&&canAddToShrine(i,S.prophecy)&&S.deck.length){
+    seen.add(15);
+    if(await yes(i,"Enshrine the prophecy instead?","The prophecy joins your myth in place of the "+cardName(c)+", which goes back where it was. The seer reveals a new prophecy.",inscriptionPrice(S.prophecy)>=inscriptionPrice(c)?1:-1,{why:15,show:[{c:S.prophecy,tag:"Prophecy"},{c,tag:"Enshrining"}]})){
+      fired(i,15);const old=S.prophecy;S.prophecy=pull();back(c);await enshrine(i,old,seen);return;
+    }
+  }
+  p.story.push(c);say(you(i)+" enshrined "+cardName(c)+".");checkFinal(i);
   const shown=arenaEvent(i,"inscription",you(i)+" enshrined "+cardName(c)+".");
   while(S.shrineBonus.length){const k=S.shrineBonus.shift();await shown;await arenaEvent(k,"shrine-complete",S.castleEndgame&&S.shrineEnd===k?"Faerie Finale · Two more tales":S.lastTale===S.round+1&&S.shrineEnd===k?"One more tale":S.monoAtEnd?"+"+shrineAward(k)+"💎 at the end of the game":"");if(S.monoAtEnd)continue;const points=shrineAward(k);score(k,points,"Monomyth","Monomyth");await arenaEvent(k,"peg-award","",{hits:[["shrine",points]]})}
   if(!S.shrineLastTale&&S.shrineEnd!=null){await shown;await arenaEvent(i,"shrine-complete","");throw decided}
@@ -313,7 +322,7 @@ async function enshrine(i,c,seen=new Set()){
   if(S.abyssV2&&has(i,20)){fired(i,20);score(i,3,"8 of Abyss","Enshrine bonus")}
   const trigs=S.abyssV2?[...(suit(c)===0?[16]:[]),...(suit(c)===3?[25]:[]),15]:[[16,19,25,15][suit(c)]];
   for(const trig of trigs){
-  if(!has(i,trig)||seen.has(trig))continue;
+  if(!has(i,trig)||seen.has(trig)||trig===15&&S.threeInstead)continue;
   seen.add(trig);fired(i,trig);
   if(trig===16){if(await yes(i,"Draw three cards?","Your 4 of Abyss triggered.",1,{why:16}))await draw(i,3,{who:i,c:16})}
   if(trig===19){if(await yes(i,"Reserve four cards?","Your 7 of Abyss sends them to your stash at the Toast.",1,{why:19}))reserve(i,4)}
@@ -521,7 +530,7 @@ async function onPeg(i,c,hits){
     const red=x=>S.suitSevens?suit(x):suit(x)===0||suit(x)===3; // (new games: the suit itself must match)
     if(S.prophecy!=null&&rank(c)===rank(S.prophecy)&&uses(i,14)){const x=pull();if(x!=null){gainStash(i,x);say(you(i)+" stashed the top card of the deck (2 of Abyss).")}}
     // (new games) the 7 of Abyss works once per tale
-    if(S.prophecy!=null&&red(c)===red(S.prophecy)&&!(S.sevenOnce&&S.p[i].used.includes(19))&&uses(i,19)){if(S.sevenOnce)S.p[i].used.push(19);const x=pull();if(x!=null){gainStash(i,x);say(you(i)+" stashed the top card of the deck (7 of Abyss).")}}
+    if(S.prophecy!=null&&red(c)===red(S.prophecy)&&!(S.sevenOnce&&S.p[i].used.includes(19))&&(S.sevenMay?has(i,19)&&(S.deck.length||S.discard.length)&&await yes(i,"Stash the top card of the deck?","Your 7 of Abyss: once per tale, free.",1,{why:19}):true)&&uses(i,19)){if(S.sevenOnce)S.p[i].used.push(19);const x=pull();if(x!=null){gainStash(i,x);say(you(i)+" stashed the top card of the deck (7 of Abyss).")}}
   }else if(S.prophecy!=null&&rank(c)===rank(S.prophecy)&&uses(i,14)&&await yes(i,"Reserve the top card of the deck?","Your 2 of Abyss adds it to your stash at the Toast.",1,{why:14,show:[{c:S.prophecy,tag:"Prophecy"}]}))reserve(i,1);
   // (fairy-race rules: the A, 5 and 9 of Abyss exchange right away, not on your next 31)
   const onlyOn31=!S.fairyRace&&S.round>=S.inscribeOn31FromRound;
@@ -542,7 +551,7 @@ async function onPeg(i,c,hits){
     if(!S.abyssV2){let cost=await choose(i,"Abyss · discard","Tap a card in your hand to discard.",p.hand.map(x=>cardOpt(x)),{why:ability});S.discard.push(remove(p.hand,cost))}
     let target=await choose(i,"Return an enshrined card","Choose the "+suits[targetSuit]+" that returns to your hand. The top "+suits[targetSuit]+" of the deck takes its place.",possible.map(x=>cardOpt(x,0,"story")),{why:ability});
     p.hand.push(remove(p.story,target));
-    const idx=S.deck.map(suit).lastIndexOf(targetSuit);await enshrine(i,S.deck.splice(idx,1)[0]);
+    const idx=S.deck.map(suit).lastIndexOf(targetSuit);await enshrine(i,S.deck.splice(idx,1)[0],new Set(),x=>S.deck.push(x));
   }
 }
 async function playPeg(i,c,v,source){
