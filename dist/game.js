@@ -240,9 +240,11 @@ async function choose(i,title,help,options,cfg={}){
   if(S.over)throw decided;
   if(!options.length)return n===1?null:[];
   let answer;
-  if(i===1 || autoPlay){
+  const told=typeof Tutorial!=="undefined"?Tutorial?.answer(i,title,options):null; // (tutorial) a scripted choice
+  if(told&&i===0){answer=told;historyMoves.push(answer);replayAt++}
+  else if(i===1 || autoPlay){
     if(i===1&&!autoPlay&&!replaying())await Turnfly.ready(1); // the firefly reaches the rival before they act
-    answer=cfg.bot || [...options].sort((a,b)=>b.weight-a.weight).slice(0,n).map(x=>x.id);
+    answer=told || cfg.bot || [...options].sort((a,b)=>b.weight-a.weight).slice(0,n).map(x=>x.id);
     if(autoPlay&&i===0){historyMoves.push(answer);replayAt++} // (quick sim) your side's moves are saved, so the game replays after a reload
     if(i===1 && !autoPlay && !replaying() && (cfg.count||cfg.shrine)){ // (no single-combo view: the Toast always shows every combo)
       decision={title,help,options,n,...cfg,watch:true};render();await pause(cfg.count?950:650);decision=null;
@@ -275,7 +277,22 @@ async function takeCards(i,title,help,list,n,zone="hand",bot,cfg={}){
   return n===1?[res]:res;
 }
 function reserve(i,n){for(let k=0;k<n;k++){let c=pull();if(c!=null)S.p[i].reserved.push(c)}}
-function gainStash(i,c){
+// (new games, S.stashMax) a stash holds at most four cards: stashing a fifth discards one already there
+// (cards picked during a Toast join the stash when it ends, so they count already)
+const stashFull=i=>S.stashMax!=null&&S.p[i].stash.length+(S.countOwner===i?S.marked.length:0)>=S.stashMax;
+// AI: what a full stash loses by taking another card
+const stashLoss=i=>stashFull(i)?Math.min(...S.p[i].stash.map(c=>worth(i,c)),...(S.countOwner===i?S.marked.map(c=>worth(i,c)):[])):0;
+// Choose the stashed card that makes way for c. Resolves false if the player thinks better of it (only when stashing is their choice).
+async function makeRoom(i,c,optional=false){
+  const p=S.p[i],marked=S.countOwner===i?S.marked:[];
+  const out=await choose(i,"Your stash is full","A stash holds "+S.stashMax+" cards. Choose one to discard for the "+cardName(c)+".",
+    [...[...p.stash,...marked].map(x=>cardOpt(x,-worth(i,x),"stash")),...(optional?[opt("cancel","Keep my stash",-1e9)]:[])],{why:c,room:true});
+  if(out==="cancel")return false;
+  if(p.stash.includes(out))S.discard.push(remove(p.stash,out));else remove(marked,out);
+  say(you(i)+" discarded "+cardName(out)+" from a full stash.");return true;
+}
+async function gainStash(i,c){
+  if(S.stashMax!=null&&S.p[i].stash.length>=S.stashMax)await makeRoom(i,c);
   S.p[i].stash.push(c);
   const trigger=[22,18,24,23][suit(c)];
   if(uses(i,trigger)){
@@ -384,9 +401,9 @@ function trimPlan(cards,over,value){
 async function trimHand(i,keep,title,stashable=false){
   const p=S.p[i],over=p.hand.length-keep;if(over<=0)return;
   // (experiment, S.stashOne) only one of the cards trimmed before boasting may be stashed each tale; the rest are discarded
-  const one=stashable===true&&S.stashOne,left=one&&S.trimStashed[i]!==S.round;
-  const stashValue=c=>canSpend(i,inscriptionPrice(c))?Math.max(0,worth(i,c)-aiThrift(i)*inscriptionPrice(c)):0;
-  const gone=await takeCards(i,title,"You hold "+p.hand.length+" cards. Choose "+over+(stashable==="free"?" to stash.":" to discard.")+(one?left?over===1?" You may stash it instead, for its Enshrine price.":" You may stash one of them, for its Enshrine price.":" You already stashed a card before boasting this tale.":stashable&&stashable!=="free"?" You may stash them instead, for their Enshrine price.":""),p.hand,over,"hand",trimPlan(p.hand,over,stashable
+  const one=stashable===true&&S.stashOne,full=!!stashable&&stashFull(i),left=one&&S.trimStashed[i]!==S.round;
+  const stashValue=c=>canSpend(i,inscriptionPrice(c))?Math.max(0,worth(i,c)-aiThrift(i)*inscriptionPrice(c)-stashLoss(i)):0;
+  const gone=await takeCards(i,title,"You hold "+p.hand.length+" cards. Choose "+over+(stashable==="free"?" to stash.":" to discard.")+(one?left?over===1?" You may stash it instead, for its Enshrine price.":" You may stash one of them, for its Enshrine price.":" You already stashed a card before boasting this tale.":stashable&&stashable!=="free"?" You may stash them instead, for their Enshrine price.":"")+(full?" Your stash is full, so a new card replaces one.":""),p.hand,over,"hand",trimPlan(p.hand,over,stashable
     // (free stash) keep the 5 that would count best in the Toast, plus what the trimmed cards are worth in the stash
     ?one?kept=>groups(kept,S.prophecy,false,p.story).reduce((n,g)=>n+g.pts,0)+(left?Math.max(0,...p.hand.filter(c=>!kept.includes(c)).map(stashValue)):0)/aiThrift(i)
     :kept=>groups(kept,S.prophecy,false,p.story).reduce((n,g)=>n+g.pts,0)+p.hand.filter(c=>!kept.includes(c)).reduce((n,c)=>n+(stashable==="free"?worth(i,c):canSpend(i,inscriptionPrice(c))?Math.max(0,worth(i,c)-aiThrift(i)*inscriptionPrice(c)):0),0)/aiThrift(i)
@@ -398,17 +415,18 @@ async function trimHand(i,keep,title,stashable=false){
     const pickd=can.length?await choose(i,gone.length===1?"Stash or discard "+cardName(gone[0])+"?":"Stash one card?","Stashing costs its Enshrine price."+(gone.length>1?" The rest are discarded.":""),
       [...can.map(c=>opt(c,"Stash "+(gone.length===1?name(c):cardName(c))+priceTag(i,inscriptionPrice(c)),room&&stashValue(c)>0?stashValue(c):-1,{c,zone:"hand"})),opt("discard",gone.length===1?"Discard":"Discard all",0)]):"discard";
     for(const c of gone)if(c!==pickd)S.discard.push(c);
-    if(pickd!=="discard"){const c=pickd;S.trimStashed[i]=S.round;payStash(i,inscriptionPrice(c),"stash of "+name(c));gainStash(i,c);stashed++;await arenaEvent(i,"stash-fly","",{c,ids:[c]})}
+    if(pickd!=="discard"&&full&&!await makeRoom(i,pickd,true))S.discard.push(pickd);
+    else if(pickd!=="discard"){const c=pickd;S.trimStashed[i]=S.round;payStash(i,inscriptionPrice(c),"stash of "+name(c));await gainStash(i,c);stashed++;await arenaEvent(i,"stash-fly","",{c,ids:[c]})}
   }else for(const c of gone){
     remove(p.hand,c);
     // (experiment, S.dealStash) a card trimmed before pegging may go to the stash instead, for its Enshrine price in 💎, as in the Toast
     // (experiment, S.dealStash==="free") every trimmed card is stashed, free
-    if(stashable==="free"){gainStash(i,c);stashed++;await arenaEvent(i,"stash-fly","",{c,ids:[c]});continue}
+    if(stashable==="free"){await gainStash(i,c);stashed++;await arenaEvent(i,"stash-fly","",{c,ids:[c]});continue}
     const price=inscriptionPrice(c);
     if(stashable&&canSpend(i,price)){
       const keepIt=worth(i,c)-aiThrift(i)*price,room=p.stash.length<5;
       const act=await choose(i,"Stash or discard "+cardName(c)+"?","Stashing costs its Enshrine price.",[opt("stash","Stash "+name(c)+priceTag(i,price),room&&keepIt>0?1:-1,{c,zone:"hand"}),opt("discard","Discard",0)]);
-      if(act==="stash"){payStash(i,price,"stash of "+name(c));gainStash(i,c);stashed++;await arenaEvent(i,"stash-fly","",{c,ids:[c]});continue}
+      if(act==="stash"){payStash(i,price,"stash of "+name(c));await gainStash(i,c);stashed++;await arenaEvent(i,"stash-fly","",{c,ids:[c]});continue}
     }
     // (new games, no debt) you still see the stash you can't afford, greyed out, beside Discard
     else if(stashable&&S.noDebt&&i===0)await choose(i,"Stash or discard "+cardName(c)+"?","Stashing it costs "+price+"💎 and you have "+Math.max(0,S.p[i].score)+"💎.",[opt("stash","Stash "+name(c)+" · needs "+price+"💎",-1e9,{c,zone:"hand",disabled:true}),opt("discard","Discard",0)]);
@@ -431,6 +449,7 @@ async function deal(){
   if(S.freeEnshrineFor!=null){const k=S.freeEnshrineFor,was=S.phase;S.freeEnshrineFor=null;S.phase="Toast";await freeEnshrine(k);S.phase=was}
   S.round++;S.dealer=1-S.dealer;S.phase="Deal";S.turn=1-S.dealer;S.seq=[];S.crib=[];S.prophecy=null;S.discard=[];S.countOwner=null;S.marked=[];S.countCards=[];
   await arenaEvent(S.dealer,"round-start","",{round:S.round});
+  if(typeof Tutorial!=="undefined")Tutorial?.opening();
   // (new games) each storyteller starts with a random Quest in their stash: a Quest is free to enshrine, so a 31 in the first tale is never wasted
   if(S.round===1&&S.startQuest&&!S.p.some(p=>p.stash.length)){
     for(const p of S.p){const pool=Array.from({length:52},(_,c)=>c).filter(c=>suit(c)===2&&!S.p.some(q=>q.stash.includes(c)));p.stash.push(pool[Math.floor(random()*pool.length)])}
@@ -438,6 +457,7 @@ async function deal(){
   }
   const locked=new Set(S.p.flatMap(p=>[...p.stash,...p.story,...p.carry]));
   S.deck=shuffled(Array.from({length:52},(_,i)=>i).filter(c=>!locked.has(c)));
+  if(typeof Tutorial!=="undefined"&&Tutorial)S.deck=Tutorial.rig(S.deck); // (tutorial) a stacked deck
   if(S.deck.length<13){say("The deck is exhausted. Both stories are scored.");S.final=true;return false}
   for(const p of S.p){p.show=[];p.hand=p.carry.splice(0);p.used=[];p.pendingExchanges=[]}
   for(let j=0;j<6;j++)for(const i of [1-S.dealer,S.dealer])S.p[i].hand.push(pull());
@@ -508,6 +528,9 @@ async function deal(){
         let max=Math.min(5,p.stash.length),n=await choose(i,"How many cards?","How many stashed cards will be your new hand?",Array.from({length:max},(_,j)=>opt(j+1,String(j+1),j)),{ability:4,why:4});
         let picked=await takeCards(i,"Choose your new hand","Choose the stashed cards that become your new hand.",p.stash,n,"stash",undefined,{why:4});
         picked.forEach(x=>remove(p.stash,x));p.stash.push(...p.hand);p.hand=picked;
+        // (new games) the stash keeps its limit: choose what to discard
+        const extra=S.stashMax!=null?p.stash.length-S.stashMax:0;
+        if(extra>0)for(const x of await takeCards(i,"Your stash is full","A stash holds "+S.stashMax+" cards. Choose "+extra+" to discard.",p.stash,extra,"stash",[...p.stash].sort((a,b)=>worth(i,a)-worth(i,b)).slice(0,extra),{why:4}))S.discard.push(remove(p.stash,x));
       }
       if(p.hand.length>=2&&S.p[1-i].hand.length>=2&&uses(i,8)&&await yes(i,"Exchange two cards?","Offer two hand cards for two random cards from your rival.",1,{why:8})){
         const offer=await takeCards(i,"Offer two cards","Tap two cards in your hand to give your rival. You get two random cards from theirs.",p.hand,2,"hand",undefined,{why:8});
@@ -528,9 +551,9 @@ async function onPeg(i,c,hits){
   if(S.abyssV2){
     // (new games) the 2 of Abyss (prophecy's rank) and 7 of Abyss (prophecy's colour) stash the top card of the deck right away
     const red=x=>S.suitSevens?suit(x):suit(x)===0||suit(x)===3; // (new games: the suit itself must match)
-    if(S.prophecy!=null&&rank(c)===rank(S.prophecy)&&uses(i,14)){const x=pull();if(x!=null){gainStash(i,x);say(you(i)+" stashed the top card of the deck (2 of Abyss).")}}
+    if(S.prophecy!=null&&rank(c)===rank(S.prophecy)&&uses(i,14)){const x=pull();if(x!=null){await gainStash(i,x);say(you(i)+" stashed the top card of the deck (2 of Abyss).")}}
     // (new games) the 7 of Abyss works once per tale
-    if(S.prophecy!=null&&red(c)===red(S.prophecy)&&!(S.sevenOnce&&S.p[i].used.includes(19))&&(S.sevenMay?has(i,19)&&(S.deck.length||S.discard.length)&&await yes(i,"Stash the top card of the deck?","Your 7 of Abyss: once per tale, free.",1,{why:19}):true)&&uses(i,19)){if(S.sevenOnce)S.p[i].used.push(19);const x=pull();if(x!=null){gainStash(i,x);say(you(i)+" stashed the top card of the deck (7 of Abyss).")}}
+    if(S.prophecy!=null&&red(c)===red(S.prophecy)&&!(S.sevenOnce&&S.p[i].used.includes(19))&&(S.sevenMay?has(i,19)&&(S.deck.length||S.discard.length)&&await yes(i,"Stash the top card of the deck?","Your 7 of Abyss: once per tale, free.",1,{why:19}):true)&&uses(i,19)){if(S.sevenOnce)S.p[i].used.push(19);const x=pull();if(x!=null){await gainStash(i,x);say(you(i)+" stashed the top card of the deck (7 of Abyss).")}}
   }else if(S.prophecy!=null&&rank(c)===rank(S.prophecy)&&uses(i,14)&&await yes(i,"Reserve the top card of the deck?","Your 2 of Abyss adds it to your stash at the Toast.",1,{why:14,show:[{c:S.prophecy,tag:"Prophecy"}]}))reserve(i,1);
   // (fairy-race rules: the A, 5 and 9 of Abyss exchange right away, not on your next 31)
   const onlyOn31=!S.fairyRace&&S.round>=S.inscribeOn31FromRound;
@@ -702,8 +725,8 @@ async function countHand(i,cards,crib){
     const canStash=opts.filter(o=>o.eligible.some(c=>canSpend(i,stashCost(c,o.g))));
     let aiChoice="all";
     const shrineNeeded=c=>shrineProgress(i,c)>0&&!p.stash.some(x=>suit(x)===suit(c))||boonPlan()&&boonHold(i,c)>=BOON_W*boonRate;
-    const room=p.stash.length+S.marked.length<5;
-    const candidates=room?canStash:canStash.filter(o=>o.eligible.some(c=>shrineNeeded(c)&&canSpend(i,stashCost(c,o.g))));
+    const room=p.stash.length+S.marked.length<5&&!stashFull(i);
+    const candidates=room?canStash:canStash.filter(o=>o.eligible.some(c=>shrineNeeded(c)&&canSpend(i,stashCost(c,o.g))&&(!stashFull(i)||worth(i,c)-aiThrift(i)*stashCost(c,o.g)>stashLoss(i))));
     if(stashable&&candidates.length){
       // stashing a card also breaks every other combo it belongs to (from the round this rule applies)
       const broken=(c,o)=>S.round>=S.stashBreaksFromRound?pending.filter((g,k)=>k!==o.id&&g.ids.includes(c)).reduce((n,g)=>n+g.pts,0):0;
@@ -721,7 +744,7 @@ async function countHand(i,cards,crib){
     const {g,eligible}=opts[j],choices=[opt("score","Score "+g.pts*k+"💎",0)];
     // (display only) which other combos this card would break, so the player can be warned first
     const breaks=c=>S.round>=S.stashBreaksFromRound?pending.filter((x,k)=>k!==j&&x.ids.includes(c)).map(x=>({label:x.label,pts:x.pts})):[];
-    for(const c of eligible)if(canSpend(i,stashCost(c,g)))choices.push(opt(c,"Stash "+name(c)+priceTag(i,stashCost(c,g)),worth(i,c)-aiThrift(i)*stashCost(c,g),{c,zone:"count",cost:stashCost(c,g),breaks:breaks(c)}));
+    for(const c of eligible)if(canSpend(i,stashCost(c,g)))choices.push(opt(c,"Stash "+name(c)+priceTag(i,stashCost(c,g)),worth(i,c)-aiThrift(i)*stashCost(c,g)-stashLoss(i),{c,zone:"count",cost:stashCost(c,g),breaks:breaks(c)}));
     let help="";
     if(stashable&&!eligible.length)help="Every card here is already reserved.";
     else if(stashable&&!eligible.some(c=>canSpend(i,stashCost(c,g))))help="Too costly to stash.";
@@ -730,6 +753,7 @@ async function countHand(i,cards,crib){
     if(act==="back")continue;
     if(act==="score"){S.toastDone.set(g,"Scored");score(i,g.pts*k,g.label+(k>1?" ×2":""),crib?"Tribute":"Hand");await settle(g.ids)}
     else{
+      if(stashFull(i)&&!await makeRoom(i,act,true))continue;
       // the card goes to the stash at once (shown there while the Toast goes on); the rest of the combo is spent
       pending.splice(j,1);S.marked.push(act);S.toastDone.set(g,"Stashed");
       // a stashed card can't be used again: any other combo it was part of falls apart
@@ -739,14 +763,13 @@ async function countHand(i,cards,crib){
     }
     pending.splice(j,1);
   }
-  for(const c of S.marked)gainStash(i,c);
-  S.marked=[];
+  {const kept=S.marked;S.marked=[];for(const c of kept)await gainStash(i,c)}
 }
 async function countRound(){
   S.phase="Toast";
   await arenaEvent(0,"toast","The villagers gather and raise their cups.");
   for(const i of [1-S.dealer,S.dealer]){
-    const p=S.p[i];for(const c of p.reserved.splice(0)){gainStash(i,c);say(you(i)+" stashed the reserved "+name(c)+".")}
+    const p=S.p[i];for(const c of p.reserved.splice(0)){await gainStash(i,c);say(you(i)+" stashed the reserved "+name(c)+".")}
     await countHand(i,p.show,false);
   }
   await countHand(S.dealer,S.crib,true);S.countOwner=null;S.countCards=[];S.marked=[];
@@ -765,6 +788,7 @@ async function run(){
       await countRound();await announceFairy();
       // (display) each tale's closing scores and sources, for the winner screen's points-per-tale chart
       (S.taleLog??=[]).push({tale:S.round,dealer:S.dealer,score:S.p.map(p=>p.score),src:scoreSources.map(s=>({...s}))});
+      if(typeof Tutorial!=="undefined")await Tutorial?.tale(); // (tutorial) the fourth tale is the last
       // (race-to-121 rules) a tale in which someone reaches the goal is the last one
       if(S.raceTo&&!S.final&&Math.max(S.p[0].score,S.p[1].score)>=S.raceTo){
         S.final=true;S.raceEnd=S.p[0].score>=S.p[1].score?0:1;

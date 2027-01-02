@@ -1,7 +1,7 @@
 "use strict";
 const KEY="monomyth.table.v2";
 let saved;
-try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!Tutorial)try{saved=JSON.parse(localStorage.getItem(KEY))}catch{} // (the tutorial leaves the saved game alone)
 const initialSeed=saved?.seed??crypto.getRandomValues(new Uint32Array(1))[0];
 let seed=initialSeed, historyMoves=saved?.moves||[],replayAt=0,autoPlay=false,decision=null,selected=[],resolver=null;
 // Quick sim: the button starts a new game that two AIs play out with no pauses or animations, then shows the score
@@ -59,6 +59,7 @@ S.debtToRival=saved?.debtToRival??!historyMoves.length;S.startQuest=saved?.start
  // new games: the 10 and J of Boon count odd/even number cards
  // new games: each side starts with a random Quest stashed
  // new games: a stash you can't fully pay puts you in debt: the rest goes to your rival
+S.stashMax=saved?.stashMax??(historyMoves.length?null:4); // new games: a stash holds at most four cards
 if(S.raceTo)WIN=1e9;
 S.boonAI=saved?.boonAI??!historyMoves.length;
 S.fairyLastTale=saved?.fairyLastTale??!historyMoves.length;
@@ -68,7 +69,7 @@ S.shrineSuddenFromMove=saved?.shrineSuddenFromMove??historyMoves.length;
 S.castleEndgame=saved?.castleEndgame??!historyMoves.length;
 S.noCap=saved?.noCap??!historyMoves.length; // the lead is not capped at the palace // a fairy at a palace starts the final tale (older saves: she wins at once) // the AI plans for its Boons (games saved before keep the old AI, so replays match) // a full shrine: +10 and one more tale (older saves keep their rule) // a shrine of every suit ends the game at once (older saves: final tale) // one fairy wins; games saved before this rule still need two // saved games keep the one-fairy rule
 const replaying=()=>replayAt<historyMoves.length;
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({seed:initialSeed,moves:historyMoves,stashCountsFromRound:S.stashCountsFromRound,inscribeOn31FromRound:S.inscribeOn31FromRound,pricesFromRound:S.pricesFromRound,cheapPricesFromRound:S.cheapPricesFromRound,fairiesToWin:S.fairiesToWin,shrineEndsNow:S.shrineEndsNow,shrineLastTale:S.shrineLastTale,boonAI:S.boonAI,suitLimitFromMove:S.suitLimitFromMove,shrinePlanFromMove:S.shrinePlanFromMove,neutralBoonFromMove:S.neutralBoonFromMove,boonPlanFromMove:S.boonPlanFromMove,oneBoonFromMove:S.oneBoonFromMove,boonCap:S.boonCap,castleAward,fairyRace:S.fairyRace,landEnshrine:S.landEnshrine,raceTo:S.raceTo,oneQuest:S.oneQuest,noDebt:S.noDebt,debtToRival:S.debtToRival,startQuest:S.startQuest,parityBoons:S.parityBoons,ownTributeAce:S.ownTributeAce,sevenColor:S.sevenColor,abyssV2:S.abyssV2,retrim:S.retrim,sevenOnce:S.sevenOnce,boonsV3:S.boonsV3,suitSevens:S.suitSevens,sevenMay:S.sevenMay,threeInstead:S.threeInstead,stashOne:S.stashOne,dealStash:S.dealStash,abyssDeal:S.abyssDeal,hearthDeal:S.hearthDeal,abyssSelf:S.abyssSelf,queenDraw:S.queenDraw,track:S.track,playKeep:S.playKeep,toastKeep:S.toastKeep,toastFourFromMove:S.toastFourFromMove,stashToastFromMove:S.stashToastFromMove,castle25:S.castle25,monoAtEnd:S.monoAtEnd,handCapFromMove:S.handCapFromMove,twoTaleFromMove:S.twoTaleFromMove,monomythScoreFromMove:S.monomythScoreFromMove,freeFairyFromMove:S.freeFairyFromMove,lockedCastleFromMove:S.lockedCastleFromMove,rushAIFromMove:S.rushAIFromMove,fairyLastTale:S.fairyLastTale,castleEndgame:S.castleEndgame,shrineSuddenFromMove:S.shrineSuddenFromMove,firstShrineFromMove:S.firstShrineFromMove,absolutePointsFromMove:S.absolutePointsFromMove,noCap:S.noCap,circleFromRound:S.circleFromRound,doubleQuestFromRound:S.doubleQuestFromRound,tributeStashFromRound:S.tributeStashFromRound,enshrineStashFromRound:S.enshrineStashFromRound,autoNextFromRound:S.autoNextFromRound,stashBreaksFromRound:S.stashBreaksFromRound,twoFairies:S.twoFairies}))}catch{}};
+const persist=()=>{if(Tutorial)return;try{localStorage.setItem(KEY,JSON.stringify({seed:initialSeed,moves:historyMoves,stashCountsFromRound:S.stashCountsFromRound,inscribeOn31FromRound:S.inscribeOn31FromRound,pricesFromRound:S.pricesFromRound,cheapPricesFromRound:S.cheapPricesFromRound,fairiesToWin:S.fairiesToWin,shrineEndsNow:S.shrineEndsNow,shrineLastTale:S.shrineLastTale,boonAI:S.boonAI,suitLimitFromMove:S.suitLimitFromMove,shrinePlanFromMove:S.shrinePlanFromMove,neutralBoonFromMove:S.neutralBoonFromMove,boonPlanFromMove:S.boonPlanFromMove,oneBoonFromMove:S.oneBoonFromMove,boonCap:S.boonCap,castleAward,fairyRace:S.fairyRace,landEnshrine:S.landEnshrine,raceTo:S.raceTo,oneQuest:S.oneQuest,noDebt:S.noDebt,debtToRival:S.debtToRival,startQuest:S.startQuest,parityBoons:S.parityBoons,ownTributeAce:S.ownTributeAce,sevenColor:S.sevenColor,abyssV2:S.abyssV2,retrim:S.retrim,sevenOnce:S.sevenOnce,boonsV3:S.boonsV3,suitSevens:S.suitSevens,sevenMay:S.sevenMay,threeInstead:S.threeInstead,stashOne:S.stashOne,stashMax:S.stashMax,dealStash:S.dealStash,abyssDeal:S.abyssDeal,hearthDeal:S.hearthDeal,abyssSelf:S.abyssSelf,queenDraw:S.queenDraw,track:S.track,playKeep:S.playKeep,toastKeep:S.toastKeep,toastFourFromMove:S.toastFourFromMove,stashToastFromMove:S.stashToastFromMove,castle25:S.castle25,monoAtEnd:S.monoAtEnd,handCapFromMove:S.handCapFromMove,twoTaleFromMove:S.twoTaleFromMove,monomythScoreFromMove:S.monomythScoreFromMove,freeFairyFromMove:S.freeFairyFromMove,lockedCastleFromMove:S.lockedCastleFromMove,rushAIFromMove:S.rushAIFromMove,fairyLastTale:S.fairyLastTale,castleEndgame:S.castleEndgame,shrineSuddenFromMove:S.shrineSuddenFromMove,firstShrineFromMove:S.firstShrineFromMove,absolutePointsFromMove:S.absolutePointsFromMove,noCap:S.noCap,circleFromRound:S.circleFromRound,doubleQuestFromRound:S.doubleQuestFromRound,tributeStashFromRound:S.tributeStashFromRound,enshrineStashFromRound:S.enshrineStashFromRound,autoNextFromRound:S.autoNextFromRound,stashBreaksFromRound:S.stashBreaksFromRound,twoFairies:S.twoFairies}))}catch{}};
 // Gameplay waits and finite animations follow the selected autoplay speed.
 const pause=ms=>new Promise(r=>setTimeout(r,ms/speed()));
 (function quicken(){
@@ -222,7 +223,7 @@ function getDecision(d){
   }
   autoStash=null;
   if(d.autoNext&&!d.watch){decision=d;selected=[];syncBoard();render();return new Promise(r=>{resolver=r;setTimeout(()=>{if(decision===d)submit(["next"])},1400/speed())})}
-  decision=d;selected=[];syncBoard();render();
+  decision=d;selected=[];syncBoard();render();Tutorial?.ask(d);
   return new Promise(r=>resolver=r);
 }
 // When a combo card is picked for stashing, remember the scoring area as it looked, so the card can fly from there.
@@ -243,7 +244,7 @@ function submit(ids,sure){if(!resolver)return;
     row.append(act("Stash anyway",()=>{closeModalQuietly();submit(ids,true)},"primary"),act("Keep it",()=>el("modal").close()));
     box.append(row);modal("Break a combo?",box,keep);return;
   }if(decision?.shrine){const c=decision.target??decision.options.find(o=>o.id===ids[0])?.c,b=c!=null&&(document.querySelector('.shrine-altar .altar-card[data-card="'+c+'"]')||document.querySelector('.offering-panel .card[data-card="'+c+'"]'));if(b)enshrineSnapshot={c,rect:b.getBoundingClientRect()}}
-  if(decision?.title==="Choose your discards")tributeSnapshot=ids.map(id=>{const b=document.querySelector('#hand .card[data-card="'+id+'"]');return b&&{c:id,rect:b.getBoundingClientRect(),node:b.cloneNode(true)}}).filter(Boolean);if(decision?.combo)stashSnapshot=Array.from(el("cardStage").querySelectorAll(".card"),x=>({c:Number(x.dataset.card),rect:x.getBoundingClientRect(),node:x.cloneNode(true)}));const done=resolver;resolver=null;decision=null;selected=[];render();done([...ids])}
+  if(decision?.title==="Choose your discards")tributeSnapshot=ids.map(id=>{const b=document.querySelector('#hand .card[data-card="'+id+'"]');return b&&{c:id,rect:b.getBoundingClientRect(),node:b.cloneNode(true)}}).filter(Boolean);if(decision?.combo)stashSnapshot=Array.from(el("cardStage").querySelectorAll(".card"),x=>({c:Number(x.dataset.card),rect:x.getBoundingClientRect(),node:x.cloneNode(true)}));Tutorial?.done();const done=resolver;resolver=null;decision=null;selected=[];render();done([...ids])}
 // while the rival acts, the action box says nothing: their moves on the table speak for themselves
 function actionsBoxIdle(idle){document.querySelector(".arena .actionbox")?.classList.toggle("idle",idle)}
 const GRAIL='<svg class="grail-cup" viewBox="0 0 24 26" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 7h20v2l-1 4-2 3-3 2h-8l-3-2-2-3-1-4z" fill="#e8b830"/><path d="M15 9h6l-1 4-2 3-3 2h-1z" fill="#b8801c"/><path d="M4 9h2v4H5z" fill="#fff0a0"/><path d="M1 6h22v2H1z" fill="#ffd864"/><path d="M1 7h22v1H1z" fill="#c98f22"/><path d="M7 11h2v2H7z" fill="#e0304a"/><path d="M11 12h2v2h-2z" fill="#3a7cff"/><path d="M15 11h2v2h-2z" fill="#2fbf6a"/><path d="M7 11h1v1H7zM11 12h1v1h-1zM15 11h1v1h-1z" fill="#fff"/><path d="M10 18h4v4h-4z" fill="#d9a52a"/><path d="M9 19h6v1H9z" fill="#ffd864"/><path d="M11 19h2v1h-2z" fill="#b04ad8"/><path d="M6 22h12v2H6z" fill="#e8b830"/><path d="M5 24h14v1H5z" fill="#a8701a"/><path d="M7 22h3v1H7z" fill="#fff0a0"/></svg>';
@@ -959,7 +960,7 @@ function renderCenter(options){
   const prevStageH=stage.getBoundingClientRect().height;
   stage.replaceChildren();
   const toastList=S.phase==="Toast"&&S.countOwner!=null&&S.toastAll?.length?S.toastAll:null;
-  if(groups.length||toastList){
+  if((groups.length||toastList)&&!decision?.room){
     // combos still to decide come first; handled ones shrink and settle at the bottom, in the order they were handled
     const all=toastList||groups.map(o=>o.g),handled=[...(S.toastDone?.keys()||[])].filter(g=>all.includes(g));
     const keyOf=g=>g.label+":"+g.ids.join("-");
@@ -1036,9 +1037,9 @@ function renderCenter(options){
     // an ability's question: the card that asks stands large at the left; its question, the cards and the buttons are beside it
     const key=decision.why+decision.title,n=decision.n||1,picks=options.filter(o=>o.c!=null),shown=picks.filter(o=>o.zone!=="hand"||!S.p[0].hand.includes(o.c));
     const panel=node("div","offering-panel ability-panel"+(stage.dataset.ability===key?" steady":""));stage.dataset.ability=key;
-    const title=picks.length?"Select "+(n>1?n+" cards":"a card")+(shown.length?"":" from your hand"):decision.title;
+    const title=decision.room?decision.title:picks.length?"Select "+(n>1?n+" cards":"a card")+(shown.length?"":" from your hand"):decision.title;
     panel.setAttribute("role","group");panel.setAttribute("aria-label",cardName(decision.why)+": "+title);
-    const source=node("div","ability-source");source.append(node("span","altar-cost","Your "+cardName(decision.why)),face(decision.why,null,true));
+    const source=node("div","ability-source");source.append(node("span","altar-cost",decision.room?"New card":"Your "+cardName(decision.why)),face(decision.why,null,true));
     const main=node("div","ability-main"),row=node("div","table-cards"+(shown.length+(decision.show?.length||0)>4?" many":""));
     main.append(node("h3","offering-title",title));if(decision.help)main.append(node("p","offering-help",decision.help));
     for(const s of decision.show||[]){const card=face(s.c,null,true);card.classList.add("ability-shown");card.append(node("strong","card-tag",s.tag));row.append(card)}
@@ -1161,7 +1162,7 @@ function updateAside(){
   // cards chosen for stashing during a Toast show in the stash right away
   const pendingStash=i=>S.phase==="Toast"&&S.countOwner===i?S.marked.filter(c=>!S.p[i].stash.includes(c)):[];
   const stash=[...S.p[0].stash,...pendingStash(0)];
-  el("stashnum").textContent=String(stash.length);
+  el("stashnum").textContent=stash.length+(S.stashMax!=null?"/"+S.stashMax:"");
   el("stash").replaceChildren(...sortedCards(stash).map(c=>face(c,decision?.options.find(o=>o.zone==="stash"&&o.c===c),!decision?.peg)));
   if(!stash.length)el("stash").append(node("span","empty","Empty stash"));
   const rivalCards=[...S.p[1].stash,...pendingStash(1)],rivalStash=el("rivalStash");rivalStash.replaceChildren(...sortedCards(rivalCards).map(c=>face(c,null,true)));
@@ -1296,7 +1297,7 @@ function showWinner(){
     shrine.append(row);shrines.append(shrine);
   }
   if(shrines.childElementCount)details.append(shrines);
-  const newGame=act("New game",restart,"primary winner-new");
+  const newGame=act(Tutorial?"Play for real":"New game",restart,"primary winner-new");
   newGame.autofocus=true;
   panel.append(newGame);
   // autoplay: the next game starts by itself after 5 seconds (turning autoplay off stops the countdown)
@@ -1350,7 +1351,7 @@ function breakdownTip(label,keys=[label]){
   }
   return lines.join("\n");
 }
-function restart(){try{localStorage.removeItem(KEY)}catch{}location.reload()}
+function restart(){if(Tutorial){setTutorial(false);return}try{localStorage.removeItem(KEY)}catch{}location.reload()}
 el("quickSimBtn").onclick=()=>{try{sessionStorage.setItem("monomyth.quicksim","1")}catch{}restart()};
 el("closeModal").onclick=()=>el("modal").close();
 el("modal").onclick=e=>{if(e.target===el("modal"))el("modal").close()};
@@ -1470,7 +1471,7 @@ el("rulesBtn").onclick=()=>{
     ["Cards",[
       ["Quest: its ranks played in a row or gathered",S.fairyRace?"4–8 (on the card)":"4–12 (on the card)","Boasting, Toast, Tribute"],
       ["Boon: each match",(S.boonsV3?"10 (5 for the 2)":"10")+(S.boonCap?", up to "+boonCap+" per Boon":""),"Game end"],
-      ["Stashing a card",S.fairyRace?"0, −1 or −2 (its Enshrine price)":"−1 or −2 (its Enshrine price)","Toast"]]],
+      ["Stashing a card"+(S.stashMax!=null?" (a stash holds "+S.stashMax+"; a fifth replaces one)":""),S.fairyRace?"0, −1 or −2 (its Enshrine price)":"−1 or −2 (its Enshrine price)","Toast"]]],
     [S.raceTo?"Myth and the road":"Myth and fairy",[
       ...(S.raceTo?[
       ["Monomyth (all four suits)",String(shrineAward(0)),"Each storyteller can earn it. Added to the final score at the end of the game"],
@@ -1497,7 +1498,7 @@ const SEEN_RULES="monomyth.rules-seen";
 function howToPlay(onClose=null){
   const box=node("div","howto"),list=node("ol","howto-twists");
   const twist=(title,text)=>{const li=node("li","");li.append(node("strong","",title),node("p","",text));list.append(li)};
-  twist("Stash cards for later","When you count your hand, you can stash cards from it to use in later hands.");
+  twist("Stash cards for later","When you count your hand, you can stash cards from it to use in later hands."+(S.stashMax!=null?" Your stash holds "+S.stashMax+"; a fifth card replaces one.":""));
   twist("Build cards for powerful effects","Hit exactly 31 while pegging and you can build a stashed card. Its power is yours while it stays built.");
   const bonus=node("div","howto-bonus"),icons=node("span","howto-suits");
   for(const s of suitOrder)icons.append(suitIcon(s));
@@ -1507,7 +1508,7 @@ function howToPlay(onClose=null){
     const li=node("li","");li.append(node("b","",term),document.createTextNode(" – "+meaning));terms.append(li)}
   words.append(node("h3","","Glossary"),terms);
   const row=node("div","newgame-actions");
-  row.append(act(onClose?"Start playing":"Back to the game",()=>el("modal").close(),"primary"),act("See all the cards",()=>{el("modalTitle").removeAttribute("aria-label");el("rulesBtn").onclick();el("modal").onDismiss=onClose}));
+  row.append(act(onClose?"Start playing":"Back to the game",()=>el("modal").close(),"primary"),...(Tutorial?[]:[act("Play the tutorial",()=>{try{localStorage.setItem(SEEN_RULES,"1")}catch{}setTutorial(true)})]),act("See all the cards",()=>{el("modalTitle").removeAttribute("aria-label");el("rulesBtn").onclick();el("modal").onDismiss=onClose}));
   box.append(node("p","howto-lead","It’s just cribbage, with two twists:"),list,bonus);
   if(S.raceTo){const end=node("p","howto-end");end.append(node("b","","The game ends at "+S.raceTo+"💎. "),document.createTextNode("Finish that tale, add the monomyth and Boon bonuses, and the higher total wins."));box.append(end)}
   box.append(words,row);
@@ -1520,10 +1521,12 @@ function howToPlay(onClose=null){
   el("modal").addEventListener("close",()=>el("modalTitle").removeAttribute("aria-label"),{once:true});
 }
 el("howBtn").onclick=()=>howToPlay();
+if(Tutorial)el("tutorialBtn").textContent="Exit tutorial";
+el("tutorialBtn").onclick=()=>setTutorial(!Tutorial);
 // resolves once the welcome is closed (at once for anyone who has seen it, and when the AIs are playing)
 function welcome(){
   let seen=false;try{seen=!!localStorage.getItem(SEEN_RULES)}catch{}
-  if(seen||autoPlay||watchBots)return Promise.resolve();
+  if(seen||Tutorial||autoPlay||watchBots)return Promise.resolve();
   return new Promise(done=>howToPlay(()=>{try{localStorage.setItem(SEEN_RULES,"1")}catch{}done()}));
 }
 // ── Turn firefly: a little glowing firefly that hovers by whoever's turn it is, and flies across when the turn passes
@@ -1614,5 +1617,6 @@ const Turnfly=(()=>{
   return {update,carry,ready};
 })();
 function render(){renderTable();window.hideArrivals?.();Turnfly.update()}
+Tutorial?.start();
 persist();welcome().then(run).catch(err=>{console.error(err);el("prompt").textContent="Game interrupted";el("help").textContent="Start a new game to deal again.";el("actions").replaceChildren(act("New game",restart))});
 
